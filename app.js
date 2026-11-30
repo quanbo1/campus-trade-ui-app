@@ -252,6 +252,10 @@ const UI_EN={
   '求购交接：你送货上门，求购者支付跑腿费':'Wanted handover: you deliver; buyer pays the delivery fee',
   '求购交接：你有货时可自提交付给求购者，或送货上门（求购者付跑腿费）':'Wanted handover: pickup when you have it, or delivery with buyer paying the fee',
   '求购交接方式：你有货时可按此方式交付给求购者':'Wanted handover: use this method when you have the item',
+  '下架商品':'Remove listing','删除记录':'Delete record','取消求购':'Cancel wanted ad',
+  '发布于':'Listed on','刚刚':'Just now','自提地点':'Pickup spot',
+  '闪粉装饰用品，九成新，校内自提，验货放心，只需15块！快来get同款✨':'Glitter decorations, like new, campus pickup available. Inspect before taking — only ¥15. Grab yours now ✨',
+  '闪粉装饰用品':'Glitter decorations','只需':'only','快来get同款':'Grab yours now',
 };
 
 /* 词组级兜底：AI 通道不可用时，也能把常见的中文商品文案转成英文 */
@@ -284,6 +288,9 @@ const PHRASE_EN={
   '绘画文体':'Arts & sports','宿舍好物':'Dorm essentials','美妆个护':'Beauty & personal care',
   '食堂':'Cafeteria','查看订单进度':'View order progress','自提或送货':'Pickup or delivery',
   '照片':'Photo','重新识别':'Re-recognize','群聊':'Group chat',
+  '发布于':'Listed on','刚刚':'Just now','下架商品':'Remove listing','删除记录':'Delete record',
+  '取消求购':'Cancel wanted ad','自提地点':'Pickup spot','闪粉装饰用品':'Glitter decorations',
+  '快来get同款':'Grab yours now','只需':'only',
 };
 const PHRASE_KEYS=Object.keys(PHRASE_EN).sort((a,b)=>b.length-a.length);
 const TRANS_CACHE_KEY='cu_i18n_trans_v2';
@@ -341,9 +348,9 @@ function tr(s){
   if(LANG!=='en'||!hasZh(s))return s;
   if(UI_EN[s]!=null)return UI_EN[s];
   if(TRANS_CACHE[s])return TRANS_CACHE[s];
-  if(TRANS_FAILED.has(s))return s;
   const ph=phraseTranslate(s);
   if(ph){TRANS_CACHE[s]=ph;saveTransCache();return ph;}
+  if(TRANS_FAILED.has(s))return s;
   queueTrans(s);
   return s;
 }
@@ -358,8 +365,17 @@ function translateTextNode(n){
   if(!n.nodeValue||(!hasZh(n.nodeValue)&&!ORIG_TEXT.has(n)))return false;
   if(i18nSkip(n.parentElement))return false;
   let orig=ORIG_TEXT.get(n);
-  if(orig===undefined){orig=n.nodeValue;ORIG_TEXT.set(n,orig);}
-  const next=LANG==='en'?tr(orig):orig;
+  if(orig===undefined){
+    /* 只记录含中文的原文：英文原文被记录后，切回中文会错误地恢复英文 */
+    if(!hasZh(n.nodeValue))return false;
+    orig=n.nodeValue;ORIG_TEXT.set(n,orig);
+  }
+  if(LANG!=='en'){
+    if(n.nodeValue!==orig){n.nodeValue=orig;ORIG_TEXT.delete(n);return true;}
+    ORIG_TEXT.delete(n);
+    return false;
+  }
+  const next=tr(orig);
   if(next!==n.nodeValue){n.nodeValue=next;return true;}
   return false;
 }
@@ -372,8 +388,16 @@ function translateAttrs(el){
     const v=el.getAttribute(a);
     if(v==null)continue;
     let orig=map[a];
-    if(orig===undefined){orig=v;map[a]=v;}
-    const next=LANG==='en'?tr(orig):orig;
+    if(orig===undefined){
+      if(!hasZh(v))continue;
+      orig=v;map[a]=v;
+    }
+    if(LANG!=='en'){
+      if(v!==orig){el.setAttribute(a,orig);changed=true;}
+      delete map[a];
+      continue;
+    }
+    const next=tr(orig);
     if(next!==v){el.setAttribute(a,next);changed=true;}
   }
   return changed;
@@ -413,6 +437,15 @@ function setLang(lang){
     if(typeof state==='object'&&state&&state.me)localStorage.setItem('cu_lang_'+state.me.name,LANG);
   }catch(e){}
   applyLoginI18n();
+  /* 重绘当前页，让由代码直接生成的文案（AI 按钮、订单按钮等）也跟随新语言 */
+  try{
+    if(typeof state==='object'&&state&&state.me&&state.view){
+      showView(state.view,false);
+      if(state.view==='publish'){syncKindUI();syncTradeUI();}
+      const ad=$('#aiDescBtn');
+      if(ad)ad.textContent=LANG==='en'?'🦢 Generate description with Xian E':'🦢 闲鹅生成描述';
+    }
+  }catch(e){}
   if(TRANS_PENDING.size){clearTimeout(transTimer);transTimer=setTimeout(flushTrans,200);}
 }
 function applyLoginI18n(){
