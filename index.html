@@ -7,7 +7,7 @@
 <title>校园闲置</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=5.49">
+<link rel="stylesheet" href="style.css?v=5.50">
 </head>
 <body>
 
@@ -56,19 +56,21 @@
 
 <!-- 登录页 -->
 <div class="view" id="view-login">
+  <!-- 右上角：中英文切换 -->
+  <div class="lang-switch" id="langSwitch"><span data-lang="zh" class="on">中文</span><span data-lang="en">EN</span></div>
   <div class="login-card">
     <div class="login-logo">
       <img src="img/logo.jpg" alt="闲鹅">
     </div>
-    <div class="login-title">闲鹅 · 校园闲置</div>
-    <div class="login-sub">登录后和大家共享同一个市集</div>
+    <div class="login-title" data-i18n="title">闲鹅 · 校园闲置</div>
+    <div class="login-sub" data-i18n="sub">登录后和大家共享同一个市集</div>
     <span class="net-pill" id="loginNet"><i></i>连接中…</span>
-    <input class="login-input" id="liName" maxlength="16" placeholder="昵称 / 用户名">
-    <input class="login-input" id="liPass" type="password" maxlength="24" placeholder="密码（首次输入即注册）">
+    <input class="login-input" id="liName" maxlength="16" data-i18n-ph="phName" placeholder="昵称 / 用户名">
+    <input class="login-input" id="liPass" type="password" maxlength="24" data-i18n-ph="phPass" placeholder="密码（首次输入即注册）">
     <div class="login-err" id="loginErr"></div>
-    <div class="btn btn-orange login-btn" id="liGo">登录 / 注册</div>
-    <div class="btn btn-ghost2 login-btn" id="guestGo">游客登录 · 自动分配账号</div>
-    <div class="login-hint">首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码</div>
+    <div class="btn btn-orange login-btn" id="liGo" data-i18n="btnLogin">登录 / 注册</div>
+    <div class="btn btn-ghost2 login-btn" id="guestGo" data-i18n="btnGuest">游客登录 · 自动分配账号</div>
+    <div class="login-hint" data-i18n="hint">首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码</div>
   </div>
 </div>
 
@@ -718,6 +720,6 @@
 
 </div>
 
-<script src="app.js?v=5.49"></script>
+<script src="app.js?v=5.50"></script>
 </body>
 </html>
