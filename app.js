@@ -223,6 +223,35 @@ const UI_EN={
   '闲鹅推荐价：':'Xian E suggested price: ','已填入闲鹅推荐价 ¥':'Filled in suggested price ¥','，可自由修改':' — feel free to edit',
   '拍照识别、AI 描述、建议价开箱即用':'Photo recognition, AI descriptions and suggested prices work out of the box',
   '群聊':'Group chat','常委':'Regular','主持':'Host','成员':'Members',
+  '☰ 从全部标签中选择（可搜索）':'Choose from all tags (searchable)',
+  '🦢 闲鹅生成描述':'Generate description with Xian E',
+  '↻ 重新识别':'Re-recognize','照片':'Photo',
+  '🪙 出闲置（卖东西）':'Sell an item','🎯 收闲置（求购）':'Wanted',
+  '拍拍你的闲置 ':'Snap your item','晒一下想要的闲置 ':'Describe what you want',
+  '希望在哪里面交，如：东门驿站门口':'Where should we meet? e.g. East Gate Station',
+  '校园闲置用户 · 夜猫':'Campus Market user · Night Owl',
+  '这个还在吗？':'Is this still available?','能便宜一点吗？':'Could you lower the price a bit?',
+  '我想当面验货':'I would like to inspect it in person','什么时候方便面交？':'When is a good time to meet?',
+  '可以送到楼下吗？':'Can you deliver to my building?',
+  '在的，随时可以看':'Yes, you can view it anytime','已经是实价啦':'The price is already firm',
+  '支持当面验货':'In-person inspection is welcome','今晚就能送到楼下':'I can deliver to your building tonight',
+  '还有其他想了解的？':'Anything else you would like to know?',
+  '查看订单进度':'View order progress','等待买家下单':'Waiting for buyer to order',
+  '自提或送货':'Pickup or delivery','自提或送货由买家选':'Buyer chooses pickup or delivery','食堂':'Cafeteria',
+  '绘画文体':'Arts & sports','宿舍好物':'Dorm essentials','美妆个护':'Beauty & personal care',
+  '🦢 还没有群聊':'No groups yet',
+  '点右上角 ＋ 发起群聊，或加入同学的群':'Tap + at the top right to start a group or join classmates',
+  '先点右上角 ＋ →「加入群聊」加入这个群':'Tap + at the top right → Join Group to enter this group',
+  '送货跑腿费（元），买家选送货时自动合计':'Delivery fee (RMB), added when buyer chooses delivery',
+  '跑腿费（元），如 3，买家下单自动合计':'Delivery fee (RMB), e.g. 3, added at checkout',
+  '送货跑腿费（元），由求购者支付':'Delivery fee (RMB), paid by the buyer',
+  '求购交接：你有货时可按此方式交付给求购者':'Wanted handover: use this method when you have the item',
+  '你送货上门，买家下单时填写配送地址并支付跑腿费':'You deliver; buyer enters an address and pays the delivery fee',
+  '买家下单时二选一：到面交地点自提，或送货上门（支付跑腿费）':'Buyer chooses: pick up in person or get delivery (with fee)',
+  '可选，最多 4 张图':'Optional, up to 4 photos',
+  '求购交接：你送货上门，求购者支付跑腿费':'Wanted handover: you deliver; buyer pays the delivery fee',
+  '求购交接：你有货时可自提交付给求购者，或送货上门（求购者付跑腿费）':'Wanted handover: pickup when you have it, or delivery with buyer paying the fee',
+  '求购交接方式：你有货时可按此方式交付给求购者':'Wanted handover: use this method when you have the item',
 };
 
 /* 词组级兜底：AI 通道不可用时，也能把常见的中文商品文案转成英文 */
@@ -251,6 +280,10 @@ const PHRASE_EN={
   '推荐价':'suggested price','跑腿费':'delivery fee','免跑腿费':'free delivery','学院':'school',
   '内容完整':'complete','正常使用痕迹':'normal signs of use','功能一切正常':'fully functional',
   '欢迎':'Welcome','同学':'classmate','满意':'satisfied','时间':'time','地点':'place',
+  '校园闲置用户':'Campus Market user','用户':'user','夜猫':'Night Owl',
+  '绘画文体':'Arts & sports','宿舍好物':'Dorm essentials','美妆个护':'Beauty & personal care',
+  '食堂':'Cafeteria','查看订单进度':'View order progress','自提或送货':'Pickup or delivery',
+  '照片':'Photo','重新识别':'Re-recognize','群聊':'Group chat',
 };
 const PHRASE_KEYS=Object.keys(PHRASE_EN).sort((a,b)=>b.length-a.length);
 const TRANS_CACHE_KEY='cu_i18n_trans_v2';
@@ -264,6 +297,7 @@ let LANG=['zh','en'].includes(new URLSearchParams(location.search).get('lang'))
 const ORIG_TEXT=new WeakMap(),ORIG_ATTR=new WeakMap();
 const I18N_ATTRS=['placeholder','title','alt','aria-label'];
 const I18N_SKIP_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','CODE','PRE']);
+const I18N_ATTR_SKIP_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT']);
 const hasZh=s=>typeof s==='string'&&/[\u3400-\u9fff]/.test(s);
 function t(k){const d=I18N[LANG]||I18N.zh;if(d[k]!=null)return d[k];if(UI_EN[k]!=null&&LANG==='en')return UI_EN[k];return k;}
 function saveTransCache(){try{localStorage.setItem(TRANS_CACHE_KEY,JSON.stringify(TRANS_CACHE));}catch(e){}}
@@ -314,6 +348,12 @@ function tr(s){
   return s;
 }
 function i18nSkip(el){return !el||I18N_SKIP_TAGS.has(el.tagName)||!!el.closest('[data-i18n-skip]');}
+function i18nAttrSkip(el){return !el||I18N_ATTR_SKIP_TAGS.has(el.tagName)||!!el.closest('[data-i18n-skip]');}
+function avatarInitial(name){
+  const shown=name==null?'?':tr(String(name));
+  const m=String(shown).match(/[A-Za-z0-9]/);
+  return m?m[0].toUpperCase():'?';
+}
 function translateTextNode(n){
   if(!n.nodeValue||(!hasZh(n.nodeValue)&&!ORIG_TEXT.has(n)))return false;
   if(i18nSkip(n.parentElement))return false;
@@ -324,7 +364,7 @@ function translateTextNode(n){
   return false;
 }
 function translateAttrs(el){
-  if(i18nSkip(el))return false;
+  if(i18nAttrSkip(el))return false;
   let map=ORIG_ATTR.get(el);
   if(!map){map={};ORIG_ATTR.set(el,map);}
   let changed=false;
@@ -342,12 +382,13 @@ function translateTree(root){
   let changed=false;
   if(root.nodeType===3)return translateTextNode(root);
   if(root.nodeType!==1||i18nSkip(root))return changed;
-  changed=translateAttrs(root)||changed;
   try{
+    const els=[root,...root.querySelectorAll('*')];
+    for(const el of els)if(translateAttrs(el))changed=true;
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
       acceptNode:n=>i18nSkip(n.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
     });
-    while(w.nextNode())changed=translateTextNode(w.currentNode)||changed;
+    while(w.nextNode())if(translateTextNode(w.currentNode))changed=true;
   }catch(e){}
   return changed;
 }
@@ -1588,7 +1629,7 @@ function renderDetail(){
   $('#dMeta').innerHTML=`<span class="chip ${isBuyPost?'green':''}">${isBuyPost?'🎯 收闲置':'🪙 出闲置'}</span><span class="chip">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''}</span><span class="chip">${isBuyPost?'成色不限':p.cond}</span><span class="chip orange">${p.trade||'线下面交'}</span>${isBuyPost?'':p.sold||(p.stock!=null&&p.stock<=0)?'<span class="chip">已售出</span>':`<span class="chip">库存 ${p.stock!=null?p.stock:1} 件</span>`}`;
   const pfOwner=p.owner?state.profiles[p.owner]:null;
   const dAv=$('#dAvatar');
-  if(pfOwner&&pfOwner.av){dAv.innerHTML=`<img src="${pfOwner.av}">`;}else{dAv.textContent=(p.owner||'?')[0];}
+  if(pfOwner&&pfOwner.av){dAv.innerHTML=`<img src="${pfOwner.av}">`;}else{dAv.textContent=avatarInitial(p.owner);}
   $('#dOwner').textContent=p.owner?dispName(p.owner):'匿名用户';
   $('#dDesc').textContent=p.desc||'卖家很懒，没有写描述～';
   const tn=$('#dTradeNote');
@@ -1831,7 +1872,7 @@ function renderChatHead(){
   $('#cPeer').textContent=dispName(state.currentPeer);
   const avEl=$('#cPeerAva');
   const pf=state.currentPeer?state.profiles[state.currentPeer]:null;
-  if(pf&&pf.av){avEl.innerHTML=`<img src="${pf.av}">`;}else{avEl.textContent=(state.currentPeer||'?')[0];}
+  if(pf&&pf.av){avEl.innerHTML=`<img src="${pf.av}">`;}else{avEl.textContent=avatarInitial(state.currentPeer);}
   $('#cPeerSub').innerHTML=`<span class="${on?'dot-on':'dot-off'}"></span> ${on?'在线 · 消息实时送达':'离线 · 消息会保留'}`;
   renderChatProd();
 }
@@ -1871,7 +1912,7 @@ function renderUserPage(){
   const isMe=who&&who===state.me?.name;
   const upf=who?state.profiles[who]:null;
   const upAv=$('#upAvatar');
-  if(upf&&upf.av){upAv.innerHTML=`<img src="${upf.av}">`;}else{upAv.textContent=(who||'?')[0];}
+  if(upf&&upf.av){upAv.innerHTML=`<img src="${upf.av}">`;}else{upAv.textContent=avatarInitial(who);}
   $('#upName').textContent=who?dispName(who):'匿名用户';
   $('#upBio').textContent=(upf&&upf.bio)||(u&&u.bio)||'校园闲置用户 · 诚信交易，欢迎咨询～';
   const on=isOnline(who);
@@ -2355,7 +2396,7 @@ function avFor(name,extra){
   const pf=name!=null?state.profiles[name]:null;
   const cls='avatar'+(extra?' '+extra:'')+(name&&state.me&&name===state.me.name?' me':'');
   if(pf&&pf.av)return `<div class="${cls}"><img src="${pf.av}" draggable="false"></div>`;
-  return `<div class="${cls}">${name!=null?name[0]:'?'}</div>`;
+  return `<div class="${cls}">${avatarInitial(name)}</div>`;
 }
 function applyMyProfile(){
   if(!state.me)return;
@@ -2365,7 +2406,7 @@ function applyMyProfile(){
   $('#meBio').textContent=pf.bio||('校园闲置用户 · '+state.me.name);
   const av=$('#meAvatar');
   if(pf.av){av.innerHTML=`<img src="${pf.av}">`;av.style.fontSize='0';}
-  else{av.textContent=state.me.name[0];av.style.fontSize='';}
+  else{av.textContent=avatarInitial(state.me.name);av.style.fontSize='';}
 }
 /* 编辑弹窗 */
 let profTmp={av:null};
@@ -2378,7 +2419,7 @@ $('#editProfile').addEventListener('click',()=>{
   $$('#pfGenders .pf-g').forEach(g=>g.classList.toggle('on',g.dataset.g===(pf.gender||'保密')));
   const img=$('#profAvImg'),txt=$('#profAvTxt');
   if(pf.av){img.src=pf.av;img.style.display='';txt.style.display='none';}
-  else{img.style.display='none';txt.textContent=state.me.name[0];txt.style.display='';}
+  else{img.style.display='none';txt.textContent=avatarInitial(state.me.name);txt.style.display='';}
   $('#profOverlay').classList.add('show');
 });
 $('#profClose').addEventListener('click',()=>$('#profOverlay').classList.remove('show'));
@@ -2618,7 +2659,7 @@ function renderGrpList(){
     const time=last?fmtChatTime(last.ts):(g.ts?new Date(g.ts).toLocaleDateString('zh-CN'):'');
     const unread=state.unread['grp:'+g.id]||0;
     return `<div class="card grp-row ${mine?'':'grp-locked'}" data-gid="${g.id}">
-      <div class="grp-ava">${(g.name||'群')[0]}</div>
+      <div class="grp-ava">${avatarInitial(g.name||'群')}</div>
       <div class="grp-main">
         <div class="grp-name">${g.name}${mine?'':'<span class="grp-notjoined">未加入</span>'}</div>
         <div class="grp-prev">${prev}</div>
@@ -2674,7 +2715,7 @@ function renderJoinList(){
   const mine=Object.values(state.groups).filter(g=>grpMemberOf(g.id,state.me.name));
   $('#gjList').innerHTML=(others.length?'':`<div class="chat-empty" style="margin:10px 0;">🌿 现在没有可加入的群<br>让同学把群创建好，或自己发起一个</div>`)
     +others.map(g=>`<div class="card grp-row" data-join="${g.id}">
-      <div class="grp-ava">${(g.name||'群')[0]}</div>
+      <div class="grp-ava">${avatarInitial(g.name||'群')}</div>
       <div class="grp-main">
         <div class="grp-name">${g.name}</div>
         <div class="grp-prev">${(g.members||[]).length} 位成员 · 群主 ${dispName(g.owner)}</div>
@@ -2683,7 +2724,7 @@ function renderJoinList(){
     </div>`).join('')
     +(mine.length?`<div style="font-size:11px;color:var(--text3);margin:12px 4px 4px;">我已加入的群</div>`
       +mine.map(g=>`<div class="card grp-row" data-gid="${g.id}">
-        <div class="grp-ava">${(g.name||'群')[0]}</div>
+        <div class="grp-ava">${avatarInitial(g.name||'群')}</div>
         <div class="grp-main">
           <div class="grp-name">${g.name}</div>
           <div class="grp-prev">${(g.members||[]).length} 位成员 · 已加入</div>
@@ -2748,7 +2789,7 @@ function renderMyList(){
     }
     return `
     <div class="card sub-row" ${c.click}>
-      ${m==='favs'?(c.p?avFor(c.peer):`<div class="avatar">${(c.peer||'?')[0]}</div>`):`<div class="avatar">${(c.peer||'?')[0]}</div>`}
+      ${m==='favs'?(c.p?avFor(c.peer):`<div class="avatar">${avatarInitial(c.peer)}</div>`):`<div class="avatar">${avatarInitial(c.peer)}</div>`}
       <div class="m-main">
         <div class="m-top"><b>${m==='favs'?(c.p?dispName(c.peer):(c.peer||'匿名用户')):(c.peer||'匿名用户')}</b><span class="m-time">${c.top}</span></div>
         <div class="m-good"><div class="mg-img">${c.p?`${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||'📦'}`:'📦'}</div><span>${c.p?c.p.name:'商品已下架'}</span><b>${fmt(c.p?c.p.price:0)}</b></div>
@@ -2880,8 +2921,8 @@ function syncTradeUI(){
   $$('#tradeRow .cut-chip').forEach(x=>x.classList.toggle('on',x.dataset.trade===d));
   $('#feeBox').style.display=(d==='self'||state.pubKind==='buy')?'none':'';
   $('#tradeNoteBox').style.display=(d==='delivery')?'none':'';
-  $('#feeInput').placeholder=(d==='both')?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计';
-  $('#tradeNote').placeholder='希望在哪里面交，如：东门驿站门口';
+  $('#feeInput').placeholder=tr((d==='both')?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计');
+  $('#tradeNote').placeholder=tr('希望在哪里面交，如：东门驿站门口');
   const isBuy=state.pubKind==='buy';
   $('#tradeTip').textContent=isBuy
     ?(d==='self'?'求购交接：你有货时可按此方式交付给求购者'
@@ -2892,9 +2933,9 @@ function syncTradeUI(){
     :d==='delivery'
     ?'你送货上门，买家下单时填写配送地址并支付跑腿费'
     :'买家下单时二选一：到面交地点自提，或送货上门（支付跑腿费）');
-  $('#feeInput').placeholder=isBuy
+  $('#feeInput').placeholder=tr(isBuy
     ?(d==='both'?'送货跑腿费（元），由求购者支付':'跑腿费（元），如 3，买家下单自动合计')
-    :(d==='both'?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计');
+    :(d==='both'?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计'));
 }
 $('#tradeRow').addEventListener('click',e=>{
   const c=e.target.closest('[data-trade]');if(!c)return;
@@ -2911,8 +2952,8 @@ function syncKindUI(){
   $('#priceHint').textContent=buy?'收购心理价':'';
   $('#pubPrice').placeholder=buy?'0.00':'0.00';
   $('#pubPrice').parentElement.querySelector('.rmb').textContent='¥';
-  $('#upLabel').innerHTML=buy?'晒一下想要的闲置 <small>可选，最多 4 张图</small>':'拍拍你的闲置 <small>第一张为封面 · 最多 4 张图</small>';
-  $('#pubDesc').placeholder=buy?'描述你想收的东西、接受成色、预算说明…':'描述一下物品的成色、购买时间、交易方式…';
+  $('#upLabel').innerHTML=tr(buy?'晒一下想要的闲置 ':'拍拍你的闲置 ')+'<small>'+tr(buy?'可选，最多 4 张图':'第一张为封面 · 最多 4 张图')+'</small>';
+  $('#pubDesc').placeholder=tr(buy?'描述你想收的东西、接受成色、预算说明…':'描述一下物品的成色、购买时间、交易方式…');
   $('#tradeTip').textContent=buy
     ?'求购交接方式：你有货时可按此方式交付给求购者'
     :'买家到你的面交地点当面验货交易；地点可在聊天中协商调整';
