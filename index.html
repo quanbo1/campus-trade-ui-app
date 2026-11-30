@@ -7,7 +7,7 @@
 <title>校园闲置</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=5.50">
+<link rel="stylesheet" href="style.css?v=5.60">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
 <!-- 登录页 -->
 <div class="view" id="view-login">
   <!-- 右上角：中英文切换 -->
-  <div class="lang-switch" id="langSwitch"><span data-lang="zh" class="on">中文</span><span data-lang="en">EN</span></div>
+  <div class="lang-switch" id="langSwitch"><span data-lang="zh" class="on" data-i18n-skip>中文</span><span data-lang="en" data-i18n-skip>EN</span></div>
   <div class="login-card">
     <div class="login-logo">
       <img src="img/logo.jpg" alt="闲鹅">
@@ -81,6 +81,7 @@
         <h2>闲鹅</h2>
         <div class="home-tools">
           <span class="net-pill on-coffee" id="homeNet"><i></i>连接中…</span>
+          <div class="lang-switch lang-switch--home" id="homeLangSwitch" title="Language"><span data-lang="zh" class="on" data-i18n-skip>中文</span><span data-lang="en" data-i18n-skip>EN</span></div>
           <div class="ann-btn" id="annBtn"><svg class="ic" width="17" height="17" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M14 9a5 5 0 0 1 0 6"/><path d="M17 6a9 9 0 0 1 0 12"/></svg></div>
         </div>
       </div>
@@ -720,6 +721,6 @@
 
 </div>
 
-<script src="app.js?v=5.50"></script>
+<script src="app.js?v=5.60"></script>
 </body>
 </html>

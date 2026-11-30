@@ -25,6 +25,9 @@ body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-
 .lang-switch{position:absolute;top:14px;right:14px;z-index:20;display:flex;background:rgba(255,255,255,.9);border:1.5px solid var(--latte);border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(150,110,70,.15);}
 .lang-switch span{padding:6px 13px;font-size:12px;font-weight:700;color:var(--text3);cursor:pointer;user-select:none;transition:.2s;}
 .lang-switch span.on{background:var(--orange);color:#fff;}
+.lang-switch--home{position:static;top:auto;right:auto;flex-shrink:0;background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);box-shadow:none;}
+.lang-switch--home span{font-size:10px;padding:4px 8px;color:#fff;}
+.lang-switch--home span.on{background:rgba(255,255,255,.92);color:#C96F2E;}
 .chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:14px;font-size:12px;background:var(--latte-bg);color:#A85A20;border:1px solid var(--line);}
 .chip.orange{background:var(--orange-soft);color:#C96F2E;border-color:#F3D9BC;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);}
@@ -50,8 +53,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:rgba(76,59,44,.88);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;z-index:99;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;max-width:90%;box-shadow:0 10px 24px rgba(60,45,30,.3);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 /* 登录页 */
-#view-login{align-items:center;justify-content:center;}
-.login-card{width:302px;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+#view-login{position:relative;align-items:center;justify-content:center;padding:16px;}
+.login-card{width:min(302px,100%);max-height:calc(100% - 24px);overflow-y:auto;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto;}
 .login-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#E9D5B4,#CDA87B);box-shadow:0 12px 26px rgba(178,140,92,.3);display:flex;align-items:center;justify-content:center;}
 .login-logo svg{width:40px;height:40px;}
 .login-title{font-size:20px;font-weight:800;letter-spacing:2px;}
@@ -726,3 +729,27 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 .grp-prev{font-size:12px;color:var(--text3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .grp-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:10px;color:var(--text3);flex-shrink:0;}
 .grp-nick{font-size:10px;color:var(--text3);margin-bottom:3px;}
+/* ========== 英文模式排版：长文案自动换行、卡片适当放宽 ========== */
+html[lang="en"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+html[lang="en"] .login-card{width:min(360px,100%);}
+html[lang="en"] .login-title{font-size:18px;letter-spacing:.2px;}
+html[lang="en"] .login-sub,html[lang="en"] .login-hint{font-size:11px;line-height:1.55;}
+html[lang="en"] .login-btn{font-size:14px;}
+html[lang="en"] .app-name{font-size:23px;letter-spacing:2px;}
+html[lang="en"] .app-slogan{font-size:12px;letter-spacing:.4px;}
+html[lang="en"] .home-tools{gap:6px;}
+html[lang="en"] .home-hello h2{font-size:18px;letter-spacing:0;}
+html[lang="en"] .net-pill{font-size:10px;padding:3px 7px;max-width:104px;overflow:hidden;text-overflow:ellipsis;}
+html[lang="en"] .navbar .ntitle{font-size:15px;}
+html[lang="en"] .hc-tab,html[lang="en"] .hf-tag,html[lang="en"] .hc-ico span{white-space:normal;text-align:center;line-height:1.25;}
+html[lang="en"] .hc-tab{height:auto;min-height:30px;padding:5px 10px;font-size:11px;}
+html[lang="en"] .hf-tags{grid-template-columns:repeat(2,1fr);}
+html[lang="en"] .hf-tag{height:auto;min-height:38px;padding:4px 6px;font-size:11px;overflow-wrap:anywhere;}
+html[lang="en"] .hc-ico{width:66px;}
+html[lang="en"] .goods .gname{-webkit-line-clamp:3;min-height:48px;font-size:12px;overflow-wrap:anywhere;}
+html[lang="en"] .goods .gtag{font-size:10px;overflow-wrap:anywhere;}
+html[lang="en"] .tab{width:74px;font-size:10px;line-height:1.2;text-align:center;}
+html[lang="en"] .toast{white-space:normal;text-align:center;width:max-content;max-width:88%;}
+html[lang="en"] .ord-tip,html[lang="en"] .station-note,html[lang="en"] .pub-tip,html[lang="en"] .rec-box,html[lang="en"] .trade-note-box{line-height:1.55;}
+html[lang="en"] .me-item .mt,html[lang="en"] .pref-row .pl{font-size:12px;}
+html[lang="en"] .ord-sheet,html[lang="en"] .prof-sheet{max-width:min(430px,calc(100% - 32px));}

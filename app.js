@@ -11,7 +11,7 @@ const NS='campus2nd_m2/';
 const NS_OLD='campus2nd_v1/';
 /* 访客模式开关：true=隐藏登录页，自动分配 1~10 号账号；false=还原正常登录 */
 const GUEST_MODE=true;
-/* ================== 多语言（中/英）：登录页右上角切换，初始中文 ================== */
+/* ================== 全站多语言（中/英）：全 App 文案、商品内容、AI 提示词统一切换 ================== */
 const I18N={
   zh:{
     title:'闲鹅 · 校园闲置',sub:'登录后和大家共享同一个市集',
@@ -25,28 +25,366 @@ const I18N={
   },
   en:{
     title:'Xian E · Campus Market',sub:'Log in to share the same marketplace',
-    phName:'Nickname / Username',phPass:'Password (first input = sign up)',
-    btnLogin:'Log in / Sign up',btnGuest:'Guest login · Auto-assigned',
-    hint:'First time: enter nickname & password to sign up<br>Guest login needs no sign-up, auto-assigns a demo account (1~10)<br>Password only identifies you, avoid common ones',
+    phName:'Nickname / Username',phPass:'Password (first sign-in creates your account)',
+    btnLogin:'Log in / Sign up',btnGuest:'Guest login · Auto-assigned account',
+    hint:'First time? Enter a nickname and password to sign up.<br>Guest login needs no sign-up; demo accounts 1–10 are assigned automatically.<br>Your password only identifies you — please avoid common passwords.',
     errName:'Please enter a nickname',errPass:'Please enter a password',connecting:'Connecting to market…',
-    netSlow:'Slow network, retrying…',netTimeout:'Connection timed out, check network and retry',
-    nameTaken:'Nickname taken, password mismatch',welcome:'Welcome, ',
+    netSlow:'Slow network, retrying…',netTimeout:'Connection timed out. Check your network and retry.',
+    nameTaken:'Nickname already taken; password does not match',welcome:'Welcome, ',
     assigning:'Assigning an account for you…',
   },
 };
-let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cu_lang')||'zh';
-function t(k){const d=I18N[LANG]||I18N.zh;return d[k]!=null?d[k]:(I18N.zh[k]!=null?I18N.zh[k]:k);}
+
+/* 核心界面词典：保证断网/AI 通道不可用时，全站主体文案依然是英文 */
+const UI_EN={
+  '闲置小市集':'Idle Market','让闲置在校园里流动起来':'Let pre-loved items circulate around campus',
+  '闲置交易':'Buy & Sell','发布、搜索、下单、校内站点自提全流程':'Post, search, order and pick up on campus',
+  '真人聊天':'Real chat','买卖双方实时对话，离线消息不丢失':'Buyers and sellers chat live; offline messages are kept',
+  '闲鹅广场':'Xian E Plaza','创建群聊、加入鹅群，同学们一起畅聊':'Create or join groups and chat with classmates',
+  '订单管理':'Orders','待发货 / 待验货 / 已完成状态全程跟踪':'Track every stage: to ship / to inspect / completed',
+  '左侧为手机实机预览 · 手机端体验更佳':'Live phone preview on the left · Better on mobile',
+  '校园闲置':'Campus Market','闲鹅 · 校园闲置':'Xian E · Campus Market','点击任意位置进入':'Tap anywhere to enter',
+  '登录后和大家共享同一个市集':'Log in to share the same marketplace',
+  '连接中…':'Connecting…','已连接':'Connected','正在连接市集…':'Connecting to market…',
+  '昵称 / 用户名':'Nickname / Username','密码（首次输入即注册）':'Password (first sign-in creates your account)',
+  '登录 / 注册':'Log in / Sign up','游客登录 · 自动分配账号':'Guest login · Auto-assigned account',
+  '首次使用：输入昵称和密码即自动注册':'First time? Enter a nickname and password to sign up.',
+  '游客登录无需注册，自动分配 1~10 号体验账号':'Guest login needs no sign-up; demo accounts 1–10 are assigned automatically.',
+  '密码仅用于区分身份，请勿使用常用密码':'Your password only identifies you — please avoid common passwords.',
+  '搜索闲置物品':'Search pre-loved items','搜索闲置':'Search items','筛选':'Filter',
+  '筛选频道':'Filter channels','点击标签即刻筛选 · 再点一次取消':'Tap a tag to filter; tap again to clear',
+  '闲置类型':'Item type','交易方式':'Handover method','商品分类':'Category','价格区间':'Price range',
+  '商品成色':'Item condition','分类筛选':'Category filter','清空筛选':'Clear filters','清除全部':'Clear all',
+  '重置':'Reset','查看结果':'View results','热门搜索':'Trending searches','按分类挑选':'Browse by category',
+  '个人主页':'Profile','离线':'Offline','在线':'Online','好评率':'Positive rate','好评率 –':'Rating –',
+  '卖出':'Sold','买入':'Bought','在售':'For sale','在售中':'Active','日均在线':'Avg. daily online',
+  '常规在线':'Usual hours','平均回复':'Avg. reply','正在出售 ·':'Selling ·','件':'items','版本公告':"What's new",
+  '鹅群':'Groups','更多':'More','搜索群聊名称或成员':'Search group name or member',
+  '发起群聊':'Start group chat','加入群聊':'Join group chat',
+  '群聊名称，如：663 闲置交流群':'Group name, e.g. 663 Swap Group',
+  '创建后你可以把群名告诉同学，他们在「加入群聊」里就能找到并加入':'Share the group name with classmates; they can find and join it in Join Group.',
+  '创建群聊':'Create group','这些都是同学们创建的群，点一个就能加入':'Groups created by classmates — tap one to join.',
+  '可小刀':'Negotiable','闲鹅推荐价':'Xian E suggested price','收藏':'Favorite','已收藏':'Favorited',
+  '联系卖家':'Contact seller','立即下单':'Buy now','对方':'Other party','查看订单':'View order',
+  '说点什么…':'Say something…','消息列表':'Messages','列表':'List','校园闲置用户':'Campus Market user',
+  '编辑资料':'Edit profile','我的订单':'My orders','个进行中':'in progress','浏览记录':'History',
+  '客服反馈':'Support & feedback','我的二维码':'My QR code','迁移旧版商品':'Migrate old items',
+  '退出登录':'Log out','客服中心':'Support center','常见问题 · 点击直接提问':'FAQ · Tap to ask directly',
+  '商品有问题怎么办？':"What if there's a problem with the item?",
+  '卖家不发货怎么办？':"What if the seller doesn't ship?",
+  '如何申请退款？':'How do I request a refund?','描述你遇到的问题…':'Describe your issue…',
+  '发布闲置':'Post an item','发布类型':'Post type','出闲置（卖东西）':'Sell an item',
+  '收闲置（求购）':'Wanted','拍拍你的闲置':'Snap your item',
+  '第一张为封面 · 最多 4 张图':'First photo is the cover · Up to 4 photos',
+  'AI 识别':'AI recognition','上传照片后自动识别':'Auto-recognizes after upload','重新识别':'Re-recognize',
+  '一键填入':'Fill in','从全部标签中选择（可搜索）':'Choose from all tags (searchable)','库存':'Stock',
+  '闲鹅生成描述':'Generate description with Xian E','闲鹅生成中…':'Generating…','成色':'Condition',
+  '全新':'Brand new','九成新':'Like new','八成新':'Good','明显使用痕迹':'Visible wear','有痕迹':'Used',
+  '议价设置':'Price negotiation','接受小刀':'Open to offers','不接受小刀':'Firm price',
+  '交接方式':'Handover method','仅自提面交':'Pickup only','仅送货上门':'Delivery only','两者都可以':'Both are fine',
+  '买家到你的面交地点当面验货交易；地点可在聊天中协商调整':'Buyer inspects in person at your handover spot; details can be agreed in chat.',
+  '请至少上传一张商品图片':'Upload at least one item photo','订单详情':'Order details','校内站点':'Campus pickup station',
+  '选择一个离你最近的站点。物品送达站点后，':'Choose the station nearest to you. After the item arrives, ',
+  '由买家现场验货确认':'the buyer inspects it on site','确认无误后完成交易，货款才会转给卖家，双方都放心。':'only then is the deal completed and payment released to the seller.',
+  '东门驿站':'East Gate Station','图书馆站点':'Library Station','宿舍区站点':'Dorm Area Station',
+  '距离你 300m · 营业 9:00–21:00 · 当前空闲':'300m away · Open 9:00–21:00 · Not busy',
+  '距离你 650m · 营业 8:00–22:00 · 繁忙':'650m away · Open 8:00–22:00 · Busy',
+  '距离你 1.1km · 营业 10:00–20:00 · 空闲':'1.1km away · Open 10:00–20:00 · Not busy',
+  '暂无进行中订单，可先收藏常用的验货站点。':'No active orders. You can favorite a preferred inspection station.',
+  '保存站点偏好':'Save station preference','选择商品标签':'Select item tags','清空':'Clear',
+  '搜索标签，如：耳机、教材、收纳…':'Search tags, e.g. headphones, textbooks, storage…',
+  '完成（已选':'Done (','个标签）':'tags selected)','AI 接口设置':'AI API settings',
+  '本站已内置 AI 智能通道，无需任何配置——拍照识别、AI 描述、建议价开箱即用。下面仅为你想用自己的接口时的高级选项（一般不用填）':'AI is built in — photo recognition, descriptions and suggested prices work out of the box. The fields below are advanced options only.',
+  '接口地址（高级选项，一般不用填）':'API endpoint (advanced, usually leave blank)',
+  'API 密钥（高级选项，一般不用填）':'API key (advanced, usually leave blank)',
+  '模型名，如 Qwen/Qwen3-VL-8B-Instruct':'Model name, e.g. Qwen/Qwen3-VL-8B-Instruct',
+  '保存':'Save','清除自定义':'Clear custom','撤回该消息':'Recall message','取消':'Cancel',
+  '确认下单':'Confirm order','卖家：':'Seller: ','卖家库存':'Seller stock',
+  '交易流程：确认面交地点 → 买卖双方现场验货 → 交易完成。验货满意才付款，有问题可发起客服仲裁。':'Flow: confirm handover spot → inspect on site → complete the deal. Pay only after you are satisfied; support can step in if there is a problem.',
+  '再想想':'Not yet','下单成功':'Order placed','卖家已收到通知':'Seller has been notified',
+  '可到聊天页沟通验货细节':'Chat with the seller to arrange inspection details',
+  '确定要退出登录吗？':'Log out?','退出后你的商品与订单仍在市集中':'Your items and orders stay in the market.',
+  '下次登录原账号即可找回':'Sign back in to the same account to find them.',
+  '再逛逛':'Keep browsing','我':'Me','点击头像更换图片':'Tap avatar to change photo',
+  '昵称':'Nickname','给自己起个响亮的名字':'Pick a catchy name','性别':'Gender','保密':'Private',
+  '男':'Male','女':'Female','个性签名':'Bio','写一句签名，让同学更了解你…':'Write a short bio…',
+  '保存资料':'Save profile','我的收款码':'My payment QR code',
+  '上传你的收款码，买家验货确认后可扫码向你付款。支付宝、微信都可以传，只传一个就只展示一个。':'Upload your payment QR code. After inspection, the buyer can scan to pay. Alipay or WeChat Pay — one is enough.',
+  '支付宝收款码':'Alipay QR code','微信收款码':'WeChat Pay QR code','上传二维码':'Upload QR code',
+  '保存收款码':'Save QR codes','卖家收款码':"Seller's payment QR code",
+  '验货满意后扫码付款，付款后记得告知卖家 🦢':'Scan to pay after inspection, then let the seller know 🦢',
+  '首页':'Home','发布':'Post','消息':'Messages','我的':'Me',
+  '推荐':'Recommended','最新发布':'Newest','热门商品':'Trending','支持面交':'In-person handover',
+  '可送货':'Delivery available','可议价':'Negotiable','价格筛选':'Price filter','价格':'Price',
+  '精选':'Featured','全场':'All','全部':'All','¥100以上':'Over ¥100',
+  '我的发布':'My posts','筛选结果 ·':'Results ·','你还没有发布闲置，点底部「＋」试试':'You have not posted anything yet. Tap + below.',
+  '没有找到相关闲置，换个分类或关键词试试～':'No items found. Try another category or keyword.',
+  '清除全部':'Clear all','耳机':'Headphones','考研笔记':'Exam notes','收纳箱':'Storage box',
+  '雨伞':'Umbrella','充电宝':'Power bank','卫衣':'Hoodie','泡面':'Instant noodles','化妆品':'Makeup',
+  '教材书籍':'Textbooks','电子数码':'Electronics','电子数码配件':'Electronics accessories',
+  '生活用品':'Daily essentials','服饰鞋包':'Fashion & bags','文体用品':'Sports & stationery',
+  '宿舍家具':'Dorm furniture','美妆杂物':'Beauty & misc','食品零食':'Food & snacks',
+  '二次元周边':'Anime merch','其他闲置':'Other','专业课教材':'Course textbooks',
+  '考证资料':'Exam prep','课外读物':'Extra reading','笔记习题':'Notes & exercises',
+  '数据线':'Cable','鼠标键盘':'Keyboard & mouse','支架':'Stand','小配件':'Accessories',
+  '水杯':'Water bottle','清洁工具':'Cleaning supplies','床品织物':'Bedding','上衣':'Tops',
+  '裤装':'Pants','鞋子':'Shoes','包包':'Bags','配饰':'Accessories','文具':'Stationery',
+  '画板':'Drawing board','球类':'Balls','乐器':'Instruments','运动器材':'Sports gear',
+  '床上桌':'Bed desk','收纳架':'Shelf','椅子':'Chair','小置物架':'Small shelf',
+  '护肤小样':'Skincare samples','化妆工具':'Makeup tools','冲泡饮品':'Drinks',
+  '零食礼盒':'Snack box','特产':'Local treats','代餐食品':'Meal replacement',
+  '徽章':'Badge','立牌':'Acrylic stand','吧唧':'Badge','海报':'Poster','谷圈周边':'Anime goods',
+  'cos道具':'Cosplay props','未归类杂项':'Miscellaneous','鼠标':'Mouse','键盘':'Keyboard',
+  '已售出':'Sold','求购':'Wanted','收':'Wanted','心理价':'Target price','卖家很懒，没有写描述～':'The seller did not write a description.',
+  '商品已下架':'Item removed','匿名用户':'Anonymous user','群':'Group','群主':'Group owner',
+  '创建了本群':'created this group','位成员':'members','已加入':'Joined','撤回了一条消息':'recalled a message',
+  '表情包':'Sticker','图片':'Photo','收到':'Got it','看看':'Take a look','出物啦':'Listed!','靠谱':'Reliable',
+  '等你消息':'Waiting to hear from you','卖家快捷语':'Seller quick replies','买家快捷语':'Buyer quick replies',
+  '在线 · 消息实时送达':'Online · Messages arrive instantly','离线 · 消息会保留':'Offline · Messages are kept',
+  '来捡便宜啦！':'Come grab a bargain!','闲置交给我，帮它找新家鹅':'Let me help this item find a new home.',
+  '看看有没有你需要的宝贝鹅？':'See if there is something you need!','鹅鹅！今天捡漏了吗':'Found any bargains today?',
+  '当前版本':'Current version','更新':'updated','已是最新':'Up to date',
+  '我的发布':'My posts','卖出的订单':'Sold orders','买入的订单':'Bought orders','我的收藏':'Favorites',
+  '浏览于':'Viewed on','今天':'Today','我买':'Bought by me','我卖':'Sold by me',
+  '还没有发布闲置，点底部「＋」发布第一件':'Nothing posted yet. Tap + below to post your first item.',
+  '暂无浏览记录':'No browsing history','收藏夹空空的，去逛逛吧':'Your favorites are empty — go explore!',
+  '暂无相关订单':'No related orders','次浏览':'views','人收藏':'favorites',
+  '订单状态已更新':'Order status updated','暂无订单':'No orders','去首页挑一件闲置，体验担保交易吧':'Find something on Home and try secure trading.',
+  '担保交易流程：自提面交 = 确认面交地点 → 现场验货 → 交易完成；送货上门 = 下单支付（含跑腿费）→ 卖家配送 → 买家验收。货款全程由平台担保。':'Secure trading: pickup = confirm spot → inspect on site → complete; delivery = pay (incl. fee) → seller delivers → buyer inspects. Payment is held by the platform.',
+  '去逛逛':'Browse','我是买家 · 卖家 ':'I am the buyer · Seller: ','我是卖家 · 买家 ':'I am the seller · Buyer: ',
+  '送至 ':'Deliver to ','送货上门':'Home delivery','已结算':'Settled','担保交易中':'In escrow',
+  '交易方式':'Handover','配送地址':'Delivery address','跑腿费':'Delivery fee','面交地点':'Handover spot',
+  '合计金额':'Total','商品':'Item','买家备注':'Buyer note','未填写':'Not provided',
+  '修改配送地址或补充说明':'Edit delivery address or add a note','补充面交约定':'Add handover details',
+  '地点/地址可在聊天窗口协商，改完后在上方保存，双方同步可见':'You can agree on the place in chat; save above and both sides will see it.',
+  '补充收货说明，如：放门口即可':'Delivery note, e.g. leave at the door',
+  '面交补充，如：周三下午在图书馆门口':'Handover note, e.g. Wednesday afternoon at the library entrance',
+  '查看卖家收款码':"View seller's payment QR code",
+  '买家请保持手机畅通，收货时当面检查商品再确认；有问题可发起客服仲裁。':'Keep your phone reachable, inspect the item on arrival, then confirm. Support can help if there is an issue.',
+  '地点可随时在聊天中协商调整；现场验货满意后再确认完成，有问题可当场发起退款。':'You can adjust the place in chat anytime; confirm only after inspection. Refunds can be requested on site.',
+  '联系':'Contact','提醒卖家发货':'Remind seller to ship','提醒卖家确认地点':'Remind seller to confirm the spot',
+  '确认收货':'Confirm receipt','前往面交':'Go to handover','确认交易完成':'Confirm completion',
+  '评价本次交易':'Rate this trade','开始备货配送':'Start preparing delivery','确认面交地点':'Confirm handover spot',
+  '配送中，等待买家收货':'Out for delivery; waiting for buyer','等待买家赴约':'Waiting for buyer to arrive',
+  '等待买家确认':'Waiting for buyer confirmation','等待买家验货确认':'Waiting for buyer inspection',
+  '已提醒卖家发货 📮':'Seller reminded to ship 📮','已提醒卖家确认面交地点 📮':'Seller reminded to confirm the spot 📮',
+  '交易完成 🎉':'Trade complete 🎉','感谢你的支持 ✨':'Thanks for your support ✨',
+  '已下单':'Order placed','确认面交地点':'Confirm handover spot','买卖双方现场验货':'On-site inspection',
+  '买家已支付，交易完成':'Buyer paid; trade complete','卖家备货配送':'Seller preparing delivery',
+  '买家收货验货':'Buyer inspects on arrival','待卖家配送':'Awaiting seller dispatch','配送中':'Out for delivery',
+  '待买家收货':'Awaiting buyer receipt','待确认地点':'Awaiting spot confirmation','待现场验货':'Awaiting inspection',
+  '验货中':'Inspecting','已完成':'Completed',
+  '等待买家到站':'Waiting for buyer at station','买家到场验货后交易才会完成':'The trade completes only after on-site inspection.',
+  '确认到站':'Confirm arrival','验货完成，确认收货':'Inspected — confirm receipt',
+  '已保存站点偏好：':'Saved station preference: ',
+  '网络较慢，正在重试…':'Slow network, retrying…','连接超时，请检查网络后重试':'Connection timed out. Check your network and retry.',
+  '组件加载失败，请刷新':'Component failed to load; refresh the page','连接断开，自动重连':'Disconnected, reconnecting',
+  '切换节点…':'Switching server…','重连中…':'Reconnecting…','内容太大无法上传，请删掉几张图片':'File too large; remove some photos.',
+  '网络未连接，已暂存，恢复后自动发送':'Offline; saved and will send when reconnected',
+  '正在为你分配账号…':'Assigning an account for you…','请输入昵称':'Please enter a nickname',
+  '请输入密码':'Please enter a password','该昵称已被注册，密码不匹配':'Nickname taken; password does not match',
+  '欢迎你，':'Welcome, ','已为你分配账号':'Assigned account ','已进入访客账号':'Entered guest account ',
+  '请稍等，正在准备账号…':'One moment, preparing your account…',
+  '先上传照片才能识别哦':'Upload a photo first to recognize it','看图识别通道未就绪，请稍后重试':'Photo recognition is not ready; try again shortly',
+  '看图识别通道未配置，文字生成描述不受影响':'Photo recognition is not configured; text descriptions still work',
+  'AI 正在识别图片…':'AI is recognizing the photo…','识别完成':'Recognition complete','识别失败，点 ↻ 重试':'Recognition failed; tap ↻ to retry',
+  'AI 识别完成，标签/成色/描述/建议价已填好 ✨':'AI recognition complete — tags, condition, description and price are filled in ✨',
+  '闲鹅描述已生成 ✨':'Xian E description generated ✨','AI 通道暂不可用，已用本地文案 ✏️':'AI unavailable; used a local template ✏️',
+  '上传照片后自动识别':'Auto-recognizes after upload','已载入原商品信息，可修改后保存':'Original item loaded; edit and save.',
+  '描述一下物品的成色、购买时间、交易方式…':'Describe the condition, purchase time and handover method…',
+  '描述你想收的东西、接受成色、预算说明…':'Describe what you want, acceptable condition and budget…',
+  '收购心理价':'Target buy price','求购帖可以不上图，直接发布':'Wanted posts can be published without a photo.',
+  '发布求购帖':'Post a wanted ad','编辑求购':'Edit wanted ad','编辑商品':'Edit item','保存求购':'Save wanted ad',
+  '保存修改':'Save changes','至少上传一张照片哦 📷（收闲置求购帖可不上图）':'Upload at least one photo 📷 (wanted posts may skip photos).',
+  '请填写正确的价格':'Enter a valid price','请选择至少一个商品标签':'Select at least one item tag',
+  '开启送货上门请填写跑腿费（可填 0 表示免跑腿费）':'Enter a delivery fee when delivery is enabled (0 means free).',
+  '请填写收购心理价':'Enter your target buy price','原商品已不存在':'The original item no longer exists',
+  '修改已保存 ✅':'Changes saved ✅','发布成功 ✅':'Posted ✅',
+  '先登录再迁移':'Log in first to migrate','网络未连接，稍后再试':'Offline; try again later',
+  '正在从旧版总线收集商品…':'Collecting items from the old market…','旧版没有可迁移的商品':'No old items to migrate',
+  '迁移失败，请重试':'Migration failed; try again','件商品到新版市集 ✅':' items migrated to the new market ✅',
+  '资料编辑功能开发中～':'Profile editing is coming soon～','先登录才能设置收款码哦':'Log in first to set up payment QR codes',
+  '支付宝码已就绪':'Alipay QR ready','微信码已就绪':'WeChat QR ready','图片读取失败，换一张试试':'Could not read the image; try another.',
+  '二维码图片太大，请裁剪后重试':'QR image is too large; crop it and retry',
+  '收款码已保存，买家验货确认后可查看 ✅':'QR codes saved; buyers can view them after inspection ✅',
+  '网络未连接，已保存本地，恢复后自动同步':'Offline; saved locally and will sync when reconnected.',
+  '卖家还没有上传收款码，可聊天中协商付款方式':'The seller has no payment QR yet; agree on payment in chat.',
+  '收到啦～已为你创建工单':'Got it — ticket created: ','客服会在 24 小时内处理并回复。':'Support will reply within 24 hours.',
+  '凭证图片已收到 📎 已附加到工单中，我们会尽快核实处理。':'Evidence received 📎 and attached to your ticket. We will review it soon.',
+  'AI 响应超时（45秒），请点 ↻ 重试':'AI timed out (45s); tap ↻ to retry',
+  '网络直连被拦截——该服务商不支持网页调用，请检查网络后重试':'Direct connection blocked by the provider; check your network and retry.',
+  '无法解析 AI 结果':'Could not parse the AI result','看图识别':'Photo recognition',
+  '自定义模型':'Custom model','免费智能通道':'Free AI channel',
+  '填了接口地址就要填密钥，或全部留空走免费通道':'If you set an endpoint, also set a key — or leave both blank for the free channel.',
+  'AI 接口已保存（本机存储）':'AI API settings saved on this device','已切换回免费智能通道':'Switched back to the free AI channel',
+  '已清除自定义接口，走免费通道':'Custom API cleared; using the free channel',
+  '没有匹配的标签':'No matching tags','AI 识别后自动生成标签，也可点下方按钮手动选择':'Tags are generated after AI recognition; you can also choose them manually below.',
+  '同类在售不足，暂无行情参考':'Not enough similar items for a price reference',
+  '闲鹅推荐价：':'Xian E suggested price: ','已填入闲鹅推荐价 ¥':'Filled in suggested price ¥','，可自由修改':' — feel free to edit',
+  '拍照识别、AI 描述、建议价开箱即用':'Photo recognition, AI descriptions and suggested prices work out of the box',
+  '群聊':'Group chat','常委':'Regular','主持':'Host','成员':'Members',
+};
+
+/* 词组级兜底：AI 通道不可用时，也能把常见的中文商品文案转成英文 */
+const PHRASE_EN={
+  '校园闲置':'Campus Market','闲鹅':'Xian E','闲置':'pre-loved item','商品':'item','卖家':'seller','买家':'buyer',
+  '出闲置':'Selling','收闲置':'Wanted','求购':'Wanted','出售':'Sell','自提':'pickup','面交':'in-person handover',
+  '送货上门':'home delivery','验货':'inspection','站点':'pickup station','东门驿站':'East Gate Station',
+  '图书馆站点':'Library Station','宿舍区站点':'Dorm Area Station','成色':'condition','全新':'brand new',
+  '九成新':'like new','八成新':'good condition','明显使用痕迹':'visible wear','有痕迹':'used',
+  '接受小刀':'open to offers','不接受小刀':'firm price','可小刀':'negotiable','小刀':'offers',
+  '收藏':'favorite','已收藏':'favorited','联系卖家':'Contact seller','立即下单':'Buy now',
+  '搜索':'Search','筛选':'Filter','重置':'Reset','取消':'Cancel','确认':'Confirm','保存':'Save',
+  '编辑':'Edit','删除':'Delete','发布':'Post','我的':'My','首页':'Home','消息':'Messages',
+  '鹅群':'Groups','订单':'Orders','客服':'Support','浏览记录':'History','二维码':'QR code',
+  '退出登录':'Log out','登录':'Log in','注册':'Sign up','密码':'Password','昵称':'Nickname',
+  '用户名':'Username','连接中':'Connecting','已连接':'Connected','网络':'Network','价格':'Price',
+  '库存':'Stock','描述':'Description','标签':'Tags','分类':'Category','教材书籍':'Textbooks',
+  '电子数码':'Electronics','电子数码配件':'Electronics accessories','生活用品':'Daily essentials',
+  '服饰鞋包':'Fashion & bags','文体用品':'Sports & stationery','宿舍家具':'Dorm furniture',
+  '美妆杂物':'Beauty & misc','食品零食':'Food & snacks','二次元周边':'Anime merch',
+  '其他闲置':'Other','耳机':'headphones','数据线':'cable','充电宝':'power bank','鼠标键盘':'keyboard and mouse',
+  '收纳箱':'storage box','雨伞':'umbrella','上衣':'top','球类':'ball','文具':'stationery','笔记':'notes',
+  '真题':'past papers','外套':'jacket','卫衣':'hoodie','篮球':'basketball','台灯':'desk lamp',
+  '护肤品':'skincare','无线':'wireless','蓝牙':'Bluetooth','高数':'Advanced Mathematics',
+  '英语四级':'CET-4','考研':'postgraduate exam','搬宿舍':'moving dorm','毕业':'graduation',
+  '推荐价':'suggested price','跑腿费':'delivery fee','免跑腿费':'free delivery','学院':'school',
+  '内容完整':'complete','正常使用痕迹':'normal signs of use','功能一切正常':'fully functional',
+  '欢迎':'Welcome','同学':'classmate','满意':'satisfied','时间':'time','地点':'place',
+};
+const PHRASE_KEYS=Object.keys(PHRASE_EN).sort((a,b)=>b.length-a.length);
+const TRANS_CACHE_KEY='cu_i18n_trans_v2';
+let TRANS_CACHE={};try{TRANS_CACHE=JSON.parse(localStorage.getItem(TRANS_CACHE_KEY)||'{}')||{};}catch(e){}
+const TRANS_PENDING=new Map(),TRANS_FAILED=new Set();
+let transTimer=null,transBusy=false;
+let LANG=['zh','en'].includes(new URLSearchParams(location.search).get('lang'))
+  ?new URLSearchParams(location.search).get('lang')
+  :(['zh','en'].includes(localStorage.getItem('cu_lang'))?localStorage.getItem('cu_lang'):'zh');
+
+const ORIG_TEXT=new WeakMap(),ORIG_ATTR=new WeakMap();
+const I18N_ATTRS=['placeholder','title','alt','aria-label'];
+const I18N_SKIP_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','CODE','PRE']);
+const hasZh=s=>typeof s==='string'&&/[\u3400-\u9fff]/.test(s);
+function t(k){const d=I18N[LANG]||I18N.zh;if(d[k]!=null)return d[k];if(UI_EN[k]!=null&&LANG==='en')return UI_EN[k];return k;}
+function saveTransCache(){try{localStorage.setItem(TRANS_CACHE_KEY,JSON.stringify(TRANS_CACHE));}catch(e){}}
+function phraseTranslate(s){
+  let out=s;
+  for(const k of PHRASE_KEYS)out=out.split(k).join(PHRASE_EN[k]);
+  return hasZh(out)?null:out;
+}
+function queueTrans(s){
+  if(!hasZh(s)||TRANS_CACHE[s]||TRANS_FAILED.has(s))return;
+  TRANS_PENDING.set(s,1);
+  clearTimeout(transTimer);
+  transTimer=setTimeout(flushTrans,320);
+}
+async function flushTrans(){
+  if(transBusy||!TRANS_PENDING.size)return;
+  transBusy=true;
+  const items=[...TRANS_PENDING.keys()].slice(0,48);
+  items.forEach(s=>TRANS_PENDING.delete(s));
+  let ok=false;
+  try{
+    const prompt='Translate the following Chinese strings into natural, concise English for a campus second-hand marketplace app. Keep emoji, numbers, placeholders such as {c}, ${...}, and punctuation structure. Return ONLY a JSON array of English strings in the same order.\n'+JSON.stringify(items);
+    const out=await aiChat([{role:'user',content:prompt}],null,true);
+    const m=String(out).match(/\[[\s\S]*\]/);
+    const arr=JSON.parse(m?m[0]:String(out));
+    if(Array.isArray(arr)&&arr.length===items.length){
+      items.forEach((s,i)=>{
+        if(typeof arr[i]==='string'&&arr[i].trim()&&!/[\u3400-\u9fff]/.test(arr[i]))TRANS_CACHE[s]=arr[i].trim();
+        else TRANS_FAILED.add(s);
+      });
+      saveTransCache();
+      ok=true;
+    }
+  }catch(e){}
+  if(!ok)items.forEach(s=>TRANS_FAILED.add(s));
+  transBusy=false;
+  applyGlobalI18n();
+  if(TRANS_PENDING.size)setTimeout(flushTrans,420);
+}
+function tr(s){
+  if(LANG!=='en'||!hasZh(s))return s;
+  if(UI_EN[s]!=null)return UI_EN[s];
+  if(TRANS_CACHE[s])return TRANS_CACHE[s];
+  if(TRANS_FAILED.has(s))return s;
+  const ph=phraseTranslate(s);
+  if(ph){TRANS_CACHE[s]=ph;saveTransCache();return ph;}
+  queueTrans(s);
+  return s;
+}
+function i18nSkip(el){return !el||I18N_SKIP_TAGS.has(el.tagName)||!!el.closest('[data-i18n-skip]');}
+function translateTextNode(n){
+  if(!n.nodeValue||(!hasZh(n.nodeValue)&&!ORIG_TEXT.has(n)))return false;
+  if(i18nSkip(n.parentElement))return false;
+  let orig=ORIG_TEXT.get(n);
+  if(orig===undefined){orig=n.nodeValue;ORIG_TEXT.set(n,orig);}
+  const next=LANG==='en'?tr(orig):orig;
+  if(next!==n.nodeValue){n.nodeValue=next;return true;}
+  return false;
+}
+function translateAttrs(el){
+  if(i18nSkip(el))return false;
+  let map=ORIG_ATTR.get(el);
+  if(!map){map={};ORIG_ATTR.set(el,map);}
+  let changed=false;
+  for(const a of I18N_ATTRS){
+    const v=el.getAttribute(a);
+    if(v==null)continue;
+    let orig=map[a];
+    if(orig===undefined){orig=v;map[a]=v;}
+    const next=LANG==='en'?tr(orig):orig;
+    if(next!==v){el.setAttribute(a,next);changed=true;}
+  }
+  return changed;
+}
+function translateTree(root){
+  let changed=false;
+  if(root.nodeType===3)return translateTextNode(root);
+  if(root.nodeType!==1||i18nSkip(root))return changed;
+  changed=translateAttrs(root)||changed;
+  try{
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:n=>i18nSkip(n.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
+    });
+    while(w.nextNode())changed=translateTextNode(w.currentNode)||changed;
+  }catch(e){}
+  return changed;
+}
+function applyGlobalI18n(){if(document.body)translateTree(document.body);}
+(function initI18nObserver(){
+  try{
+    new MutationObserver(ms=>{
+      if(LANG!=='en')return;
+      let touched=false;
+      for(const m of ms){
+        if(m.type==='childList')m.addedNodes.forEach(n=>{if(translateTree(n))touched=true;});
+        else if(m.type==='characterData'&&translateTextNode(m.target))touched=true;
+      }
+      if(touched&&TRANS_PENDING.size){clearTimeout(transTimer);transTimer=setTimeout(flushTrans,320);}
+    }).observe(document.body,{childList:true,characterData:true,subtree:true});
+  }catch(e){}
+})();
+function setLang(lang){
+  LANG=lang==='en'?'en':'zh';
+  try{
+    localStorage.setItem('cu_lang',LANG);
+    if(typeof state==='object'&&state&&state.me)localStorage.setItem('cu_lang_'+state.me.name,LANG);
+  }catch(e){}
+  applyLoginI18n();
+  if(TRANS_PENDING.size){clearTimeout(transTimer);transTimer=setTimeout(flushTrans,200);}
+}
 function applyLoginI18n(){
-  $$('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
-  $$('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  $$('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(el.innerHTML!==v)el.innerHTML=v;});
+  $$('[data-i18n-ph]').forEach(el=>{const v=t(el.dataset.i18nPh);if(el.placeholder!==v)el.placeholder=v;});
   document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
-  const sw=$('#langSwitch');
-  if(sw)sw.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
+  document.title=LANG==='zh'?'校园闲置':'Campus Market';
+  $$('.lang-switch span[data-lang]').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
+  applyGlobalI18n();
 }
 (function initLang(){
-  const sw=$('#langSwitch');
-  if(sw)sw.querySelectorAll('span').forEach(s=>{
-    s.addEventListener('click',()=>{LANG=s.dataset.lang;localStorage.setItem('cu_lang',LANG);applyLoginI18n();});
+  $$('.lang-switch span[data-lang]').forEach(s=>{
+    s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setLang(s.dataset.lang);});
   });
   applyLoginI18n();
 })();
@@ -667,6 +1005,15 @@ async function doLogin(){
   showView('home',false);
 }
 function afterLogin(){
+  /* 语言按账号记忆：同一台设备换账号不会串语言 */
+  try{
+    const savedLang=localStorage.getItem('cu_lang_'+state.me.name);
+    if(savedLang==='en'||savedLang==='zh'){
+      LANG=savedLang;
+      localStorage.setItem('cu_lang',LANG);
+    }else localStorage.setItem('cu_lang_'+state.me.name,LANG);
+    applyLoginI18n();
+  }catch(e){}
   heartbeat();
   /* 登录成功后再触发一次跨节点取数：聊天/档案需要登录才能接收，
      手动登录往往晚于打开页面时的取数窗口，这里补一次（消息按 id/ts 幂等） */
@@ -1463,7 +1810,7 @@ function renderQuick(){
   const role=chatRole();
   const words=role==='seller'?QUICK_SELLER:QUICK_BUYER;
   const tip=role==='seller'?'卖家快捷语':'买家快捷语';
-  box.innerHTML=`<span class="quick-tip">${tip}</span>`+words.map(t=>`<span class="quick">${t}</span>`).join('');
+  box.innerHTML=`<span class="quick-tip">${tip}</span>`+words.map(w=>`<span class="quick" data-phrase="${w}">${w}</span>`).join('');
 }
 function renderChatHead(){
   /* 群聊头部：群名 + 成员数，无在线状态、无商品卡 */
@@ -1928,7 +2275,7 @@ $('#chatSend').addEventListener('click',()=>{
   if(i.value.trim()){sendChat(i.value);i.value='';}
   else{i.focus();toast('先输入内容再发送哦');}
 });
-$('#quickRow').addEventListener('click',e=>{if(e.target.classList.contains('quick'))sendChat(e.target.textContent);});
+$('#quickRow').addEventListener('click',e=>{const q=e.target.closest('.quick');if(q)sendChat(q.dataset.phrase||q.textContent);});
 $('#cGoOrder').addEventListener('click',()=>{
   const o=state.orders.find(o=>(o.seller===state.currentPeer||o.buyer===state.currentPeer));
   if(!o){toast('你和对方还没有订单');return;}
@@ -2605,31 +2952,56 @@ const BUY_DESC_LIB={
   '美妆杂物':['求收{c}！心理价{p}以内，保质期充裕、无过期无变质，有购买记录更佳。可当面核对批次质地，图物一致才确认收货～','收{c}！预算{p}左右，囤多想出的同学联系我～介意的批次可以当面看，校内面交或送货都行，诚信交易～'],
   '其他闲置':['蹲一个{c}！心理价{p}以内，成色不限能用就行。有闲置的同学直接联系我，可面交可送货，验货满意当场确认，平台担保放心～','收{c}！预算{p}左右（可小刀），新旧都行，图物一致即可。面交自提优先，也可送货到宿舍楼下，谢谢各位～'],
 };
+const DESC_LIB_EN={
+  '教材书籍':['{c}, {g}, complete with no missing pages. Cleared out after exams and ready for your revision. Pick up at a campus station and inspect on site before confirming — simple and safe.','{c} ({g}) with thorough notes and highlights. No longer needed, so passing it on at a low price. In-person handover on campus; confirm after inspection.'],
+  '电子数码配件':['{c}, {g}, fully functional and cleaned. Original accessories included, ready to use. You can test it at a campus station before confirming; feel free to ask anything.','{c} ({g}), lightly used and well cared for. Test it on site at the station, then complete the trade if everything works. Open to offers.'],
+  '生活用品':['{c}, {g}, from a dorm clear-out. Barely used, see photos for condition. Easy to hand over at a campus station; confirm once you are happy.','{c} ({g}), parting with it as I finish dorm life. Even better in person — come take a look at the station and grab it if it fits.'],
+  '服饰鞋包':['{c}, {g}, no tears or stains, washed and ready. True to size; try it on at the station if you like. On-site inspection is welcome.','{c} ({g}), worn only a few times. Real photos, no filters. Happy to meet so you can check the item before confirming.'],
+  '文体用品':['{c}, {g}, well maintained and fully usable. A great sports or study find at a fair price. Inspect at the station, then complete the trade.','{c} ({g}), left over from club activities. Works well and looks as shown. Come check it in person before confirming.'],
+  '宿舍家具':['{c}, {g}, a real dorm essential — only selling because I am moving. Compact and easy to carry. Hand over at a campus station with on-site inspection.','{c} ({g}), used for just a few months. Simple to set up and ready to use. Check it at the station; pickup on your way is convenient.'],
+  '美妆杂物':['{c}, {g}, plenty of shelf life left, purchased from a counter with records. Selling because it does not suit my skin. Happy to show the batch in person.','{c} ({g}), extra stock that I cannot finish. Stored well and unexpired, exactly as pictured. Confirm after inspection at the station.'],
+  '其他闲置':['{c}, {g}, a spare item looking for a new home. Works well; message me for details. On-site inspection at a campus station is welcome.','{c} ({g}), taking up space in my dorm. Low price for anyone who needs it. Message me with questions; meeting in person is safest.'],
+};
+const BUY_DESC_LIB_EN={
+  '教材书籍':['Looking for {c}! Need it for exam prep, budget around {p}. Condition is flexible as long as it is usable — notes and markings are welcome. Message me if you have one; pickup or delivery both work.',"Long-term wanted: {c}. Seniors, please check your drawers — budget around {p} (a little negotiable). Any edition with the right content works; more notes are a bonus. East Gate pickup preferred. Thanks!"],
+  '电子数码配件':['Wanted: {c}, budget {p}. Prefer like-new condition with no repair history. Happy to test it in person — photos, charging and function checks are all fine. Secure handover after inspection.',"Looking for {c}! Budget under {p}, packaging not important. Original box and accessories are a plus. Can meet at East Gate or your dorm for a quick test. Still waiting!"],
+  '生活用品':['Wanted: {c}, budget around {p}. Clean and usable is enough, condition is flexible. If you are clearing a dorm, I can pick up at your building and give the item a new home.',"Looking for {c}! Around {p}, new or used both fine as long as photos match. Can meet on campus or have it delivered to my door (I cover the delivery fee). Message me!"],
+  '服饰鞋包':['Wanted: {c}, budget under {p}. No tears or stains, size details can be discussed. Happy to try it on at a handover; no pressure if it does not fit. Friendly and secure trade.',"Looking for {c}! Budget {p}, good condition preferred and freshly washed. In-person inspection on campus, or delivery with the fee covered by me. Message me if you are selling."],
+  '文体用品':['Wanted: {c}, around {p}. Fully functional, light cosmetic wear is fine. You can test it before we trade; secure payment after inspection puts both sides at ease.',"Looking for {c}! Budget under {p}. Club members upgrading — I will take it if it still works. East Gate handover preferred, delivery can be arranged. Thanks!"],
+  '宿舍家具':['Wanted: {c}, budget under {p}. Sturdy and unbroken is all I need. Delivery to my dorm would be great (fee negotiable); I will confirm after inspecting it in person.',"Looking for {c}! Around {p}. If you are moving out, I can pick it up and help clear your dorm. Inspect on the spot and confirm right away — a win for both of us."],
+  '美妆杂物':['Wanted: {c}, budget under {p}. Plenty of shelf life, unexpired and unopened preferred; purchase records are a plus. Happy to check batch and texture in person before confirming.',"Looking for {c}! Around {p}, message me if you have extra stock. We can check the batch in person; campus pickup or delivery both work. Honest trade guaranteed."],
+  '其他闲置':['Wanted: {c}, budget under {p}. Condition is flexible as long as it works. Message me if you have one; in-person or delivery both fine. Confirm after inspection with secure payment.',"Looking for {c}! Around {p} (slightly negotiable), new or used both fine as long as photos match. Pickup preferred, but delivery to your dorm can be arranged. Thanks!"],
+};
 $('#aiDescBtn').addEventListener('click',async()=>{
-  /* 真 AI 优先：结合名称/分类/成色/价格生成；失败回退本地词库（保证离线可用） */
+  /* AI 提示词与本地兜底都跟随全站语言；英文用户得到纯英文生成结果 */
+  const en=LANG==='en';
   const cat=pubMajor()||'其他闲置';
+  const catLabel=en?tr(cat):cat;
+  const grade=state.pubGrade||'未知';
+  const gradeLabel=en?tr(grade):grade;
   const isBuy=state.pubKind==='buy';
   const price=$('#pubPrice').value;
-  $('#aiDescBtn').textContent='🦢 闲鹅生成中…';
+  $('#aiDescBtn').textContent=en?'🦢 Generating…':'🦢 闲鹅生成中…';
   try{
-    const txt=await aiChat([{role:'user',content:'你是校园二手交易平台"闲鹅"的文案助手。请直接输出一段' +(isBuy?'求购帖':'出售帖')+'描述（40-80字，口语化、真诚、带 emoji，不要标题不要引号不要解释）。信息：' + (aiRecName?'商品名='+aiRecName+'（必须围绕它写，不得虚构别的商品）；':'') + '分类=' + cat + '；成色=' + (state.pubGrade||'未知') + '；' + (isBuy?'求购心理价':'出价') + '=' + (price?'¥'+price:'未填') + '；描述要求：' + (isBuy?'你是求购者本人，用蹲收/求购的口吻（如"蹲一个""求收""学长学姐看过来"），表达想收购的意愿：说明想要的成色范围、心理价预算（可小刀的意思是预算上下可商量），交接方式灵活（可面交可送货）。绝对不要出现"出售""带走""卖出""低价出""捡漏"这类卖家词语':'突出成色、校内自提验货、放心交易') + '。' + ($('#pubDesc').value?'原描述（可润色）：'+$('#pubDesc').value.slice(0,80):'')}],null,true);
+    const prompt=en
+      ?`You are the copywriter for Xian E, a campus second-hand marketplace. Write ONE ${isBuy?'wanted':'for-sale'} description in natural English (40-80 words, friendly, casual, with an emoji; no title, no quotes, no explanation). Details: ${aiRecName?`Item name: ${aiRecName} (write only about this item). `:''}Category: ${catLabel}; Condition: ${gradeLabel}; ${isBuy?'Target price':'Asking price'}: ${price?'¥'+price:'not set'}. ${isBuy?'Write as the buyer: say you are looking for this item, mention acceptable condition and budget (negotiable means the budget is flexible), and that pickup or delivery both work. Never use seller wording such as selling, sold, low price or bargain.':'Highlight the condition, on-campus pickup with inspection, and a safe trade.'} ${$('#pubDesc').value?`Original draft to polish: ${$('#pubDesc').value.slice(0,120)}`:''}`
+      :'你是校园二手交易平台"闲鹅"的文案助手。请直接输出一段' +(isBuy?'求购帖':'出售帖')+'描述（40-80字，口语化、真诚、带 emoji，不要标题不要引号不要解释）。信息：' + (aiRecName?'商品名='+aiRecName+'（必须围绕它写，不得虚构别的商品）；':'') + '分类=' + cat + '；成色=' + grade + '；' + (isBuy?'求购心理价':'出价') + '=' + (price?'¥'+price:'未填') + '；描述要求：' + (isBuy?'你是求购者本人，用蹲收/求购的口吻，表达想收购的意愿：说明想要的成色范围、心理价预算（可小刀的意思是预算上下可商量），交接方式灵活（可面交可送货）。绝对不要出现卖家词语':'突出成色、校内自提验货、放心交易') + '。' + ($('#pubDesc').value?'原描述（可润色）：'+$('#pubDesc').value.slice(0,80):'');
+    const txt=await aiChat([{role:'user',content:prompt}],null,true);
     const clean=txt.trim().replace(/^["'「]+|["'」]+$/g,'');
-    if(clean){$('#pubDesc').value=clean.slice(0,240);toast('闲鹅描述已生成 ✨');}
-    else throw new Error('空结果');
+    if(clean){$('#pubDesc').value=clean.slice(0,280);toast(en?'Xian E description generated ✨':'闲鹅描述已生成 ✨');}
+    else throw new Error(en?'Empty AI result':'空结果');
   }catch(e){
-    /* 回退：本地词库 */
-    if(isBuy){
-      const p=price?'¥'+price:'预算范围内';
-      const lib=BUY_DESC_LIB[cat]||BUY_DESC_LIB['其他闲置'];
-      $('#pubDesc').value=lib[Math.floor(Math.random()*lib.length)].replace(/\{c\}/g,cat).replace(/\{p\}/g,p);
-    }else{
-      const g={'全新':'全新未拆封','九成新':'九成新，几乎无使用痕迹','八成新':'八成新，有正常使用痕迹','明显使用痕迹':'有明显使用痕迹但功能完好'}[state.pubGrade]||state.pubGrade;
-      const lib=DESC_LIB[cat]||DESC_LIB['其他闲置'];
-      $('#pubDesc').value=lib[Math.floor(Math.random()*lib.length)].replace(/\{c\}/g,cat).replace(/\{g\}/g,g);
-    }
-    toast('AI 通道暂不可用，已用本地文案 ✏️');
+    /* 回退：本地词库（英文界面使用英文模板，保证不会出现中文） */
+    const p=price?'¥'+price:(en?'within budget':'预算范围内');
+    const g=en
+      ?({'全新':'brand new unopened','九成新':'like new, almost unused','八成新':'good, with normal signs of use','明显使用痕迹':'visible wear but fully functional'}[grade]||gradeLabel)
+      :({'全新':'全新未拆封','九成新':'九成新，几乎无使用痕迹','八成新':'八成新，有正常使用痕迹','明显使用痕迹':'有明显使用痕迹但功能完好'}[grade]||grade);
+    const libSet=en?(isBuy?BUY_DESC_LIB_EN:DESC_LIB_EN):(isBuy?BUY_DESC_LIB:DESC_LIB);
+    const lib=libSet[cat]||libSet['其他闲置'];
+    $('#pubDesc').value=lib[Math.floor(Math.random()*lib.length)].replace(/\{c\}/g,catLabel).replace(/\{p\}/g,p).replace(/\{g\}/g,g);
+    toast(en?'AI unavailable; used a local template ✏️':'AI 通道暂不可用，已用本地文案 ✏️');
   }
-  $('#aiDescBtn').textContent='🦢 闲鹅生成描述';
+  $('#aiDescBtn').textContent=en?'🦢 Generate description with Xian E':'🦢 闲鹅生成描述';
 });
 function renderUpload(){
   const g=$('#upGrid');
@@ -2863,8 +3235,12 @@ async function aiRecognize(){
   $('#aiState').textContent='AI 正在识别图片…';
   try{
     const imgForAi=await shrinkImg(pubImgs[0]);
+    const en=LANG==='en';
     const catList=CATS.map(c=>c.major+'('+c.subs.join('/')+')').join('、');
-    const txt=await aiChat([{role:'user',content:'你是校园二手交易平台的商品识别助手。识别图片中的闲置物品，只输出一个 JSON 对象（禁止 markdown 代码块），字段：{"name":"商品名，12字内","cat":"分类，必须从这些里选：'+catList+'","cond":"成色，只能选：全新/九成新/八成新/明显使用痕迹","price":建议出价数字（人民币，校园二手行情，只给一个数）,"reason":"一句话定价理由，15字内"}'}],imgForAi);
+    const prompt=en
+      ?`You are the item recognition assistant for Xian E, a campus second-hand marketplace. Identify the pre-loved item in the photo and output ONE JSON object only (no markdown code block). Fields: {"name":"item name in English, within 12 words","cat":"category, must be one of these exact platform tokens: ${catList}","cond":"condition, must be one of these exact platform tokens: 全新/九成新/八成新/明显使用痕迹","price":"suggested RMB price, number only","reason":"one short pricing reason in English"}`
+      :'你是校园二手交易平台的商品识别助手。识别图片中的闲置物品，只输出一个 JSON 对象（禁止 markdown 代码块），字段：{"name":"商品名，12字内","cat":"分类，必须从这些里选：'+catList+'","cond":"成色，只能选：全新/九成新/八成新/明显使用痕迹","price":建议出价数字（人民币，校园二手行情，只给一个数）,"reason":"一句话定价理由，15字内"}';
+    const txt=await aiChat([{role:'user',content:prompt}],imgForAi);
     const d=parseAiJson(txt);
     const tags=aiMatchTags(d.cat);
     if(tags.size)state.pubTags=tags;else state.pubTags=new Set(['其他闲置']);
