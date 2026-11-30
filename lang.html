@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>闲鹅 · 登录（多语言版）</title>
+<link rel="stylesheet" href="style.css?v=5.49">
+<style>
+  /* ===== 本页独立样式（不影响主应用） ===== */
+  body{background:#EFE3D0;}
+  .phone{max-width:506px;margin:0 auto;height:100vh;background:#EFE3D0;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+  /* 右上角语言切换胶囊 */
+  .lang-switch{position:absolute;top:14px;right:14px;z-index:99;display:flex;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border:1.5px solid var(--latte);border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(150,110,70,.15);}
+  .lang-switch span{padding:6px 13px;font-size:12px;font-weight:700;color:var(--text3);cursor:pointer;user-select:none;transition:.2s;}
+  .lang-switch span.on{background:var(--orange);color:#fff;}
+  .login-card{position:relative;padding-top:64px;}
+  .login-logo img{width:96px;height:96px;border-radius:26px;object-fit:cover;box-shadow:0 6px 18px rgba(160,110,60,.25);}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 右上角：中英文切换 -->
+  <div class="lang-switch" id="langSwitch">
+    <span data-lang="zh" class="on">中文</span>
+    <span data-lang="en">EN</span>
+  </div>
+
+  <!-- 登录页（结构与主应用一致，文案走 i18n） -->
+  <div class="view" id="view-login" style="display:flex;">
+    <div class="login-card">
+      <div class="login-logo"><img src="img/logo.jpg" alt="goose"></div>
+      <div class="login-title" data-i18n="title">闲鹅 · 校园闲置</div>
+      <div class="login-sub" data-i18n="sub">登录后和大家共享同一个市集</div>
+      <span class="net-pill on-coffee" id="loginNet"><i></i><span data-i18n="connected">已连接</span></span>
+      <input class="login-input" id="liName" maxlength="16" data-i18n-ph="phName" placeholder="昵称 / 用户名">
+      <input class="login-input" id="liPass" type="password" maxlength="24" data-i18n-ph="phPass" placeholder="密码（首次输入即注册）">
+      <div class="login-err" id="loginErr"></div>
+      <div class="btn btn-orange login-btn" id="liGo" data-i18n="btnLogin">登录 / 注册</div>
+      <div class="btn btn-ghost2 login-btn" id="guestGo" data-i18n="btnGuest">游客登录 · 自动分配账号</div>
+      <div class="login-hint" data-i18n="hint">首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================== 中英文切换（独立演示页，初始中文） ================== */
+const I18N={
+  zh:{
+    title:'闲鹅 · 校园闲置',
+    sub:'登录后和大家共享同一个市集',
+    connected:'已连接',
+    phName:'昵称 / 用户名',
+    phPass:'密码（首次输入即注册）',
+    btnLogin:'登录 / 注册',
+    btnGuest:'游客登录 · 自动分配账号',
+    hint:'首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码',
+    demoAlert:(n)=>'演示页面：你输入了「'+n+'」（此页仅演示语言切换，未连接后端）',
+    demoGuest:()=>'演示页面：游客登录（此页仅演示语言切换，未连接后端）',
+    errName:'请先输入昵称',
+    errPass:'请输入密码',
+  },
+  en:{
+    title:'Xian E · Campus Market',
+    sub:'Log in to share the same marketplace',
+    connected:'Connected',
+    phName:'Nickname / Username',
+    phPass:'Password (first input = sign up)',
+    btnLogin:'Log in / Sign up',
+    btnGuest:'Guest login · Auto-assigned',
+    hint:'First time: enter nickname & password to sign up<br>Guest login needs no sign-up, auto-assigns a demo account (1~10)<br>Password only identifies you, avoid common ones',
+    demoAlert:(n)=>'Demo page: you typed "'+n+'" (language switch demo only, backend not connected)',
+    demoGuest:()=>'Demo page: guest login (language switch demo only, backend not connected)',
+    errName:'Please enter a nickname',
+    errPass:'Please enter a password',
+  },
+};
+const $=s=>document.querySelector(s);
+/* 初始语言：优先 URL 参数（?lang=en），其次本地记忆，默认中文 */
+let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cu_lang')||'zh';
+function applyLang(){
+  const d=I18N[LANG]||I18N.zh;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=d[el.dataset.i18n]||el.innerHTML;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=d[el.dataset.i18nPh]||el.placeholder;});
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+  document.querySelectorAll('#langSwitch span').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
+}
+document.querySelectorAll('#langSwitch span').forEach(s=>{
+  s.addEventListener('click',()=>{LANG=s.dataset.lang;localStorage.setItem('cu_lang',LANG);applyLang();});
+});
+applyLang();
+
+/* 登录按钮：演示交互（独立页不连后端） */
+$('#liGo').addEventListener('click',()=>{
+  const n=$('#liName').value.trim(),p=$('#liPass').value.trim(),err=$('#loginErr');
+  if(!n){err.textContent=I18N[LANG].errName;return;}
+  if(!p){err.textContent=I18N[LANG].errPass;return;}
+  err.textContent='';
+  alert(I18N[LANG].demoAlert(n));
+});
+$('#guestGo').addEventListener('click',()=>alert(I18N[LANG].demoGuest()));
+</script>
+</body>
+</html>
