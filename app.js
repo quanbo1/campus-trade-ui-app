@@ -11,6 +11,45 @@ const NS='campus2nd_m2/';
 const NS_OLD='campus2nd_v1/';
 /* 访客模式开关：true=隐藏登录页，自动分配 1~10 号账号；false=还原正常登录 */
 const GUEST_MODE=true;
+/* ================== 多语言（中/英）：登录页右上角切换，初始中文 ================== */
+const I18N={
+  zh:{
+    title:'闲鹅 · 校园闲置',sub:'登录后和大家共享同一个市集',
+    phName:'昵称 / 用户名',phPass:'密码（首次输入即注册）',
+    btnLogin:'登录 / 注册',btnGuest:'游客登录 · 自动分配账号',
+    hint:'首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码',
+    errName:'请输入昵称',errPass:'请输入密码',connecting:'正在连接市集…',
+    netSlow:'网络较慢，正在重试…',netTimeout:'连接超时，请检查网络后重试',
+    nameTaken:'该昵称已被注册，密码不匹配',welcome:'欢迎你，',
+    assigning:'正在为你分配账号…',
+  },
+  en:{
+    title:'Xian E · Campus Market',sub:'Log in to share the same marketplace',
+    phName:'Nickname / Username',phPass:'Password (first input = sign up)',
+    btnLogin:'Log in / Sign up',btnGuest:'Guest login · Auto-assigned',
+    hint:'First time: enter nickname & password to sign up<br>Guest login needs no sign-up, auto-assigns a demo account (1~10)<br>Password only identifies you, avoid common ones',
+    errName:'Please enter a nickname',errPass:'Please enter a password',connecting:'Connecting to market…',
+    netSlow:'Slow network, retrying…',netTimeout:'Connection timed out, check network and retry',
+    nameTaken:'Nickname taken, password mismatch',welcome:'Welcome, ',
+    assigning:'Assigning an account for you…',
+  },
+};
+let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cu_lang')||'zh';
+function t(k){const d=I18N[LANG]||I18N.zh;return d[k]!=null?d[k]:(I18N.zh[k]!=null?I18N.zh[k]:k);}
+function applyLoginI18n(){
+  $$('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
+  $$('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+  const sw=$('#langSwitch');
+  if(sw)sw.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
+}
+(function initLang(){
+  const sw=$('#langSwitch');
+  if(sw)sw.querySelectorAll('span').forEach(s=>{
+    s.addEventListener('click',()=>{LANG=s.dataset.lang;localStorage.setItem('cu_lang',LANG);applyLoginI18n();});
+  });
+  applyLoginI18n();
+})();
 const SEED_USERS=['爱整理的小周','数码 scavenger','早睡冠军','衣柜断舍离','上岸学长'];
 const SEED_PASS='123456';
 const SEED_PRODUCTS=[
@@ -551,9 +590,9 @@ if(GUEST_MODE){
   setTimeout(()=>{if(state.view==='splash'&&!state.me)showView('login');},1200);
   $('#guestGo').addEventListener('click',async()=>{
     const err=$('#loginErr');
-    if(err)err.textContent='正在为你分配账号…';
+    if(err)err.textContent=t('assigning');
     await autoGuest();
-    if(err&&err.textContent==='正在为你分配账号…')err.textContent='';
+    if(err&&err.textContent===t('assigning'))err.textContent='';
   });
 }else{
   $('#view-splash').addEventListener('click',()=>showView(state.me?'home':'login'));
@@ -565,7 +604,7 @@ async function autoGuest(){
   const err=$('#loginErr');
   const ok=await waitNet(10000);
   if(!mq||!mq.connected){
-    if(state.view==='login'&&err)err.textContent='网络较慢，正在重试…';
+    if(state.view==='login'&&err)err.textContent=t('netSlow');
     setTimeout(()=>{if(!state.me)autoGuest();},2000);
     return;
   }
@@ -604,25 +643,25 @@ async function doLogin(){
   const name=$('#liName').value.trim();
   const pass=$('#liPass').value;
   const err=$('#loginErr');
-  if(!name){err.textContent='请输入昵称';return;}
-  if(!pass){err.textContent='请输入密码';return;}
-  err.textContent='正在连接市集…';
+  if(!name){err.textContent=t('errName');return;}
+  if(!pass){err.textContent=t('errPass');return;}
+  err.textContent=t('connecting');
   await waitNet(10000);
   if(!mq||!mq.connected){
-    err.textContent='网络较慢，正在重试…';
+    err.textContent=t('netSlow');
     if(mq&&!mq.connected){try{mq.reconnect();}catch(e){}}
     await waitNet(10000);
-    if(!mq||!mq.connected){err.textContent='连接超时，请检查网络后重试';return;}
+    if(!mq||!mq.connected){err.textContent=t('netTimeout');return;}
   }
   const h=await hash(pass);
   const rec=state.users[name];
-  if(rec&&rec.pass!==h){err.textContent='该昵称已被注册，密码不匹配';return;}
+  if(rec&&rec.pass!==h){err.textContent=t('nameTaken');return;}
   if(!rec)pub(NS+'users/'+encodeURIComponent(name),{pass:h,ts:Date.now()},true);
   state.users[name]=rec||{pass:h,ts:Date.now()};
   state.me={name,pass:h};
   setStore('me',state.me);
   err.textContent='';
-  toast('欢迎你，'+name+' 🎉');
+  toast(t('welcome')+name+' 🎉');
   navStack=[];
   afterLogin();
   showView('home',false);
@@ -2169,9 +2208,9 @@ $('#goMigrate').addEventListener('click',async()=>{
   }catch(e){migrating=false;toast('迁移失败，请重试');}
 });
 /* ---------- 版本公告 ---------- */
-const APP_VERSION='v5.47';
+const APP_VERSION='v5.48';
 const CHANGELOG=[
-  {v:'v5.47',d:'11-26',cur:true,t:'清理无图商品（图片数据在数据迁移中丢失，重新发布即可）；交易流程优化与收款码提前到验货节点同步生效'},
+  {v:'v5.48',d:'11-30',cur:true,t:'登录页新增中英文切换（右上角「中文 | EN」胶囊）：登录页全部文案与登录/游客流程提示双语，选择自动记忆，初始中文'},
   {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
   {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
   {v:'v5.9.4',d:'11-20',t:'首页搜索框新增下拉筛选频道面板：推荐/最新发布/热门商品排序，支持面交/可议价筛选，11 个商品大类一键筛选；首页标题改为「闲鹅校园二手APP」'},
