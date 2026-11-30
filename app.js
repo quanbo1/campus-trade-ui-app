@@ -4,11 +4,8 @@
    ================================================================ */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-/* 【数据空间 v2】旧空间(campus2nd_v1)因历史多节点竞速已数据分裂且无法自愈，
-   全员切换到全新空间 campus2nd_m2：所有设备从零开始、只连主节点，天然一致。
-   旧空间的商品用「我的→迁移旧版商品」按钮手动迁入（在数据最全的设备上点一次） */
+/* 数据空间：全员统一使用 campus2nd_m2，只连主节点，保证各设备看到同一份市集数据 */
 const NS='campus2nd_m2/';
-const NS_OLD='campus2nd_v1/';
 /* 访客模式开关：true=隐藏登录页，自动分配 1~10 号账号；false=还原正常登录 */
 const GUEST_MODE=true;
 /* ================== 全站多语言（中/英）：全 App 文案、商品内容、AI 提示词统一切换 ================== */
@@ -68,7 +65,7 @@ const UI_EN={
   '联系卖家':'Contact seller','立即下单':'Buy now','对方':'Other party','查看订单':'View order',
   '说点什么…':'Say something…','消息列表':'Messages','列表':'List','校园闲置用户':'Campus Market user',
   '编辑资料':'Edit profile','我的订单':'My orders','个进行中':'in progress','浏览记录':'History',
-  '客服反馈':'Support & feedback','我的二维码':'My QR code','迁移旧版商品':'Migrate old items',
+  '客服反馈':'Support & feedback','我的二维码':'My QR code',
   '退出登录':'Log out','客服中心':'Support center','常见问题 · 点击直接提问':'FAQ · Tap to ask directly',
   '商品有问题怎么办？':"What if there's a problem with the item?",
   '卖家不发货怎么办？':"What if the seller doesn't ship?",
@@ -2581,53 +2578,6 @@ function openSellerQr(seller){
   body.innerHTML=items.map(x=>`<div class="qr-slot"><div class="qr-slot-label">${x.t}收款码</div><div class="qr-box" style="border-style:solid;background:#fff;"><img src="${x.src}"></div></div>`).join('');
   $('#qrViewOverlay').classList.add('show');
 }
-/* ---------- 迁移旧版商品：从旧总线(campus2nd_v1)的 retained + 本机旧缓存收集商品，发布到新空间 ----------
-   在「数据最全的那台设备」上点一次即可，迁移结果为云端共享，其他设备自动收到 */
-let migrating=false;
-$('#goMigrate').addEventListener('click',async()=>{
-  if(!state.me){toast('先登录再迁移');return;}
-  if(migrating)return;
-  if(!mq||!mq.connected){toast('网络未连接，稍后再试');return;}
-  migrating=true;
-  toast('正在从旧版总线收集商品…');
-  const collected={};
-  const oldHandler=(t,p)=>{
-    try{
-      if(!t.startsWith(NS_OLD))return;
-      const path=t.slice(NS_OLD.length);
-      if(!path.startsWith('products/'))return;
-      if(!p)return;
-      const d=JSON.parse(p);
-      if(d&&d.name&&!d.sold)collected[d.id]=d;
-    }catch(e){}
-  };
-  const finish=async()=>{
-    try{mq.removeListener('message',oldHandler);}catch(e){}
-    try{mq.unsubscribe(NS_OLD+'products/+');}catch(e){}
-    /* 合并本机旧版缓存（旧 key cu_prods） */
-    try{
-      const oc=JSON.parse(localStorage.getItem('cu_prods')||'null');
-      if(Array.isArray(oc))oc.forEach(p=>{if(p&&p.id&&p.name&&!p.sold&&!collected[p.id])collected[p.id]=p;});
-    }catch(e){}
-    let n=0;
-    Object.values(collected).forEach(p=>{
-      try{
-        mq.publish(NS+'products/'+p.id,JSON.stringify(p),{qos:0,retain:true});
-        mirrorPublish(NS+'products/'+p.id,JSON.stringify(p),true);n++;
-      }catch(e){}
-    });
-    migrating=false;
-    toast(n?('已迁移 '+n+' 件商品到新版市集 ✅'):'旧版没有可迁移的商品');
-  };
-  try{
-    mq.on('message',oldHandler);
-    mq.subscribe(NS_OLD+'products/+',{},()=>{
-      /* retained 推送需要一点时间到齐 */
-      setTimeout(finish,3500);
-    });
-    setTimeout(()=>{if(migrating)finish();},6000);
-  }catch(e){migrating=false;toast('迁移失败，请重试');}
-});
 /* ---------- 版本公告 ---------- */
 const APP_VERSION='v5.48';
 const CHANGELOG=[
