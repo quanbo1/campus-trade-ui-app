@@ -446,6 +446,17 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .post-cmt-input{display:flex;gap:10px;margin-top:12px;}
 .post-cmt-input input{flex:1;height:38px;border:1px solid var(--line);border-radius:19px;background:var(--card);outline:none;padding:0 16px;font-size:12px;color:var(--brown);font-family:inherit;}
 .pc-send{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#F0A76C,var(--orange));border-radius:19px;padding:0 18px;display:flex;align-items:center;cursor:pointer;flex-shrink:0;}
+/* ========== v6.1 广场发帖弹窗 ========== */
+.pp-img-zone{margin-top:12px;background:#FAF5EB;border:1.5px dashed #E4C9A4;border-radius:14px;padding:16px 14px;text-align:center;transition:.15s;}
+.pp-img-zone:active{background:#F5EDDD;}
+.pp-text{width:100%;box-sizing:border-box;margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;color:var(--brown);font-family:inherit;resize:none;outline:none;transition:.15s;}
+.pp-text:focus{border-color:#E8B888;box-shadow:0 0 0 3px rgba(240,167,108,.15);}
+.pp-text::placeholder{color:var(--text3);}
+/* 首页语言分段胶囊（与登录页同款） */
+.lang-pill{display:flex;background:rgba(255,255,255,.92);border:1.5px solid var(--latte);border-radius:999px;overflow:hidden;box-shadow:0 2px 6px rgba(150,110,70,.18);flex-shrink:0;}
+.lang-pill span{padding:5px 11px;font-size:11px;font-weight:700;color:var(--text3);cursor:pointer;user-select:none;transition:.2s;line-height:1.4;}
+.lang-pill span.on{background:var(--orange);color:#fff;}
+.lang-pill span:active{transform:scale(.94);}
 /* ========== v6 我的订单：状态标签栏 + 轻拟物订单卡 ========== */
 .ord-tabs{display:flex;gap:6px;padding:12px 14px 6px;overflow-x:auto;flex-shrink:0;-webkit-overflow-scrolling:touch;}
 .ord-tabs::-webkit-scrollbar{display:none;}
