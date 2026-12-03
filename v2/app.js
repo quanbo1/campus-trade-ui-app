@@ -2334,57 +2334,85 @@ function openSellerQr(seller){
   body.innerHTML=items.map(x=>`<div class="qr-slot"><div class="qr-slot-label">${x.t}收款码</div><div class="qr-box" style="border-style:solid;background:#fff;"><img src="${x.src}"></div></div>`).join('');
   $('#qrViewOverlay').classList.add('show');
 }
-/* ---------- 迁移旧版商品：从旧总线(campus2nd_v1)的 retained + 本机旧缓存收集商品，发布到新空间 ----------
-   在「数据最全的那台设备」上点一次即可，迁移结果为云端共享，其他设备自动收到 */
+/* ---------- 从老版本全量迁移：商品（含已售）+ 订单 + 账号 + 资料档案 ----------
+   从老版总线(campus2nd_m2)的 retained 收集，发布到 V2 空间(campus2nd_v2)；
+   V2 首次联网自动迁移一次，也可在「我的」页手动点按钮重跑，结果云端共享 */
 let migrating=false;
-$('#goMigrate').addEventListener('click',async()=>{
-  if(!state.me){toast('先登录再迁移');return;}
+function runMigration(done){
   if(migrating)return;
-  if(!mq||!mq.connected){toast('网络未连接，稍后再试');return;}
+  if(!mq||!mq.connected){if(done)done(null);return;}
   migrating=true;
-  toast('正在从旧版总线收集商品…');
   const collected={};
   const oldHandler=(t,p)=>{
     try{
       if(!t.startsWith(NS_OLD))return;
       const path=t.slice(NS_OLD.length);
-      if(!path.startsWith('products/'))return;
+      let kind=null;
+      if(path.startsWith('products/'))kind='products';
+      else if(path.startsWith('orders/'))kind='orders';
+      else if(path.startsWith('users/'))kind='users';
+      else if(path.startsWith('profiles/'))kind='profiles';
+      if(!kind)return;
       if(!p)return;
       const d=JSON.parse(p);
-      if(d&&d.name&&!d.sold)collected[d.id]=d;
+      if(d&&(d.id||d.name))collected[kind+'/'+(d.id||d.name)]=d;
     }catch(e){}
   };
-  const finish=async()=>{
+  const finish=()=>{
     try{mq.removeListener('message',oldHandler);}catch(e){}
-    try{mq.unsubscribe(NS_OLD+'products/+');}catch(e){}
-    /* 合并本机旧版缓存（旧 key cu_prods） */
-    try{
-      const oc=JSON.parse(localStorage.getItem('cu_prods')||'null');
-      if(Array.isArray(oc))oc.forEach(p=>{if(p&&p.id&&p.name&&!p.sold&&!collected[p.id])collected[p.id]=p;});
-    }catch(e){}
-    let n=0;
-    Object.values(collected).forEach(p=>{
+    ['products','orders','users','profiles'].forEach(k=>{try{mq.unsubscribe(NS_OLD+k+'/+');}catch(e){}});
+    let n={products:0,orders:0,users:0,profiles:0};
+    Object.keys(collected).forEach(key=>{
+      const kind=key.split('/')[0];
+      const d=collected[key];
       try{
-        mq.publish(NS+'products/'+p.id,JSON.stringify(p),{qos:0,retain:true});
-        mirrorPublish(NS+'products/'+p.id,JSON.stringify(p),true);n++;
+        const topic=NS+kind+'/'+key.slice(kind.length+1);
+        mq.publish(topic,JSON.stringify(d),{qos:0,retain:true});
+        mirrorPublish(topic,JSON.stringify(d),true);n[kind]++;
       }catch(e){}
     });
     migrating=false;
-    toast(n?('已迁移 '+n+' 件商品到新版市集 ✅'):'旧版没有可迁移的商品');
+    const total=n.products+n.orders+n.users+n.profiles;
+    if(done)done(total?n:null);
   };
   try{
     mq.on('message',oldHandler);
-    mq.subscribe(NS_OLD+'products/+',{},()=>{
+    mq.subscribe([NS_OLD+'products/+',NS_OLD+'orders/+',NS_OLD+'users/+',NS_OLD+'profiles/+'],{},()=>{
       /* retained 推送需要一点时间到齐 */
-      setTimeout(finish,3500);
+      setTimeout(finish,4500);
     });
-    setTimeout(()=>{if(migrating)finish();},6000);
-  }catch(e){migrating=false;toast('迁移失败，请重试');}
+    setTimeout(()=>{if(migrating)finish();},9000);
+  }catch(e){migrating=false;if(done)done(null);}
+}
+$('#goMigrate').addEventListener('click',()=>{
+  if(!state.me){toast('先登录再迁移');return;}
+  if(!mq||!mq.connected){toast('网络未连接，稍后再试');return;}
+  toast('正在从老版本收集数据…');
+  runMigration(n=>{
+    toast(n?('已从老版本迁移：'+n.products+' 件商品、'+n.orders+' 个订单、'+n.users+' 个账号、'+n.profiles+' 份资料 ✅'):'老版本没有可迁移的数据');
+    if(n){renderGoods();renderProfile();if(state.view==='mylist')renderMyList();}
+    setStore('v2_migrated',1);
+  });
 });
+/* V2 首次联网自动迁移一次（无需手动操作） */
+function autoMigrateOnce(){
+  if(getStore('v2_migrated'))return;
+  if(!state.me){setTimeout(autoMigrateOnce,3000);return;}
+  if(!mq||!mq.connected){setTimeout(autoMigrateOnce,3000);return;}
+  runMigration(n=>{
+    if(n){
+      setStore('v2_migrated',1);
+      renderGoods();renderProfile();
+      toast('已同步老版本数据：'+n.products+' 件商品、'+n.orders+' 个订单 🦢');
+    }
+  });
+}
+setTimeout(autoMigrateOnce,2500);
 /* ---------- 版本公告 ---------- */
-const APP_VERSION='v6.0';
+const APP_VERSION='v6.1';
 const CHANGELOG=[
-  {v:'v6.0',d:'12-03',cur:true,t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
+  {v:'v6.1',d:'12-03',cur:true,t:'首次打开自动同步老版本全部数据：商品（含已售）、订单、账号、头像资料一键迁移到 V2；用原来的用户名登录即可看到自己的订单'},
+  {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
   {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
   {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
   {v:'v5.9.4',d:'11-20',t:'首页搜索框新增下拉筛选频道面板：推荐/最新发布/热门商品排序，支持面交/可议价筛选，11 个商品大类一键筛选；首页标题改为「闲鹅校园二手APP」'},
