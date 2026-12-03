@@ -184,7 +184,7 @@ function applyLangUI(){
   document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
   /* 静态 data-i18n（登录页） */
   $$('[data-i18n]').forEach(el=>{el.innerHTML=LANG==='en'?(TRAN[el._i18nSrc]||(el._i18nSrc||el.innerHTML)):el._i18nSrc;});
-  const hb=$('#homeLangBtn');if(hb)hb.textContent=LANG==='en'?'中':'EN';
+  const hb=$('#homeLangBtn');if(hb)hb.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
   const sw=$('#langSwitch');
   if(sw)sw.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.lang===LANG));
 }
@@ -201,7 +201,7 @@ function setLang(l){
   const sw=$('#langSwitch');
   if(sw)sw.querySelectorAll('span').forEach(s=>s.addEventListener('click',()=>setLang(s.dataset.lang)));
   const hb=$('#homeLangBtn');
-  if(hb)hb.addEventListener('click',()=>setLang(LANG==='en'?'zh':'en'));
+  if(hb)hb.querySelectorAll('span').forEach(s=>s.addEventListener('click',()=>setLang(s.dataset.lang)));
   if(LANG==='en'){i18nApplying=true;applyLangUI();trDom(document.body);i18nApplying=false;}
   else applyLangUI();
   /* 动态渲染内容实时翻译（防抖） */
@@ -2409,9 +2409,9 @@ function autoMigrateOnce(){
 }
 setTimeout(autoMigrateOnce,2500);
 /* ---------- 版本公告 ---------- */
-const APP_VERSION='v6.1';
+const APP_VERSION='v6.2';
 const CHANGELOG=[
-  {v:'v6.1',d:'12-03',cur:true,t:'首次打开自动同步老版本全部数据：商品（含已售）、订单、账号、头像资料一键迁移到 V2；用原来的用户名登录即可看到自己的订单'},
+  {v:'v6.2',d:'12-03',cur:true,t:'界面细节修复：发帖弹窗全新设计（图片区在文字上方）、评论弹窗居中显示、首页语言键改「中文/EN」分段胶囊、吉祥物与表情包图片补齐、资料编辑恢复正常使用'},
   {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
   {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
   {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
@@ -2520,21 +2520,29 @@ $('#plazaTabs').addEventListener('click',e=>{
   renderPlaza();
 });
 /* 发帖 */
+function ppResetImg(){
+  state.ppImg=null;
+  $('#ppImgPrev').style.display='none';
+  $('#ppImgEmpty').style.display='block';
+  $('#ppImgPrevEl').src='';
+  $('#ppImgInput').value='';
+}
 $('#plazaPostBtn').addEventListener('click',()=>{
   if(!state.me){toast('先登录才能发帖哦');return;}
-  $('#ppText').value='';$('#ppImgName').textContent='';$('#ppImgPrev').style.display='none';$('#ppImgPrevEl').src='';state.ppImg=null;
+  $('#ppText').value='';ppResetImg();
   $('#plazaPostOverlay').classList.add('show');
-  setTimeout(()=>$('#ppText').focus(),120);
 });
 $('#ppClose').addEventListener('click',()=>$('#plazaPostOverlay').classList.remove('show'));
-$('#ppImgBtn').addEventListener('click',()=>$('#ppImgInput').click());
+$('#ppImgEmpty').addEventListener('click',()=>$('#ppImgInput').click());
+$('#ppImgDel').addEventListener('click',()=>ppResetImg());
 $('#ppImgInput').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f)return;
   const d=await compressImg(f);
   state.ppImg=d;
-  $('#ppImgName').textContent='图片已就绪 ✓';
-  $('#ppImgPrevEl').src=d;$('#ppImgPrev').style.display='block';
+  $('#ppImgPrevEl').src=d;
+  $('#ppImgEmpty').style.display='none';
+  $('#ppImgPrev').style.display='block';
 });
 $('#ppSubmit').addEventListener('click',()=>{
   const text=$('#ppText').value.trim();
@@ -2694,7 +2702,6 @@ $$('.sublist').forEach(list=>list.addEventListener('click',e=>{
   else openDetail(el.dataset.id);
 }));
 $('#goSupport').addEventListener('click',()=>showView('support'));
-$('#editProfile').addEventListener('click',()=>toast('资料编辑功能开发中～'));
 /* 偏好档案模块已按需求移除（有备份，需要时可恢复） */
 
 /* ---------- 客服中心（机器人） ---------- */
