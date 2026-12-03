@@ -7,7 +7,7 @@
 <title>校园闲置 V2 · 广场版</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=6.00">
+<link rel="stylesheet" href="style.css?v=6.20">
 </head>
 <body>
 
@@ -81,7 +81,7 @@
         <h2>闲鹅</h2>
         <div class="home-tools">
           <span class="net-pill on-coffee" id="homeNet"><i></i>连接中…</span>
-          <div class="lang-mini" id="homeLangBtn" title="Language">EN</div>
+          <div class="lang-pill" id="homeLangBtn" title="Language"><span data-lang="zh">中文</span><span data-lang="en">EN</span></div>
           <div class="ann-btn" id="annBtn"><svg class="ic" width="17" height="17" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M14 9a5 5 0 0 1 0 6"/><path d="M17 6a9 9 0 0 1 0 12"/></svg></div>
         </div>
       </div>
@@ -241,19 +241,26 @@
 <div class="overlay center-overlay" id="plazaPostOverlay">
   <div class="ord-sheet" style="max-width:360px;">
     <div class="ord-head"><b>发布帖子</b><div class="cs-close" id="ppClose">✕</div></div>
-    <textarea id="ppText" rows="4" maxlength="500" placeholder="说点什么…分享闲置心得、求购信息、校园日常" style="margin-top:10px;"></textarea>
-    <div style="display:flex;align-items:center;gap:10px;margin:10px 4px 0;">
-      <div class="btn btn-ghost2" id="ppImgBtn" style="flex:0 0 auto;padding:9px 14px;font-size:12px;">🖼 加图片</div>
-      <span id="ppImgName" style="font-size:11px;color:var(--text3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+    <!-- 图片上传区在文字上方 -->
+    <div id="ppImgZone" class="pp-img-zone">
+      <input type="file" id="ppImgInput" accept="image/*" style="display:none;">
+      <div id="ppImgEmpty" style="text-align:center;cursor:pointer;">
+        <div style="font-size:24px;line-height:1;">🖼️</div>
+        <div style="font-size:12px;color:#C96F2E;font-weight:700;margin-top:6px;">添加图片</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px;">可选，让帖子更生动</div>
+      </div>
+      <div id="ppImgPrev" style="display:none;position:relative;">
+        <img id="ppImgPrevEl" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;display:block;">
+        <div id="ppImgDel" style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;">✕</div>
+      </div>
     </div>
-    <input type="file" id="ppImgInput" accept="image/*" style="display:none;">
-    <div id="ppImgPrev" style="margin-top:10px;display:none;"><img id="ppImgPrevEl" style="max-width:100%;max-height:150px;border-radius:12px;display:block;margin:0 auto;"></div>
+    <textarea id="ppText" class="pp-text" rows="4" maxlength="500" placeholder="说点什么…分享闲置心得、求购信息、校园日常"></textarea>
     <div class="btn btn-orange" id="ppSubmit" style="margin-top:14px;">发布</div>
   </div>
 </div>
 
 <!-- 帖子评论弹窗 -->
-<div class="overlay" id="plazaCmtOverlay">
+<div class="overlay center-overlay" id="plazaCmtOverlay">
   <div class="ord-sheet" style="max-width:380px;">
     <div class="ord-head"><b>评论</b><div class="cs-close" id="pcClose">✕</div></div>
     <div id="pcList" style="max-height:38vh;overflow-y:auto;"></div>
@@ -735,6 +742,6 @@
 
 </div>
 
-<script src="app.js?v=6.10"></script>
+<script src="app.js?v=6.20"></script>
 </body>
 </html>
