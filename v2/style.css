@@ -120,6 +120,7 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .hc-ico.on i{background:var(--orange-soft);box-shadow:inset 0 0 0 1.5px var(--orange);}
 .hc-ico.on span{color:var(--orange);font-weight:700;}
 .hc-ico:active i{transform:scale(.92);}
+.hc-ico i img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;}
 .hc-more{position:absolute;right:0;top:8px;width:34px;height:30px;background:linear-gradient(90deg,rgba(250,247,240,0),var(--cream) 30%);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);border-radius:15px 0 0 15px;}
 .hc-more.on{color:var(--orange);}
 .hc-more:active{opacity:.7;}
