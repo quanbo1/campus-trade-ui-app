@@ -1055,7 +1055,7 @@ const HF_SORTS=[{k:'rec',t:'推荐'},{k:'new',t:'最新发布'},{k:'hot',t:'热�
 const HF_TRADES=[{k:'face',t:'支持面交'},{k:'delivery',t:'可送货'},{k:'barg',t:'可议价'}];
 const HF_PRICES=[{t:'全部',v:null},{t:'¥0-20',v:[0,20]},{t:'¥20-50',v:[20,50]},{t:'¥50-100',v:[50,100]},{t:'¥100以上',v:[100,null]}];
 const HF_CONDS=['全新','九成新','八成新','明显使用痕迹'];
-const HF_CATS=[['教材书籍','📚'],['电子数码','📱'],['绘画文体','🎨'],['服饰鞋包','👗'],['宿舍好物','🛏️'],['二次元周边','🎀'],['食品零食','🍬'],['美妆个护','💄'],['运动器材','🏀'],['乐器','🎸'],['其他闲置','📦']];
+const HF_CATS=[['教材书籍','📚','img/cat1.jpg'],['电子数码','📱','img/cat2.jpg'],['绘画文体','🎨','img/cat3.jpg'],['服饰鞋包','👗','img/cat4.jpg'],['宿舍好物','🛏️','img/cat5.jpg'],['二次元周边','🎀','img/cat6.jpg'],['食品零食','🍬'],['美妆个护','💄'],['运动器材','🏀'],['乐器','🎸'],['其他闲置','📦']];
 /* 成色归一化：把历史值归到四个筛选档 */
 function normCond(c){
   if(!c)return '明显使用痕迹';
@@ -1102,7 +1102,7 @@ function handleHfClick(e,inPanel){
 function renderChannels(){
   const f=state.filter;
   $('#hcTabs').innerHTML=HF_SORTS.map(s=>`<div class="hc-tab ${(f.sort||'rec')===s.k?'on':''}" data-hfsort="${s.k}">${s.t}</div>`).join('');
-  $('#hcIcos').innerHTML=HF_CATS.map(([c,ico])=>`<div class="hc-ico ${f.tags.includes(c)?'on':''}" data-hfcat="${c}"><i>${ico}</i><span>${c}</span></div>`).join('');
+  $('#hcIcos').innerHTML=HF_CATS.map(([c,ico,im])=>`<div class="hc-ico ${f.tags.includes(c)?'on':''}" data-hfcat="${c}"><i>${im?`<img src="${im}" alt="">`:ico}</i><span>${c}</span></div>`).join('');
 }
 function hfRender(){
   renderChannels();
