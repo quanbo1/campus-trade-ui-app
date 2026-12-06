@@ -7,7 +7,7 @@
 <title>校园闲置 V2 · 广场版</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=6.23">
+<link rel="stylesheet" href="style.css?v=6.30">
 </head>
 <body>
 
@@ -229,8 +229,10 @@
       <div class="grp-ico-btn" id="plazaPostBtn" title="发帖" style="background:rgba(255,252,246,.9);">✎</div>
     </div>
     <div class="plaza-tabs" id="plazaTabs">
+      <div class="plaza-tab" data-pt="hot">🔥 热门</div>
       <div class="plaza-tab on" data-pt="all">最新</div>
-      <div class="plaza-tab" data-pt="pic">图文</div>
+      <div class="plaza-tab" data-pt="liked">点赞</div>
+      <div class="plaza-tab" data-pt="fav">收藏</div>
       <div class="plaza-tab" data-pt="mine">我的</div>
     </div>
   </div>
@@ -404,10 +406,6 @@
       <div class="card me-item" id="goQrCode">
         <div class="mico" style="background:#E4EEF9;">💳</div>
         <div class="mt">我的二维码</div><span class="arrow">›</span>
-      </div>
-      <div class="card me-item" id="goMigrate">
-        <div class="mico" style="background:#E7E3F6;">📦</div>
-        <div class="mt">从老版本迁移数据（商品/订单）</div><span class="arrow">›</span>
       </div>
     </div>
     <div class="btn btn-ghost logout-btn" id="logoutBtn">退出登录</div>
@@ -742,6 +740,6 @@
 
 </div>
 
-<script src="app.js?v=6.22"></script>
+<script src="app.js?v=6.30"></script>
 </body>
 </html>
