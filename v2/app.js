@@ -2385,16 +2385,6 @@ function runMigration(done){
     setTimeout(()=>{if(migrating)finish();},9000);
   }catch(e){migrating=false;if(done)done(null);}
 }
-$('#goMigrate').addEventListener('click',()=>{
-  if(!state.me){toast('先登录再迁移');return;}
-  if(!mq||!mq.connected){toast('网络未连接，稍后再试');return;}
-  toast('正在从老版本收集数据…');
-  runMigration(n=>{
-    toast(n?('已从老版本迁移：'+n.products+' 件商品、'+n.orders+' 个订单、'+n.users+' 个账号、'+n.profiles+' 份资料 ✅'):'老版本没有可迁移的数据');
-    if(n){renderGoods();renderProfile();if(state.view==='mylist')renderMyList();}
-    setStore('v2_migrated',1);
-  });
-});
 /* V2 首次联网自动迁移一次（无需手动操作） */
 function autoMigrateOnce(){
   if(getStore('v2_migrated'))return;
@@ -2410,9 +2400,9 @@ function autoMigrateOnce(){
 }
 setTimeout(autoMigrateOnce,2500);
 /* ---------- 版本公告 ---------- */
-const APP_VERSION='v6.2';
+const APP_VERSION='v6.3';
 const CHANGELOG=[
-  {v:'v6.2',d:'12-03',cur:true,t:'界面细节修复：发帖弹窗全新设计（图片区在文字上方）、评论弹窗居中显示、首页语言键改「中文/EN」分段胶囊、吉祥物与表情包图片补齐、资料编辑恢复正常使用'},
+  {v:'v6.3',d:'12-07',cur:true,t:'广场升级：新增热门/点赞/收藏筛选标签，帖子可收藏（⭐）；自己的帖子支持编辑重新发布（保留点赞评论收藏）'},
   {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
   {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
   {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
@@ -2461,12 +2451,20 @@ function esc(s){return (s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':
 function renderPlaza(){
   if(!state.me)return;
   const f=state.plazaFilter||'all';
+  /* 热度：点赞和评论权重高，收藏次之 */
+  const heat=p=>((p.likes||[]).length+(p.comments||[]).length)*3+((p.favs||[]).length)*2;
   const list=Object.values(state.posts)
     .filter(p=>p&&p.id&&p.text!=null)
-    .filter(p=>f==='pic'?(p.imgs&&p.imgs.length):(f==='mine'?p.from===state.me.name:true))
-    .sort((a,b)=>b.ts-a.ts);
+    .filter(p=>{
+      if(f==='liked')return (p.likes||[]).includes(state.me.name);
+      if(f==='fav')return (p.favs||[]).includes(state.me.name);
+      if(f==='mine')return p.from===state.me.name;
+      return true;
+    })
+    .sort(f==='hot'?(a,b)=>heat(b)-heat(a)||(b.ts-a.ts):(a,b)=>b.ts-a.ts);
   $('#plazaList').innerHTML=list.length?list.map(p=>{
     const liked=(p.likes||[]).includes(state.me.name);
+    const faved=(p.favs||[]).includes(state.me.name);
     const cmts=p.comments||[];
     return `<div class="card post-card" data-pid="${p.id}">
       <div class="post-head">
@@ -2475,12 +2473,13 @@ function renderPlaza(){
           <b>${esc(dispName(p.from))}</b>
           <span>${fmtChatTime(p.ts)}</span>
         </div>
-        ${p.from===state.me.name?`<div class="pa" data-pdel="${p.id}" style="padding:4px 10px;font-size:11px;">删除</div>`:''}
+        ${p.from===state.me.name?`<div class="pa" data-pedit="${p.id}" style="padding:4px 10px;font-size:11px;">✎ 编辑</div>`:''}
       </div>
       <div class="post-body">${esc(p.text)}</div>
       ${p.imgs&&p.imgs.length?`<div class="post-imgs">${p.imgs.map(x=>`<img src="${x}" loading="lazy">`).join('')}</div>`:''}
       <div class="post-acts">
         <div class="pa ${liked?'on':''}" data-plike="${p.id}">${liked?'❤':'🤍'} 点赞 ${(p.likes||[]).length||''}</div>
+        <div class="pa ${faved?'on':''}" data-pfav="${p.id}">${faved?'⭐':'☆'} 收藏 ${(p.favs||[]).length||''}</div>
         <div class="pa" data-pcmt="${p.id}">💬 评论 ${cmts.length||''}</div>
       </div>
       <div class="post-cmts">${cmts.slice(-3).map(c=>`<div class="pc-row"><b>${esc(dispName(c.from))}</b>${esc(c.text)}</div>`).join('')}${cmts.length>3?`<div class="pc-row" data-pcmt="${p.id}" style="color:#A85A20;cursor:pointer;">查看全部 ${cmts.length} 条评论…</div>`:''}</div>
@@ -2505,13 +2504,35 @@ $('#plazaList').addEventListener('click',e=>{
   }
   const cm=e.target.closest('[data-pcmt]');
   if(cm){openPlazaCmts(cm.dataset.pcmt);return;}
-  const dl=e.target.closest('[data-pdel]');
-  if(dl){
-    const p=state.posts[dl.dataset.pdel];if(!p)return;
-    if(confirm('删除这条帖子？')){pub(NS+'posts/'+p.id,null,true);delete state.posts[p.id];renderPlaza();toast('已删除');}
+  const fv=e.target.closest('[data-pfav]');
+  if(fv){
+    const p=state.posts[fv.dataset.pfav];if(!p)return;
+    p.favs=p.favs||[];
+    const i=p.favs.indexOf(state.me.name);
+    if(i>=0){p.favs.splice(i,1);toast('已取消收藏');}
+    else{p.favs.push(state.me.name);toast('已收藏 ⭐');}
+    savePost(p);return;
+  }
+  const ed=e.target.closest('[data-pedit]');
+  if(ed){
+    const p=state.posts[ed.dataset.pedit];if(!p)return;
+    openPlazaEditor(p);
     return;
   }
 });
+/* 编辑帖子：打开发帖弹窗并预填充原内容 */
+function openPlazaEditor(p){
+  state.ppEditId=p.id;
+  $('#ppText').value=p.text;
+  $('#plazaPostOverlay .ord-head b').textContent='编辑帖子';
+  if(p.imgs&&p.imgs[0]){
+    state.ppImg=p.imgs[0];
+    $('#ppImgPrevEl').src=state.ppImg;
+    $('#ppImgEmpty').style.display='none';
+    $('#ppImgPrev').style.display='block';
+  }else ppResetImg();
+  $('#plazaPostOverlay').classList.add('show');
+}
 /* 广场 tab 切换 */
 $('#plazaTabs').addEventListener('click',e=>{
   const tb=e.target.closest('[data-pt]');
@@ -2530,6 +2551,8 @@ function ppResetImg(){
 }
 $('#plazaPostBtn').addEventListener('click',()=>{
   if(!state.me){toast('先登录才能发帖哦');return;}
+  state.ppEditId=null;
+  $('#plazaPostOverlay .ord-head b').textContent='发布帖子';
   $('#ppText').value='';ppResetImg();
   $('#plazaPostOverlay').classList.add('show');
 });
@@ -2548,7 +2571,17 @@ $('#ppImgInput').addEventListener('change',async e=>{
 $('#ppSubmit').addEventListener('click',()=>{
   const text=$('#ppText').value.trim();
   if(!text){toast('写点什么再发布吧');return;}
-  const p={id:'p'+Date.now().toString(36),from:state.me.name,text,imgs:state.ppImg?[state.ppImg]:[],likes:[],comments:[],ts:Date.now()};
+  /* 编辑模式：更新原帖子，保留点赞/评论/收藏 */
+  if(state.ppEditId){
+    const p=state.posts[state.ppEditId];
+    if(p){p.text=text;p.imgs=state.ppImg?[state.ppImg]:[];p.edited=Date.now();savePost(p);}
+    state.ppEditId=null;
+    $('#plazaPostOverlay .ord-head b').textContent='发布帖子';
+    $('#plazaPostOverlay').classList.remove('show');
+    toast('帖子已更新 ✅');
+    return;
+  }
+  const p={id:'p'+Date.now().toString(36),from:state.me.name,text,imgs:state.ppImg?[state.ppImg]:[],likes:[],favs:[],comments:[],ts:Date.now()};
   savePost(p);
   $('#plazaPostOverlay').classList.remove('show');
   state.plazaFilter='all';
