@@ -20,8 +20,7 @@ body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-
 .btn-ghost{background:transparent;border:1.5px solid var(--latte);color:var(--latte);}
 /* 浅灰底橙字（与首页筛选按钮同款） */
 .btn-ghost2{background:#fff;border:1.5px solid #C4BEB4;color:var(--orange);box-shadow:0 1px 4px rgba(0,0,0,.06);}
-/* 登录页右上角中英文切换胶囊 */
-#view-login{position:relative;}
+/* 登录页右上角中英文切换胶囊（定位基准为 .view 本身，勿设 position:relative 以免覆盖 absolute 导致高度塌陷） */
 .lang-switch{position:absolute;top:14px;right:14px;z-index:20;display:flex;background:rgba(255,255,255,.9);border:1.5px solid var(--latte);border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(150,110,70,.15);}
 .lang-switch span{padding:6px 13px;font-size:12px;font-weight:700;color:var(--text3);cursor:pointer;user-select:none;transition:.2s;}
 .lang-switch span.on{background:var(--orange);color:#fff;}
