@@ -784,7 +784,7 @@ async function autoGuest(){
   }
   /* 等总线上的注册表（保留消息）到达，避免误判占用 */
   await new Promise(r=>setTimeout(r,2200));
-  if(state.me||state.view!=='splash')return;
+  if(state.me||(state.view!=='splash'&&state.view!=='login'))return;
   let pick=null;
   for(let i=1;i<=10;i++){if(!state.users[String(i)]){pick=String(i);break;}}
   if(pick){
@@ -803,9 +803,10 @@ async function autoGuest(){
   }
 }
 function guestLogin(name,passHash,tip){
-  if(!passHash)return;
+  if(!passHash){const err=$('#loginErr');if(err)err.textContent='访客账号数据还没同步好，再点一次试试';return;}
   state.me={name,pass:passHash};
   setStore('me',state.me);
+  const err=$('#loginErr');if(err)err.textContent='';
   navStack=[];
   if(tip)toast(tip+' 🦢');
   afterLogin();
