@@ -552,12 +552,13 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
     /* 模拟真机状态栏：高度加大让色块下缘与摄像头留出间隔，不再贴边 */
     --sat:64px;
   }
-  /* 状态栏安全区：淡黄色（奶油黄），下缘 8px 柔和过渡到页面白 */
-  .view{background:linear-gradient(180deg,#FAEDCF 0px,#FAEDCF calc(var(--sat,64px) - 8px),var(--cream) var(--sat,64px));}
+  /* 状态栏安全区：淡黄色（奶油黄），纯色无过渡 */
+  .view{background:linear-gradient(180deg,#FAEDCF var(--sat,64px),var(--cream) var(--sat,64px));}
   /* 登录页右上角语言胶囊：避让灵动岛 */
   .lang-switch{top:calc(14px + var(--sat,0px));}
-  /* 底部标签栏：加高留出 Home 条区域，文字不再贴屏底 */
-  .tabbar{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+  /* 底部标签栏：加高留出 Home 条区域 + 左右留边，两端 tab 不贴手机边缘 */
+  .tabbar{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:14px;padding-right:14px;}
+  .tab{width:62px;}
   .home-body,.me-body{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));}
   .home-body{padding-bottom:98px;}
   .me-body{padding-bottom:98px;}
