@@ -11,7 +11,7 @@ const NS_OLD='campus2nd_m2/';
 /* 访客模式开关：true=隐藏登录页，自动分配 1~10 号账号；false=还原正常登录 */
 const GUEST_MODE=true;
 /* ================== 多语言（中/英）：初始中文；登录页 + 首页右上角均可切换；全站显示文案覆盖 ==================
-   实现：显示层翻译（zh→en 词典 + DOM 文本替换，可逆）。数据/筛选/存储层不动（分类名等中文键保持原样），
+   实现：显示层翻译（zhen 词典 + DOM 文本替换，可逆）。数据/筛选/存储层不动（分类名等中文键保持原样），
    动态渲染的内容由 MutationObserver 实时翻译。 */
 const TRAN={
   /* 登录 */
@@ -36,7 +36,7 @@ const TRAN={
   '搜索闲置物品':'Search items','搜索闲置':'Search items','筛选':'Filter','筛选频道':'Filter channels',
   '闲置类型':'Item type','交易方式':'Trade method','商品分类':'Category','价格区间':'Price range',
   '清空筛选':'Clear filters','重置':'Reset','确定':'OK','取消':'Cancel','保存':'Save','清空':'Clear',
-  '🔥 热门搜索':'🔥 Trending','🗂️ 按分类挑选':'🗂️ By category',
+  ' 热门搜索':' Trending',' 按分类挑选':' By category',
   /* 分类（显示层翻译，数据键不动） */
   '教材书籍':'Textbooks','专业课教材':'Course textbooks','考证资料':'Exam materials','课外读物':'Reading','笔记习题':'Notes & exercises',
   '电子数码':'Electronics','耳机':'Headphones','数据线':'Cables','充电宝':'Power bank','鼠标键盘':'Mouse & keyboard','支架':'Stand','小配件':'Accessories',
@@ -55,11 +55,11 @@ const TRAN={
   '卖家':'Seller','卖家：':'Seller: ','正在出售 ·':'Selling ·','相似推荐':'Similar picks','举报':'Report',
   '不可小刀':'No bargaining','可小刀':'Negotiable','不接受小刀':'No bargaining','接受小刀':'Open to offers',
   '仅自提面交':'Pickup only','仅送货上门':'Delivery only','两者都可以':'Either way','交接方式':'Handover',
-  '闲鹅推荐价':'Suggested price','🦢 闲鹅推荐价':'🦢 Suggested price','🦢 闲鹅生成描述':'🦢 AI description',
-  'AI 识别':'AI','上传照片后自动识别':'Auto-recognize after photo','↻ 重新识别':'↻ Re-scan','一键填入':'Auto-fill',
-  '☰ 从全部标签中选择（可搜索）':'☰ Pick from all tags (searchable)','选择商品标签':'Pick item tags',
-  '第一张为封面 · 最多 4 张图':'First = cover · up to 4 photos','📦 库存':'📦 Stock','件':'pcs',
-  '发布闲置':'Publish item','发布类型':'Listing type','🪙 出闲置（卖东西）':'🪙 Sell an item','🎯 收闲置（求购）':'🎯 Want to buy',
+  '闲鹅推荐价':'Suggested price',' 闲鹅推荐价':' Suggested price',' 闲鹅生成描述':' AI description',
+  'AI 识别':'AI','上传照片后自动识别':'Auto-recognize after photo',' 重新识别':' Re-scan','一键填入':'Auto-fill',
+  ' 从全部标签中选择（可搜索）':' Pick from all tags (searchable)','选择商品标签':'Pick item tags',
+  '第一张为封面 · 最多 4 张图':'First = cover · up to 4 photos',' 库存':' Stock','件':'pcs',
+  '发布闲置':'Publish item','发布类型':'Listing type',' 出闲置（卖东西）':' Sell an item',' 收闲置（求购）':' Want to buy',
   '拍拍你的闲置':'List your idle items','商品成色':'Condition','议价设置':'Bargain setting',
   '跑腿费（元），如 3，买家下单自动合计':'Delivery fee (¥), e.g. 3, auto-added for buyer',
   '描述一下物品的成色、购买时间、交易方式…':'Describe condition, age, trade method…',
@@ -75,21 +75,21 @@ const TRAN={
   '开始备货配送':'Start delivery','确认面交地点':'Confirm meetup spot',
   '配送中，等待买家收货':'Delivering…','等待买家赴约':'Waiting for buyer','等待买家确认':'Waiting for buyer',
   '交易已完成':'Completed','评价本次交易':'Rate this trade','等待收货':'Awaiting receipt',
-  '查看卖家收款码':'View seller QR code','💳 查看卖家收款码':'💳 View seller QR code',
+  '查看卖家收款码':'View seller QR code',' 查看卖家收款码':' View seller QR code',
   '卖家收款码':'Seller QR code','我的收款码':'My QR codes','保存收款码':'Save QR codes',
-  '🅰 支付宝收款码':'🅰 Alipay QR','🟢 微信收款码':'🟢 WeChat QR','＋ 上传二维码':'＋ Upload QR',
+  ' 支付宝收款码':' Alipay QR',' 微信收款码':' WeChat QR','＋ 上传二维码':'＋ Upload QR',
   '上传你的收款码，买家验货确认后可扫码向你付款。支付宝、微信都可以传，只传一个就只展示一个。':'Upload your payment QR. Buyer scans after inspection. Alipay / WeChat, one or both.',
-  '验货满意后扫码付款，付款后记得告知卖家 🦢':'Scan to pay after inspection, then tell the seller 🦢',
-  '🛡️ 交易流程：确认面交地点 → 买卖双方现场验货 → 交易完成。验货满意才付款，有问题可发起客服仲裁。':'🛡️ Flow: confirm spot → inspect on site → done. Pay only when satisfied.',
+  '验货满意后扫码付款，付款后记得告知卖家 ':'Scan to pay after inspection, then tell the seller ',
+  ' 交易流程：确认面交地点  买卖双方现场验货  交易完成。验货满意才付款，有问题可发起客服仲裁。':' Flow: confirm spot  inspect on site  done. Pay only when satisfied.',
   '校内站点':'Campus stations','保存站点偏好':'Save preferred station','东门驿站':'East Gate Station','图书馆站点':'Library Station','宿舍区站点':'Dorm Area Station',
-  '📦 暂无进行中订单，可先收藏常用的验货站点。':'📦 No active order. Save your favorite stations first.',
+  ' 暂无进行中订单，可先收藏常用的验货站点。':' No active order. Save your favorite stations first.',
   /* 聊天/消息 */
   '说点什么…':'Say something…','发送':'Send','在线':'Online','离线':'Offline',
   '消息列表':'Chats','这个还在吗？':'Still available?','能便宜一点吗？':'Any discount?','我想当面验货':'Want to inspect first','什么时候方便面交？':'When to meet?','可以送到楼下吗？':'Can you deliver downstairs?',
   '在的，随时可以看':'Here, anytime','已经是实价啦':'Price is final','支持当面验货':'On-site inspection OK','今晚就能送到楼下':'Deliver tonight downstairs','还有其他想了解的？':'Anything else?',
-  '真人聊天':'Real chat','🧹 撤回该消息':'🧹 Unsend',
+  '真人聊天':'Real chat',' 撤回该消息':' Unsend',
   /* 鹅群 */
-  '发起群聊':'New group','💬 发起群聊':'💬 New group','👥 加入群聊':'👥 Join group','加入群聊':'Join group',
+  '发起群聊':'New group',' 发起群聊':' New group',' 加入群聊':' Join group','加入群聊':'Join group',
   '创建群聊':'Create group','创建群聊、加入鹅群，同学们一起畅聊':'Create or join groups, chat with classmates',
   '这些都是同学们创建的群，点一个就能加入':'Groups by classmates, tap to join',
   '群聊名称，如：663 闲置交流群':'Group name, e.g. Dorm 663 Market',
@@ -126,17 +126,17 @@ const TRAN={
 };
 /* 含变量的动态文案：正则规则（顺序匹配） */
 const TRAN_RE=[
-  [/^欢迎你，(.+)🎉?$/,'Welcome, $1 🎉'],
-  [/^已清理 (\d+) 件无图商品，重新发布即可 ✅$/,'Removed $1 image-less items. Republish anytime ✅'],
+  [/^欢迎你，(.+)?$/,'Welcome, $1 '],
+  [/^已清理 (\d+) 件无图商品，重新发布即可 $/,'Removed $1 image-less items. Republish anytime '],
   [/^已从本机缓存恢复 (\d+) 件商品$/,'Restored $1 items from local cache'],
-  [/^已迁移 (\d+) 件商品到新版市集 ✅$/,'Migrated $1 items to new space ✅'],
-  [/^已提醒卖家发货/,'Seller notified 📮'],[/^已提醒卖家确认面交地点/,'Reminded seller to confirm spot 📮'],
-  [/^已确认收货/,'Receipt confirmed ✅'],[/^已确认到货/,'Arrival confirmed ✅'],
-  [/^已确认 ✅/,'Confirmed ✅'],[/^已开始配送/,'Delivery started'],
+  [/^已迁移 (\d+) 件商品到新版市集 $/,'Migrated $1 items to new space '],
+  [/^已提醒卖家发货/,'Seller notified '],[/^已提醒卖家确认面交地点/,'Reminded seller to confirm spot '],
+  [/^已确认收货/,'Receipt confirmed '],[/^已确认到货/,'Arrival confirmed '],
+  [/^已确认 /,'Confirmed '],[/^已开始配送/,'Delivery started'],
   [/^等待买家/,'Waiting for buyer'],[/^等待卖家/,'Waiting for seller'],
   [/^先登录/,'Please log in first'],[/^网络未连接/,'Network offline'],
-  [/^收藏成功/,'Saved ❤️'],[/^已取消收藏/,'Removed from saved'],
-  [/^(.+?)：(\[\S+\] )?(.*)$/,'$1: $2$3'],
+  [/^收藏成功/,'Saved '],[/^已取消收藏/,'Removed from saved'],
+  [/^(.+?)：(\[\S+\])?(.*)$/,'$1: $2$3'],
 ];
 let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cu_lang')||'zh';
 /* 登录流程提示键（保留 t() 供流程代码使用） */
@@ -222,20 +222,20 @@ function setLang(l){
 const SEED_USERS=['爱整理的小周','数码 scavenger','早睡冠军','衣柜断舍离','上岸学长'];
 const SEED_PASS='123456';
 const SEED_PRODUCTS=[
-  {id:'p1',emoji:'📚',name:'高等数学 第七版 上册 同济版 笔记干净',price:18,cond:'九成新',cat:'教材书籍',sub:'专业课教材',owner:'爱整理的小周',desc:'大一高数教材，内容完整，后面几章有少量铅笔笔记（可擦）。支持校内中转站交易，买家到站现场验货后确认收货，放心购～'},
-  {id:'p2',emoji:'🎧',name:'蓝牙耳机 半入耳式 音质很好 续航给力',price:45,cond:'八成新',cat:'电子数码配件',sub:'耳机',owner:'数码 scavenger',desc:'用了半年，音质在线，附赠充电线。功能一切正常，欢迎到站点试听验货。'},
-  {id:'p3',emoji:'🪴',name:'宿舍小台灯 夹式暖光 三档调光护眼',price:12,cond:'九成新',cat:'宿舍家具',sub:null,owner:'早睡冠军',desc:'夹在床架或书桌上都行，暖光很舒服，搬宿舍用不上了。'},
-  {id:'p4',emoji:'🧥',name:'春秋薄外套 M码 只穿过两次',price:39,cond:'九成新',cat:'服饰鞋包',sub:'上衣',owner:'衣柜断舍离',desc:'买小了只穿两次，无任何瑕疵，可以到站点试穿确认。'},
-  {id:'p5',emoji:'📖',name:'英语四级真题套装 全套带解析 送答题卡',price:15,cond:'八成新',cat:'教材书籍',sub:'考证资料',owner:'上岸学长',desc:'做过一部分，解析册全新未拆。过了就出，概率论满分感谢它。'},
-  {id:'p6',emoji:'🔌',name:'三合一数据线 Type-C/苹果/安卓 1.2m',price:8,cond:'全新',cat:'电子数码配件',sub:'数据线',owner:'数码 scavenger',desc:'囤多了全新未拆封，一条顶三条，宿舍桌面清爽神器。'},
-  {id:'p7',emoji:'📦',name:'收纳箱大号两个 带滑轮 可叠放',price:20,cond:'八成新',cat:'生活用品',sub:'收纳箱',owner:'早睡冠军',desc:'毕业清宿舍，两个一起出，滑轮顺滑，装被子装书都行。'},
-  {id:'p8',emoji:'👕',name:'加绒卫衣 L码 冬天太暖和了',price:55,cond:'九成新',cat:'服饰鞋包',sub:'上衣',owner:'衣柜断舍离',desc:'去年冬天买的，今年回了南方穿不上。绒很厚实，尺码标准。'},
-  {id:'p9',emoji:'🏀',name:'篮球 七号球 气很足 适合操场',price:35,cond:'八成新',cat:'文体用品',sub:'球类',owner:'上岸学长',desc:'打了两个学期，表皮轻微磨损，弹性很好，毕业出。'},
-  {id:'p10',emoji:'✏️',name:'文具套装大礼包 笔记本+笔+荧光笔',price:9,cond:'全新',cat:'文体用品',sub:'文具',owner:'爱整理的小周',desc:'社团抽奖多出来的全新套装，一件没拆。'},
-  {id:'p11',emoji:'🧴',name:'护肤品水乳套装 敏感肌可用',price:60,cond:'八成新',cat:'美妆杂物',sub:'护肤品',owner:'衣柜断舍离',desc:'买错肤质了，只用过两三次，专柜小票还在。'},
-  {id:'p12',emoji:'☂️',name:'自动长柄雨伞 抗风骨架 深灰',price:10,cond:'九成新',cat:'生活用品',sub:'雨伞',owner:'早睡冠军',desc:'宿舍囤了两把，出一把，骨架很结实。'},
-  {id:'p13',emoji:'🖱️',name:'无线键鼠套装 静音轴 打字舒服',price:49,cond:'九成新',cat:'电子数码配件',sub:'鼠标键盘',owner:'数码 scavenger',desc:'换了机械键盘所以出，键鼠都很静音，适合图书馆。'},
-  {id:'p14',emoji:'📝',name:'考研笔记习题集 手写整理全套',price:25,cond:'九成新',cat:'教材书籍',sub:'笔记习题集',owner:'上岸学长',desc:'一战上岸的手写笔记，重点标注超全，学妹学弟冲。'},
+  {id:'p1',emoji:'',name:'高等数学 第七版 上册 同济版 笔记干净',price:18,cond:'九成新',cat:'教材书籍',sub:'专业课教材',owner:'爱整理的小周',desc:'大一高数教材，内容完整，后面几章有少量铅笔笔记（可擦）。支持校内中转站交易，买家到站现场验货后确认收货，放心购～'},
+  {id:'p2',emoji:'',name:'蓝牙耳机 半入耳式 音质很好 续航给力',price:45,cond:'八成新',cat:'电子数码配件',sub:'耳机',owner:'数码 scavenger',desc:'用了半年，音质在线，附赠充电线。功能一切正常，欢迎到站点试听验货。'},
+  {id:'p3',emoji:'',name:'宿舍小台灯 夹式暖光 三档调光护眼',price:12,cond:'九成新',cat:'宿舍家具',sub:null,owner:'早睡冠军',desc:'夹在床架或书桌上都行，暖光很舒服，搬宿舍用不上了。'},
+  {id:'p4',emoji:'',name:'春秋薄外套 M码 只穿过两次',price:39,cond:'九成新',cat:'服饰鞋包',sub:'上衣',owner:'衣柜断舍离',desc:'买小了只穿两次，无任何瑕疵，可以到站点试穿确认。'},
+  {id:'p5',emoji:'',name:'英语四级真题套装 全套带解析 送答题卡',price:15,cond:'八成新',cat:'教材书籍',sub:'考证资料',owner:'上岸学长',desc:'做过一部分，解析册全新未拆。过了就出，概率论满分感谢它。'},
+  {id:'p6',emoji:'',name:'三合一数据线 Type-C/苹果/安卓 1.2m',price:8,cond:'全新',cat:'电子数码配件',sub:'数据线',owner:'数码 scavenger',desc:'囤多了全新未拆封，一条顶三条，宿舍桌面清爽神器。'},
+  {id:'p7',emoji:'',name:'收纳箱大号两个 带滑轮 可叠放',price:20,cond:'八成新',cat:'生活用品',sub:'收纳箱',owner:'早睡冠军',desc:'毕业清宿舍，两个一起出，滑轮顺滑，装被子装书都行。'},
+  {id:'p8',emoji:'',name:'加绒卫衣 L码 冬天太暖和了',price:55,cond:'九成新',cat:'服饰鞋包',sub:'上衣',owner:'衣柜断舍离',desc:'去年冬天买的，今年回了南方穿不上。绒很厚实，尺码标准。'},
+  {id:'p9',emoji:'',name:'篮球 七号球 气很足 适合操场',price:35,cond:'八成新',cat:'文体用品',sub:'球类',owner:'上岸学长',desc:'打了两个学期，表皮轻微磨损，弹性很好，毕业出。'},
+  {id:'p10',emoji:'',name:'文具套装大礼包 笔记本+笔+荧光笔',price:9,cond:'全新',cat:'文体用品',sub:'文具',owner:'爱整理的小周',desc:'社团抽奖多出来的全新套装，一件没拆。'},
+  {id:'p11',emoji:'',name:'护肤品水乳套装 敏感肌可用',price:60,cond:'八成新',cat:'美妆杂物',sub:'护肤品',owner:'衣柜断舍离',desc:'买错肤质了，只用过两三次，专柜小票还在。'},
+  {id:'p12',emoji:'',name:'自动长柄雨伞 抗风骨架 深灰',price:10,cond:'九成新',cat:'生活用品',sub:'雨伞',owner:'早睡冠军',desc:'宿舍囤了两把，出一把，骨架很结实。'},
+  {id:'p13',emoji:'',name:'无线键鼠套装 静音轴 打字舒服',price:49,cond:'九成新',cat:'电子数码配件',sub:'鼠标键盘',owner:'数码 scavenger',desc:'换了机械键盘所以出，键鼠都很静音，适合图书馆。'},
+  {id:'p14',emoji:'',name:'考研笔记习题集 手写整理全套',price:25,cond:'九成新',cat:'教材书籍',sub:'笔记习题集',owner:'上岸学长',desc:'一战上岸的手写笔记，重点标注超全，学妹学弟冲。'},
 ];
 const CATS=[
   {major:'教材书籍',subs:['专业课教材','考证资料','课外读物','笔记习题']},
@@ -268,7 +268,7 @@ const state={
   pubTags:new Set(), pubGrade:'九成新', pubCut:'接受小刀', pubTrade:'线下面交', pubTradeNote:'', pubEditId:null,
   pubDelivery:'self', pubFee:0, pubKind:'sell',
   listMode:'all',
-  csMsgs:[{side:'left',text:'同学你好～我是闲置小助手。想和真人卖家聊，请到商品详情页点「联系卖家」；这里处理交易纠纷与平台问题 📎'}],
+  csMsgs:[{side:'left',text:'同学你好～我是闲置小助手。想和真人卖家聊，请到商品详情页点「联系卖家」；这里处理交易纠纷与平台问题 '}],
 };
 
 /* ---------- 商品本地持久缓存：云端总线保留消息可能被公共 broker 清理，本机缓存即最后备份 ----------
@@ -554,7 +554,7 @@ function onNetUp(){
     state.products=state.products.filter(p=>p.kind==='buy'||(p.img&&p.img.length));
     saveProdsCache();
     renderGoods();
-    toast('已清理 '+dead.length+' 件无图商品，重新发布即可 ✅');
+    toast('已清理 '+dead.length+' 件无图商品，重新发布即可 ');
   },6000);
   heartbeat();
 }
@@ -632,7 +632,7 @@ function onMqMsg(topic,payload){
     const i=state.orders.findIndex(o=>o.id===data.id);
     if(i>=0)state.orders[i]=data;else state.orders.push(data);
     state.orders.sort((a,b)=>b.ts-a.ts);
-    if(isNew&&Date.now()>syncQuietUntil&&data.seller===state.me.name&&data.buyer!==state.me.name)toast('你有新订单 🧾');
+    if(isNew&&Date.now()>syncQuietUntil&&data.seller===state.me.name&&data.buyer!==state.me.name)toast('你有新订单 ');
     if(state.view==='order')renderOrder();
     if(state.view==='profile')renderProfile();
   }else if(path.startsWith('chat/')){
@@ -808,7 +808,7 @@ function guestLogin(name,passHash,tip){
   setStore('me',state.me);
   const err=$('#loginErr');if(err)err.textContent='';
   navStack=[];
-  if(tip)toast(tip+' 🦢');
+  if(tip)toast(tip+' ');
   afterLogin();
   showView('home',false);
 }
@@ -836,7 +836,7 @@ async function doLogin(){
   state.me={name,pass:h};
   setStore('me',state.me);
   err.textContent='';
-  toast(t('welcome')+name+' 🎉');
+  toast(t('welcome')+name+' ');
   navStack=[];
   afterLogin();
   showView('home',false);
@@ -1000,14 +1000,14 @@ function renderGoods(){
   $('#goodsGrid').innerHTML=list.length?list.map(p=>{
     const isBuy=(p.kind||'sell')==='buy';
     return `<div class="card goods" data-id="${p.id}">
-      <div class="gimg" style="background:linear-gradient(140deg,#FBE7D4,#F3CEAC);">${p.img?`<img src="${p.img}">`:p.emoji||(isBuy?'🎯':'📦')}</div>
+   <div class="gimg" style="background:linear-gradient(140deg,#FBE7D4,#F3CEAC);">${p.img?`<img src="${p.img}">`:p.emoji||(isBuy?'':'')}</div>
       ${p.sold?'<span class="sold-mark">已售出</span>':isBuy?'<span class="buy-mark">收</span>':''}
-      <div class="ginfo">
-        <div class="gname">${p.name}</div>
-        <div class="grow"><span class="gprice">${isBuy?'<small>心理价</small>':'<small>¥</small>'}${p.price}</span><span class="gtag">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''}${isBuy?'':' · '+p.cond}</span></div>
-      </div>
-    </div>`;}).join('')
-    :`<div class="empty-tip">🧺 ${mine?'你还没有发布闲置，点底部「＋」试试':'没有找到相关闲置，换个分类或关键词试试～'}</div>`;
+   <div class="ginfo">
+    <div class="gname">${p.name}</div>
+    <div class="grow"><span class="gprice">${isBuy?'<small>心理价</small>':'<small>¥</small>'}${p.price}</span><span class="gtag">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''}${isBuy?'':' · '+p.cond}</span></div>
+   </div>
+  </div>`;}).join('')
+    :`<div class="empty-tip"> ${mine?'你还没有发布闲置，点底部「＋」试试':'没有找到相关闲置，换个分类或关键词试试～'}</div>`;
   renderFilterChips();
   renderChannels();
 }
@@ -1049,14 +1049,14 @@ $('#filterChips').addEventListener('click',e=>{
 });
 $('#goodsGrid').addEventListener('click',e=>{const g=e.target.closest('.goods');if(g)openDetail(g.dataset.id);});
 /* ---------- 首页频道导航（闲鱼样式平铺）+ 全部频道弹窗 ---------- */
-/* 频道大类标签 → 现有分类体系映射 */
+/* 频道大类标签  现有分类体系映射 */
 Object.assign(CAT_MAP,{'绘画文体':'文体用品','宿舍好物':'宿舍家具','美妆个护':'美妆杂物'});
 const HF_SORTS=[{k:'rec',t:'推荐'},{k:'new',t:'最新发布'},{k:'hot',t:'热门商品'}];
 /* 交易方式筛选：全部收进下拉筛选菜单（首页顶部不再平铺，避免新用户不知道可滑动） */
 const HF_TRADES=[{k:'face',t:'支持面交'},{k:'delivery',t:'可送货'},{k:'barg',t:'可议价'}];
 const HF_PRICES=[{t:'全部',v:null},{t:'¥0-20',v:[0,20]},{t:'¥20-50',v:[20,50]},{t:'¥50-100',v:[50,100]},{t:'¥100以上',v:[100,null]}];
 const HF_CONDS=['全新','九成新','八成新','明显使用痕迹'];
-const HF_CATS=[['教材书籍','📚','img/cat1.jpg'],['电子数码','📱','img/cat2.jpg'],['绘画文体','🎨','img/cat3.jpg'],['服饰鞋包','👗','img/cat4.jpg'],['宿舍好物','🛏️','img/cat5.jpg'],['二次元周边','🎀','img/cat6.jpg'],['食品零食','🍬'],['美妆个护','💄'],['运动器材','🏀'],['乐器','🎸'],['其他闲置','📦']];
+const HF_CATS=[['教材书籍','','img/cat1.jpg'],['电子数码','','img/cat2.jpg'],['绘画文体','','img/cat3.jpg'],['服饰鞋包','','img/cat4.jpg'],['宿舍好物','','img/cat5.jpg'],['二次元周边','','img/cat6.jpg'],['食品零食',''],['美妆个护',''],['运动器材',''],['乐器',''],['其他闲置','']];
 /* 成色归一化：把历史值归到四个筛选档 */
 function normCond(c){
   if(!c)return '明显使用痕迹';
@@ -1103,7 +1103,7 @@ function handleHfClick(e,inPanel){
 function renderChannels(){
   const f=state.filter;
   $('#hcTabs').innerHTML=HF_SORTS.map(s=>`<div class="hc-tab ${(f.sort||'rec')===s.k?'on':''}" data-hfsort="${s.k}">${s.t}</div>`).join('');
-  $('#hcIcos').innerHTML=HF_CATS.map(([c,ico,im])=>`<div class="hc-ico ${f.tags.includes(c)?'on':''}" data-hfcat="${c}"><i>${im?`<img src="${im}" alt="">`:ico}</i><span>${c}</span></div>`).join('');
+  $('#hcIcos').innerHTML=HF_CATS.map(([c,ico,im])=>`<div class="hc-ico ${f.tags.includes(c)?'on':''}" data-hfcat="${c}"><i>${im?`<img src="${im}" alt="">`:(ico||c[0])}</i><span>${c}</span></div>`).join('');
 }
 /* 首页滚动：下翻浏览商品时收起分类图标行（只留推荐/最新/热门排），回到顶部展开 */
 (function(){
@@ -1158,13 +1158,13 @@ function addHist(kw){
 let histTimer;
 function goodsCard(p){
   return `<div class="card goods" data-id="${p.id}">
-      <div class="gimg" style="background:linear-gradient(140deg,#FBE7D4,#F3CEAC);">${p.img?`<img src="${p.img}">`:p.emoji||'📦'}</div>
+   <div class="gimg" style="background:linear-gradient(140deg,#FBE7D4,#F3CEAC);">${p.img?`<img src="${p.img}">`:p.emoji||''}</div>
       ${p.sold?'<span class="sold-mark">已售出</span>':''}
-      <div class="ginfo">
-        <div class="gname">${p.name}</div>
-        <div class="grow"><span class="gprice"><small>¥</small>${p.price}</span><span class="gtag">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''} · ${p.cond}</span></div>
-      </div>
-    </div>`;
+   <div class="ginfo">
+    <div class="gname">${p.name}</div>
+    <div class="grow"><span class="gprice"><small>¥</small>${p.price}</span><span class="gtag">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''} · ${p.cond}</span></div>
+   </div>
+  </div>`;
 }
 function renderSearchTools(){
   /* 热门搜索标签 */
@@ -1201,9 +1201,9 @@ function renderSearchGoods(){
   if(!kw&&!tags.length){
     const h=getHist();
     box.innerHTML=`<div class="hist-wrap">
-      <div class="hist-title"><b>搜索历史</b><span class="hist-clear" id="histClear" style="${h.length?'':'display:none;'}">清空</span></div>
-      <div class="hist-rows">${h.length?h.map(k=>`<span class="hist-chip" data-kw="${k}">${k}</span>`).join(''):'<span style="font-size:12px;color:var(--text3);">暂无记录，搜过的关键词会出现在这里</span>'}</div>
-    </div>`;
+   <div class="hist-title"><b>搜索历史</b><span class="hist-clear" id="histClear" style="${h.length?'':'display:none;'}">清空</span></div>
+   <div class="hist-rows">${h.length?h.map(k=>`<span class="hist-chip" data-kw="${k}">${k}</span>`).join(''):'<span style="font-size:12px;color:var(--text3);">暂无记录，搜过的关键词会出现在这里</span>'}</div>
+  </div>`;
     return;
   }
   const list=state.products.filter(p=>{
@@ -1215,7 +1215,7 @@ function renderSearchGoods(){
   }).sort((a,b)=>(b.ts||0)-(a.ts||0));
   const cond=kw&&tags.length?'关键词 + 分类':(kw?`“${kw}”`:`${tags.join(' · ')}`);
   box.innerHTML=list.length?list.map(goodsCard).join('')
-    :`<div class="empty-tip">🧺 没有“${cond}”相关的闲置<br><span style="font-size:12px;">换个关键词或分类试试～</span></div>`;
+    :`<div class="empty-tip"> 没有“${cond}”相关的闲置<br><span style="font-size:12px;">换个关键词或分类试试～</span></div>`;
 }
 function runSearch(kw){
   state.filter.kw=kw||'';
@@ -1275,9 +1275,9 @@ function renderCatPanel(){
     const mOn=draftTags.has(sec.major);
     const subs=sec.subs.map(s=>`<span class="schip ${draftTags.has(s)?'on':''}" data-tag="${s}">${s}</span>`).join('');
     return `<div class="cs-sec">
-      <div class="cs-major"><span class="mchip ${mOn?'on':''}" data-major="${sec.major}">${sec.major}</span></div>
-      <div class="cs-subs">${subs}</div>
-    </div>`;
+   <div class="cs-major"><span class="mchip ${mOn?'on':''}" data-major="${sec.major}">${sec.major}</span></div>
+   <div class="cs-subs">${subs}</div>
+  </div>`;
   }).join('');
 }
 function openCatPanel(){
@@ -1381,7 +1381,7 @@ function renderDetail(){
   /* 媒体列表：图片 */
   const media=((p.imgs&&p.imgs.length)?p.imgs:(p.img?[p.img]:[])).map(s=>({t:'img',s}));
   $('#dEmoji').style.display=media.length?'none':'';
-  $('#dEmoji').textContent=p.emoji||'📦';
+  $('#dEmoji').textContent=p.emoji||'';
   ['#dImg .d-carousel','#dImg .d-dots','#dImg .d-count','#dImg .d-arrow.left','#dImg .d-arrow.right','#dImg img'].forEach(sel=>{
     const el=$(sel);if(el)el.remove();
   });
@@ -1424,7 +1424,7 @@ function renderDetail(){
   const isBuyPost=(p.kind||'sell')==='buy';
   $('#dPrice').innerHTML=isBuyPost?`<small>心理价</small>${Number(p.price).toFixed(2)}`:`<small>¥</small>${Number(p.price).toFixed(2)}`;
   $('#dTitle').textContent=p.name;
-  $('#dMeta').innerHTML=`<span class="chip ${isBuyPost?'green':''}">${isBuyPost?'🎯 收闲置':'🪙 出闲置'}</span><span class="chip">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''}</span><span class="chip">${isBuyPost?'成色不限':p.cond}</span><span class="chip orange">${p.trade||'线下面交'}</span>${isBuyPost?'':p.sold||(p.stock!=null&&p.stock<=0)?'<span class="chip">已售出</span>':`<span class="chip">库存 ${p.stock!=null?p.stock:1} 件</span>`}`;
+  $('#dMeta').innerHTML=`<span class="chip ${isBuyPost?'green':''}">${isBuyPost?' 收闲置':' 出闲置'}</span><span class="chip">${CAT_MAP[p.cat]||p.cat}${p.sub?' · '+p.sub:''}</span><span class="chip">${isBuyPost?'成色不限':p.cond}</span><span class="chip orange">${p.trade||'线下面交'}</span>${isBuyPost?'':p.sold||(p.stock!=null&&p.stock<=0)?'<span class="chip">已售出</span>':`<span class="chip">库存 ${p.stock!=null?p.stock:1} 件</span>`}`;
   const pfOwner=p.owner?state.profiles[p.owner]:null;
   const dAv=$('#dAvatar');
   if(pfOwner&&pfOwner.av){dAv.innerHTML=`<img src="${pfOwner.av}">`;}else{dAv.textContent=(p.owner||'?')[0];}
@@ -1440,7 +1440,7 @@ function renderDetail(){
     tn.style.display='block';
   }
   $('#dViews').textContent='发布于 '+(p.ts?new Date(p.ts).toLocaleDateString('zh-CN'):'刚刚')
-    +(p.stats?` · 👁 ${(p.stats.views||0)} 次浏览 · ❤ ${(p.stats.favs||0)} 人收藏`:' · 👁 1 次浏览 · ❤ 0 人收藏');
+    +(p.stats?` ·  ${(p.stats.views||0)} 次浏览 ·  ${(p.stats.favs||0)} 人收藏`:' ·  1 次浏览 ·  0 人收藏');
   $('#dCanCut').textContent='可小刀';
   $('#dCanCut').style.display=(p.cut||'接受小刀')==='不接受小刀'?'none':'';
   const mine=state.me&&p.owner===state.me.name;
@@ -1454,8 +1454,8 @@ function renderDetail(){
   const rt=$('#dRec');
   if(!mine){
     rt.style.display='inline-flex';
-    if(rec){rt.classList.remove('none');rt.innerHTML='🦢 闲鹅推荐价 <b>¥'+rec.mid+'</b>';rt.dataset.rec=JSON.stringify(rec);}
-    else{rt.classList.add('none');rt.innerHTML='🦢 暂无行情参考';rt.dataset.rec='';}
+    if(rec){rt.classList.remove('none');rt.innerHTML=' 闲鹅推荐价 <b>¥'+rec.mid+'</b>';rt.dataset.rec=JSON.stringify(rec);}
+    else{rt.classList.add('none');rt.innerHTML=' 暂无行情参考';rt.dataset.rec='';}
   }else rt.style.display='none';
   let dk=$('#dDel');
   if(mine){
@@ -1490,7 +1490,7 @@ $('#dFav').addEventListener('click',()=>{
   const id=state.currentProduct;
   const p=curP();
   if(state.favs.has(id)){state.favs.delete(id);toast('已取消收藏');if(p)bumpStat(p,'favs',-1);}
-  else{state.favs.add(id);toast('已加入收藏 ❤️');if(p)bumpStat(p,'favs',1);}
+  else{state.favs.add(id);toast('已加入收藏 ');if(p)bumpStat(p,'favs',1);}
   saveUserData();updateFavBtn();
 });
 $('#dContactSeller').addEventListener('click',()=>{
@@ -1510,13 +1510,13 @@ $('#dRec').addEventListener('click',()=>{
   if(!raw){toast('同类在售不足，暂无行情参考');return;}
   const rec=JSON.parse(raw);
   $('#recBody').innerHTML=`
-    <div class="rc-price"><small>¥</small>${rec.mid}</div>
-    <div class="rc-range">
-      <div class="rr"><span>行情低点</span><b>¥${rec.min}</b></div>
-      <div class="rr"><span>行情高点</span><b>¥${rec.max}</b></div>
-      <div class="rr"><span>同类在售</span><b>${rec.n} 件</b></div>
-    </div>
-    <div class="rc-note">🦢 推荐价基于校内市集当前同类闲置的售价，按成色折算后取中位数得出；价格区间为同类商品折算后的波动范围。仅供定价参考，实际成交以买卖双方协商为准，担保交易保障资金安全。</div>`;
+  <div class="rc-price"><small>¥</small>${rec.mid}</div>
+  <div class="rc-range">
+   <div class="rr"><span>行情低点</span><b>¥${rec.min}</b></div>
+   <div class="rr"><span>行情高点</span><b>¥${rec.max}</b></div>
+   <div class="rr"><span>同类在售</span><b>${rec.n} 件</b></div>
+  </div>
+  <div class="rc-note"> 推荐价基于校内市集当前同类闲置的售价，按成色折算后取中位数得出；价格区间为同类商品折算后的波动范围。仅供定价参考，实际成交以买卖双方协商为准，担保交易保障资金安全。</div>`;
   $('#recOverlay').classList.add('show');
 });
 $('#recClose').addEventListener('click',()=>$('#recOverlay').classList.remove('show'));
@@ -1657,7 +1657,7 @@ function renderChatHead(){
     const g=state.groups[state.currentGroup];
     $('#cPeer').textContent=g?g.name:'鹅群';
     const avEl=$('#cPeerAva');
-    avEl.textContent='🦢';
+    avEl.textContent='';
     $('#cPeerSub').innerHTML=g?`${(g.members||[]).length} 位成员 · 群主 ${dispName(g.owner)}`:'';
     $('#chatProd').style.display='none';
     $('#quickRow').style.display='none';
@@ -1674,7 +1674,7 @@ function renderChatHead(){
   $('#cPeerSub').innerHTML=`<span class="${on?'dot-on':'dot-off'}"></span> ${on?'在线 · 消息实时送达':'离线 · 消息会保留'}`;
   renderChatProd();
 }
-/* 点击对方头像/昵称 → 他人主页 */
+/* 点击对方头像/昵称  他人主页 */
 $('#cPeerBox').addEventListener('click',()=>{if(state.currentPeer)openUserPage(state.currentPeer);});
 /* ---------- 他人个人主页 ---------- */
 function openUserPage(name){
@@ -1735,7 +1735,7 @@ function renderUserPage(){
   $('#upReply').textContent=act?fmtDur(act.reply):'–';
   $('#upCount').textContent=onSale.length;
   $('#upGoods').innerHTML=onSale.length?onSale.sort((a,b)=>(b.ts||0)-(a.ts||0)).map(goodsCard).join('')
-    :`<div class="empty-tip">🧺 TA 暂时没有在售的闲置</div>`;
+    :`<div class="empty-tip"> TA 暂时没有在售的闲置</div>`;
   if(isMe)publishActivity();
 }
 /* 聊天页顶部迷你商品卡：直达下单闭环 */
@@ -1766,13 +1766,13 @@ function renderChatProd(){
   const btn=hasOrder?'查看订单进度':iAmSeller?'等待买家下单':(p.sold?'已售出':'立即下单');
   box.style.display='flex';
   box.innerHTML=`
-    <div class="cp-img">${p.img?`<img src="${p.img}">`:p.emoji||'📦'}</div>
-    <div class="cp-info">
-      <div class="cp-name">${p.name}</div>
-      <div class="cp-price"><small>¥</small>${p.price}</div>
-      <div class="cp-trade">${p.trade||'线下面交'}${p.tradeNote?' · '+p.tradeNote:''}${!iAmSeller&&!p.sold&&p.stock!=null&&p.stock>1?' · 剩 '+p.stock+' 件':''}</div>
-    </div>
-    <div class="cp-buy ${hasOrder||buyable?'':'off'}" id="cpBuy">${btn}</div>`;
+  <div class="cp-img">${p.img?`<img src="${p.img}">`:p.emoji||''}</div>
+  <div class="cp-info">
+   <div class="cp-name">${p.name}</div>
+   <div class="cp-price"><small>¥</small>${p.price}</div>
+   <div class="cp-trade">${p.trade||'线下面交'}${p.tradeNote?' · '+p.tradeNote:''}${!iAmSeller&&!p.sold&&p.stock!=null&&p.stock>1?' · 剩 '+p.stock+' 件':''}</div>
+  </div>
+  <div class="cp-buy ${hasOrder||buyable?'':'off'}" id="cpBuy">${btn}</div>`;
 }
 $('#chatProd').addEventListener('click',e=>{
   const th=parseThread(state.currentThread||state.currentPeer||'');
@@ -1800,31 +1800,31 @@ function renderOcMode(p){
   if(dm==='self'){
     ocMode='self';
     box.innerHTML=`
-      <div class="ord-rows" style="margin-top:0;">
-        <div class="ord-row"><span>取货方式</span><b>自提面交（卖家指定地点）</b></div>
-        <div class="ord-row"><span>面交地点</span><b id="ocPlace">${p.tradeNote||state.station||'东门驿站'}</b></div>
-        <div class="ord-row"><span>商品价格</span><b>${fmtMoney(p.price)}</b></div>
-        <div class="ord-row total"><span>合计</span><b>${fmtMoney(p.price)}</b></div>
-      </div>`;
-    $('#ocTip').innerHTML='🛡️ 交易流程：确认面交地点 → 买卖双方现场验货 → 交易完成。验货满意才付款，有问题可发起客服仲裁。';
+   <div class="ord-rows" style="margin-top:0;">
+    <div class="ord-row"><span>取货方式</span><b>自提面交（卖家指定地点）</b></div>
+    <div class="ord-row"><span>面交地点</span><b id="ocPlace">${p.tradeNote||state.station||'东门驿站'}</b></div>
+    <div class="ord-row"><span>商品价格</span><b>${fmtMoney(p.price)}</b></div>
+    <div class="ord-row total"><span>合计</span><b>${fmtMoney(p.price)}</b></div>
+   </div>`;
+    $('#ocTip').innerHTML=' 交易流程：确认面交地点  买卖双方现场验货  交易完成。验货满意才付款，有问题可发起客服仲裁。';
     return;
   }
   const canSelf=dm==='both';
   const fee=p.fee||0;
   box.innerHTML=`
-    <div class="pub-label" style="margin:12px 0 8px;font-size:13px;">选择取货方式</div>
-    <div class="cut-row" id="ocModeRow">
+  <div class="pub-label" style="margin:12px 0 8px;font-size:13px;">选择取货方式</div>
+  <div class="cut-row" id="ocModeRow">
       ${canSelf?`<div class="cut-chip on" data-ocmode="self">自提面交</div>`:''}
-      <div class="cut-chip ${canSelf?'':'on'}" data-ocmode="delivery">送货上门${fee>0?`（+${fmtMoney(fee)} 跑腿费）`:''}</div>
-    </div>
-    <div class="form-box trade-note-box" id="ocAddrBox" style="display:none;margin-top:10px;">
-      <input id="ocAddr" type="text" maxlength="60" placeholder="填写配送地址，如：3 号宿舍楼 402">
-    </div>
-    <div class="ord-rows" style="margin-top:10px;">
-      <div class="ord-row"><span>商品价格</span><b>${fmtMoney(p.price)}</b></div>
-      <div class="ord-row"><span>跑腿费</span><b id="ocFee">${fmtMoney(0)}</b></div>
-      <div class="ord-row total"><span>合计</span><b id="ocTotal">${fmtMoney(p.price)}</b></div>
-    </div>
+   <div class="cut-chip ${canSelf?'':'on'}" data-ocmode="delivery">送货上门${fee>0?`（+${fmtMoney(fee)} 跑腿费）`:''}</div>
+  </div>
+  <div class="form-box trade-note-box" id="ocAddrBox" style="display:none;margin-top:10px;">
+   <input id="ocAddr" type="text" maxlength="60" placeholder="填写配送地址，如：3 号宿舍楼 402">
+  </div>
+  <div class="ord-rows" style="margin-top:10px;">
+   <div class="ord-row"><span>商品价格</span><b>${fmtMoney(p.price)}</b></div>
+   <div class="ord-row"><span>跑腿费</span><b id="ocFee">${fmtMoney(0)}</b></div>
+   <div class="ord-row total"><span>合计</span><b id="ocTotal">${fmtMoney(p.price)}</b></div>
+  </div>
     ${canSelf?`<div class="ord-row" style="border:none;font-size:11px;color:var(--text2);">自提面交地点：${p.tradeNote||state.station||'东门驿站'}</div>`:''}`;
   const applyMode=m=>{
     ocMode=m;
@@ -1834,8 +1834,8 @@ function renderOcMode(p){
     $('#ocFee').textContent=fmtMoney(f);
     $('#ocTotal').textContent=fmtMoney(p.price+f);
     $('#ocTip').innerHTML=m==='delivery'
-      ?'🛡️ 交易流程：买家下单并支付（含跑腿费）→ 卖家送货上门 → 买家验收确认 → 交易完成。'
-      :'🛡️ 交易流程：确认面交地点 → 买卖双方现场验货 → 交易完成。验货满意才付款，有问题可发起客服仲裁。';
+      ?' 交易流程：买家下单并支付（含跑腿费） 卖家送货上门  买家验收确认  交易完成。'
+      :' 交易流程：确认面交地点  买卖双方现场验货  交易完成。验货满意才付款，有问题可发起客服仲裁。';
   };
   $('#ocModeRow').addEventListener('click',e=>{
     const c=e.target.closest('[data-ocmode]');if(!c)return;
@@ -1848,7 +1848,7 @@ function openOrderConfirm(p){
   state.ocPid=p.id;
   const img=$('#ocImg');
   if(p.img){img.innerHTML=`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;}
-  else{img.textContent=p.emoji||'📦';}
+  else{img.textContent=p.emoji||'';}
   $('#ocName').textContent=p.name;
   $('#ocSeller').textContent=dispName(p.owner);
   $('#ocCond').textContent=p.cond||'';
@@ -1866,7 +1866,7 @@ $('#ocYes').addEventListener('click',()=>{
   if(!p)return;
   if(ocMode==='delivery'){
     const addr=$('#ocAddr')?$('#ocAddr').value.trim():'';
-    if(!addr){toast('请填写配送地址，卖家才知道送到哪 🏠');if($('#ocAddr'))$('#ocAddr').focus();return;}
+    if(!addr){toast('请填写配送地址，卖家才知道送到哪 ');if($('#ocAddr'))$('#ocAddr').focus();return;}
     closeOrderConfirm();
     placeOrder(p,'delivery',addr);
   }else{
@@ -1898,7 +1898,7 @@ function placeOrder(p,mode='self',address=''){
     }
     /* 订单系统消息：retained 推到商品聊天频道，卖家消息列表自动出现对话框 */
     const sys={sys:true,from:'__sys__',to:state.me.name,buyer:state.me.name,seller:p.owner,pid:p.id,
-      text:`🧾 ${dispName(state.me.name)} 已下单「${p.name}」，合计 ${fmt(p.price+fee)}${mode==='delivery'?'（含跑腿费）':''}，点此对话沟通交货细节`,ts:Date.now()};
+      text:` ${dispName(state.me.name)} 已下单「${p.name}」，合计 ${fmt(p.price+fee)}${mode==='delivery'?'（含跑腿费）':''}，点此对话沟通交货细节`,ts:Date.now()};
     const ct=NS+'chat/'+pairId(state.me.name,p.owner)+'/'+sys.ts;
     const cp=JSON.stringify(sys);
     if(mq&&mq.connected){mq.publish(ct,cp,{qos:1,retain:true});mirrorPublish(ct,cp,true);}
@@ -1929,7 +1929,7 @@ function renderChat(){
     const log=(state.chatLog['grp:'+state.currentGroup]||[]).filter(m=>m.revoked||m.text||m.img);
     if(state.unread['grp:'+state.currentGroup]){state.unread['grp:'+state.currentGroup]=0;updateUnread();saveUserData();}
     const g=state.groups[state.currentGroup];
-    if(!log.length){area.innerHTML=`<div class="chat-empty">🦢 欢迎加入「${g?g.name:'鹅群'}」<br>发条消息打个招呼吧</div>`;return;}
+    if(!log.length){area.innerHTML=`<div class="chat-empty"> 欢迎加入「${g?g.name:'鹅群'}」<br>发条消息打个招呼吧</div>`;return;}
     const GAP=10*60*1000;
     let prevTs=0;
     area.innerHTML=log.map(m=>{
@@ -1955,7 +1955,7 @@ function renderChat(){
   const area=$('#chatArea');
   const log=(state.chatLog[state.currentThread]||[]).filter(m=>m.revoked||m.text||m.img);
   if(state.unread[state.currentThread]){state.unread[state.currentThread]=0;updateUnread();saveUserData();}
-  if(!log.length){area.innerHTML=`<div class="chat-empty">🙋 和 ${state.currentPeer} 打个招呼吧<br>对方上线后就能收到你的消息</div>`;return;}
+  if(!log.length){area.innerHTML=`<div class="chat-empty"> 和 ${state.currentPeer} 打个招呼吧<br>对方上线后就能收到你的消息</div>`;return;}
   /* 微信式时间：与上一条间隔 >10 分钟才显示 */
   const GAP=10*60*1000;
   let prevTs=0;
@@ -2121,7 +2121,7 @@ $('#cGoOrder').addEventListener('click',()=>{
   state.currentOrder=o.id;showView('order');
 });
 function updateUnread(){
-  /* 私聊未读 → 消息 tab；群聊未读（grp: 开头）→ 鹅群 tab */
+  /* 私聊未读  消息 tab；群聊未读（grp: 开头） 鹅群 tab */
   let total=0,grp=0;
   Object.entries(state.unread).forEach(([k,v])=>{
     if(k.startsWith('grp:'))grp+=v;else total+=v;
@@ -2170,14 +2170,14 @@ function renderMsgs(){
     const un=state.unread[key]||0;
     return `<div class="card msg-row" data-peer="${peer}" data-pid="${pid||''}">
       ${avFor(peer)}
-      <div class="m-main">
-        <div class="m-top"><b>${dispName(peer)}</b><span class="m-time">${fmtTime(last.ts)}</span></div>
-        <div class="m-prev">${prev}</div>
-        ${p?`<div class="m-good"><div class="mg-img">${p.img?`<img src="${p.img}">`:p.emoji||'📦'}</div><span>${p.name}</span><b>${fmt(p.price)}</b></div>`:''}
-      </div>
+   <div class="m-main">
+    <div class="m-top"><b>${dispName(peer)}</b><span class="m-time">${fmtTime(last.ts)}</span></div>
+    <div class="m-prev">${prev}</div>
+        ${p?`<div class="m-good"><div class="mg-img">${p.img?`<img src="${p.img}">`:p.emoji||''}</div><span>${p.name}</span><b>${fmt(p.price)}</b></div>`:''}
+   </div>
       ${un?`<span class="m-unread">${un>99?'99+':un}</span>`:''}
-    </div>`;
-  }).join(''):`<div class="chat-empty" style="margin-top:60px;">📭 还没有消息<br>去商品详情点「联系卖家」开始第一段对话吧</div>`;
+  </div>`;
+  }).join(''):`<div class="chat-empty" style="margin-top:60px;"> 还没有消息<br>去商品详情点「联系卖家」开始第一段对话吧</div>`;
 }
 $('#msgList').addEventListener('click',e=>{
   const r=e.target.closest('[data-peer]');
@@ -2199,7 +2199,7 @@ function avFor(name,extra){
 function applyMyProfile(){
   if(!state.me)return;
   const pf=state.profiles[state.me.name]||{};
-  const gb=(pf.gender&&pf.gender!=='保密')?` <span class="g-badge">${pf.gender==='男'?'♂ 男':'♀ 女'}</span>`:'';
+  const gb=(pf.gender&&pf.gender!=='保密')?` <span class="g-badge">${pf.gender==='男'?' 男':' 女'}</span>`:'';
   $('#meName').innerHTML=(pf.nick||state.me.name)+gb;
   $('#meBio').textContent=pf.bio||('校园闲置用户 · '+state.me.name);
   const av=$('#meAvatar');
@@ -2231,7 +2231,7 @@ $('#profFile').addEventListener('change',async e=>{
   profTmp.av=await compressImg(f);
   const img=$('#profAvImg'),txt=$('#profAvTxt');
   img.src=profTmp.av;img.style.display='';txt.style.display='none';
-  toast('头像已就绪，记得保存 ✅');
+  toast('头像已就绪，记得保存 ');
 });
 $('#pfGenders').addEventListener('click',e=>{
   const g=e.target.closest('.pf-g');if(!g)return;
@@ -2258,7 +2258,7 @@ $('#pfSave').addEventListener('click',()=>{
   $('#profOverlay').classList.remove('show');
   applyMyProfile();
   if(state.view==='profile')renderProfile();
-  toast('资料已保存 ✅');
+  toast('资料已保存 ');
 });
 
 /* ---------- 个人中心 ---------- */
@@ -2329,7 +2329,7 @@ $('#qrSave').addEventListener('click',()=>{
   if(mq&&mq.connected){
     mq.publish(NS+'profiles/'+encodeURIComponent(state.me.name),payload,{qos:0,retain:true});
     mirrorPublish(NS+'profiles/'+encodeURIComponent(state.me.name),payload,true);
-    toast('收款码已保存，买家验货确认后可查看 ✅');
+    toast('收款码已保存，买家验货确认后可查看 ');
   }else toast('网络未连接，已保存本地，恢复后自动同步');
   state.profiles[state.me.name]=pf;
   const saved=getStore('me')||{};saved.profile=pf;setStore('me',saved);
@@ -2405,7 +2405,7 @@ function autoMigrateOnce(){
     if(n){
       setStore('v2_migrated',1);
       renderGoods();renderProfile();
-      toast('已同步老版本数据：'+n.products+' 件商品、'+n.orders+' 个订单 🦢');
+      toast('已同步老版本数据：'+n.products+' 件商品、'+n.orders+' 个订单 ');
     }
   });
 }
@@ -2413,7 +2413,7 @@ setTimeout(autoMigrateOnce,2500);
 /* ---------- 版本公告 ---------- */
 const APP_VERSION='v6.3';
 const CHANGELOG=[
-  {v:'v6.3',d:'12-07',cur:true,t:'广场升级：新增热门/点赞/收藏筛选标签，帖子可收藏（⭐）；自己的帖子支持编辑重新发布（保留点赞评论收藏）'},
+  {v:'v6.3',d:'12-07',cur:true,t:'广场升级：新增热门/点赞/收藏筛选标签，帖子可收藏（）；自己的帖子支持编辑重新发布（保留点赞评论收藏）'},
   {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
   {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
   {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
@@ -2448,12 +2448,12 @@ const CHANGELOG=[
   {v:'v1.0',d:'11-14',t:'首发演示版：浏览、下单、校内站点自提全流程'},
 ];
 function renderChangelog(){
-  $('#logList').innerHTML=`<div class="log-cur">当前版本 <b>${APP_VERSION}</b> · 已是最新 🦢</div>`
+  $('#logList').innerHTML=`<div class="log-cur">当前版本 <b>${APP_VERSION}</b> · 已是最新 </div>`
     +CHANGELOG.map(l=>`
-    <div class="card log-item ${l.cur?'latest':''}">
-      <div class="log-head"><span class="log-v">${l.v}</span>${l.cur?'<span class="log-now">当前版本</span>':''}<span class="log-date">${l.d} 更新</span></div>
-      <div class="log-text">${l.t}</div>
-    </div>`).join('');
+  <div class="card log-item ${l.cur?'latest':''}">
+   <div class="log-head"><span class="log-v">${l.v}</span>${l.cur?'<span class="log-now">当前版本</span>':''}<span class="log-date">${l.d} 更新</span></div>
+   <div class="log-text">${l.t}</div>
+  </div>`).join('');
 }
 $('#annBtn').addEventListener('click',()=>showView('changelog'));
 /* ---------- 鹅群 ---------- */
@@ -2478,24 +2478,24 @@ function renderPlaza(){
     const faved=(p.favs||[]).includes(state.me.name);
     const cmts=p.comments||[];
     return `<div class="card post-card" data-pid="${p.id}">
-      <div class="post-head">
+   <div class="post-head">
         ${avFor(p.from)}
-        <div style="flex:1;min-width:0;">
-          <b>${esc(dispName(p.from))}</b>
-          <span>${fmtChatTime(p.ts)}</span>
-        </div>
-        ${p.from===state.me.name?`<div class="pa" data-pedit="${p.id}" style="padding:4px 10px;font-size:11px;">✎ 编辑</div>`:''}
-      </div>
-      <div class="post-body">${esc(p.text)}</div>
+    <div style="flex:1;min-width:0;">
+     <b>${esc(dispName(p.from))}</b>
+     <span>${fmtChatTime(p.ts)}</span>
+    </div>
+        ${p.from===state.me.name?`<div class="pa" data-pedit="${p.id}" style="padding:4px 10px;font-size:11px;"> 编辑</div>`:''}
+   </div>
+   <div class="post-body">${esc(p.text)}</div>
       ${p.imgs&&p.imgs.length?`<div class="post-imgs">${p.imgs.map(x=>`<img src="${x}" loading="lazy">`).join('')}</div>`:''}
-      <div class="post-acts">
-        <div class="pa ${liked?'on':''}" data-plike="${p.id}">${liked?'❤':'🤍'} 点赞 ${(p.likes||[]).length||''}</div>
-        <div class="pa ${faved?'on':''}" data-pfav="${p.id}">${faved?'⭐':'☆'} 收藏 ${(p.favs||[]).length||''}</div>
-        <div class="pa" data-pcmt="${p.id}">💬 评论 ${cmts.length||''}</div>
-      </div>
-      <div class="post-cmts">${cmts.slice(-3).map(c=>`<div class="pc-row"><b>${esc(dispName(c.from))}</b>${esc(c.text)}</div>`).join('')}${cmts.length>3?`<div class="pc-row" data-pcmt="${p.id}" style="color:#A85A20;cursor:pointer;">查看全部 ${cmts.length} 条评论…</div>`:''}</div>
-    </div>`;
-  }).join(''):`<div class="chat-empty" style="margin-top:60px;">🦢 广场还空着<br>点右上角 ✎ 发出第一帖吧</div>`;
+   <div class="post-acts">
+    <div class="pa ${liked?'on':''}" data-plike="${p.id}">${liked?'':''} 点赞 ${(p.likes||[]).length||''}</div>
+    <div class="pa ${faved?'on':''}" data-pfav="${p.id}">${faved?'':''} 收藏 ${(p.favs||[]).length||''}</div>
+    <div class="pa" data-pcmt="${p.id}"> 评论 ${cmts.length||''}</div>
+   </div>
+   <div class="post-cmts">${cmts.slice(-3).map(c=>`<div class="pc-row"><b>${esc(dispName(c.from))}</b>${esc(c.text)}</div>`).join('')}${cmts.length>3?`<div class="pc-row" data-pcmt="${p.id}" style="color:#A85A20;cursor:pointer;">查看全部 ${cmts.length} 条评论…</div>`:''}</div>
+  </div>`;
+  }).join(''):`<div class="chat-empty" style="margin-top:60px;"> 广场还空着<br>点右上角  发出第一帖吧</div>`;
 }
 /* 帖子工具：点赞 / 评论 / 删除（乐观更新 + 总线发布） */
 function savePost(p){
@@ -2510,7 +2510,7 @@ $('#plazaList').addEventListener('click',e=>{
     p.likes=p.likes||[];
     const i=p.likes.indexOf(state.me.name);
     if(i>=0){p.likes.splice(i,1);toast('已取消点赞');}
-    else{p.likes.push(state.me.name);toast('点赞 ❤️');}
+    else{p.likes.push(state.me.name);toast('点赞 ');}
     savePost(p);return;
   }
   const cm=e.target.closest('[data-pcmt]');
@@ -2521,7 +2521,7 @@ $('#plazaList').addEventListener('click',e=>{
     p.favs=p.favs||[];
     const i=p.favs.indexOf(state.me.name);
     if(i>=0){p.favs.splice(i,1);toast('已取消收藏');}
-    else{p.favs.push(state.me.name);toast('已收藏 ⭐');}
+    else{p.favs.push(state.me.name);toast('已收藏 ');}
     savePost(p);return;
   }
   const ed=e.target.closest('[data-pedit]');
@@ -2589,7 +2589,7 @@ $('#ppSubmit').addEventListener('click',()=>{
     state.ppEditId=null;
     $('#plazaPostOverlay .ord-head b').textContent='发布帖子';
     $('#plazaPostOverlay').classList.remove('show');
-    toast('帖子已更新 ✅');
+    toast('帖子已更新 ');
     return;
   }
   const p={id:'p'+Date.now().toString(36),from:state.me.name,text,imgs:state.ppImg?[state.ppImg]:[],likes:[],favs:[],comments:[],ts:Date.now()};
@@ -2597,7 +2597,7 @@ $('#ppSubmit').addEventListener('click',()=>{
   $('#plazaPostOverlay').classList.remove('show');
   state.plazaFilter='all';
   $$('#plazaTabs .plaza-tab').forEach(x=>x.classList.toggle('on',x.dataset.pt==='all'));
-  toast('发布成功 🦢');
+  toast('发布成功 ');
 });
 /* 评论 */
 function openPlazaCmts(pid){
@@ -2621,13 +2621,13 @@ $('#pcSend').addEventListener('click',()=>{
   savePost(p);
   $('#pcText').value='';
   renderCmtList(p);
-  toast('评论已发送 💬');
+  toast('评论已发送 ');
 });
 $('#pcText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pcSend').click();});
 
 /* ---------- 我的发布/订单列表页 ---------- */
 const LIST_MODES={pub:'我的发布',sold:'卖出的订单',bought:'买入的订单',all:'我的订单',his:'浏览记录',favs:'我的收藏'};
-/* 订单筛选标签 → 谓词（v6 新订单页：全部/待确认地点/待配送/待收货/待评价） */
+/* 订单筛选标签  谓词（v6 新订单页：全部/待确认地点/待配送/待收货/待评价） */
 function ordMatch(o){
   const f=state.ordFilter||'all';
   if(f==='all')return true;
@@ -2651,7 +2651,7 @@ function renderMyList(){
   }else if(m==='favs'){
     /* 收藏列表：图片 + 商品名 + 价格 + 卖家名字，点开进商品详情 */
     cards=[...state.favs].map(id=>state.products.find(x=>x.id===id)).filter(Boolean)
-      .map(p=>({click:`data-id="${p.id}"`,peer:p.owner,top:(p.kind==='buy'?'🎯 求购帖':'🪙 出闲置')+(p.sold?' · 已售出':''),p}));
+      .map(p=>({click:`data-id="${p.id}"`,peer:p.owner,top:(p.kind==='buy'?' 求购帖':' 出闲置')+(p.sold?' · 已售出':''),p}));
   }else if(m==='pub'){
     cards=state.products.filter(p=>p.owner===state.me.name).sort((a,b)=>(b.ts||0)-(a.ts||0))
       .map(p=>({click:`data-id="${p.id}"`,peer:state.me.name,top:p.sold?'已售出':'在售中',p}));
@@ -2667,48 +2667,48 @@ function renderMyList(){
     $('#myListBody').innerHTML=cards.length?cards.map(c=>{
       const o=c.order;
       return `<div class="ocard2" ${c.click}>
-        <div class="oc-head">
+    <div class="oc-head">
           ${avFor(c.peer)}
-          <b class="oc-name">${esc(dispName(c.peer))}</b>
-          <span class="oc-meta">${c.role} · ${stName(o)}</span>
-        </div>
-        <div class="oc-good">
-          <div class="oc-img">${c.p?`${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||'📦'}`:'📦'}</div>
-          <div class="oc-info">
-            <div class="oc-title">${c.p?esc(c.p.name):'商品已下架'}</div>
-            <div class="oc-sub">${o.mode==='delivery'?'🚚 送货上门':'🤝 线下面交'} · 订单 #${(o.id||'').slice(-4)}</div>
-          </div>
-          <div class="oc-price"><small>¥</small>${c.p?c.p.price:'--'}</div>
-        </div>
-        <div class="oc-foot">
-          <span class="oc-time">${fmtChatTime(o.ts)}</span>
-          <span class="oc-arrow">查看详情 ›</span>
-        </div>
-      </div>`;
-    }).join(''):`<div class="chat-empty" style="margin-top:40px;">🧾 暂无相关订单</div>`;
+     <b class="oc-name">${esc(dispName(c.peer))}</b>
+     <span class="oc-meta">${c.role} · ${stName(o)}</span>
+    </div>
+    <div class="oc-good">
+     <div class="oc-img">${c.p?`${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||''}`:''}</div>
+     <div class="oc-info">
+      <div class="oc-title">${c.p?esc(c.p.name):'商品已下架'}</div>
+      <div class="oc-sub">${o.mode==='delivery'?' 送货上门':' 线下面交'} · 订单 #${(o.id||'').slice(-4)}</div>
+     </div>
+     <div class="oc-price"><small>¥</small>${c.p?c.p.price:'--'}</div>
+    </div>
+    <div class="oc-foot">
+     <span class="oc-time">${fmtChatTime(o.ts)}</span>
+     <span class="oc-arrow">查看详情 ›</span>
+    </div>
+   </div>`;
+    }).join(''):`<div class="chat-empty" style="margin-top:40px;"> 暂无相关订单</div>`;
   }else{
     $('#myListBody').innerHTML=cards.length?cards.map(c=>{
       /* 自己的发布：仅展示图片、价格、简介 + 浏览/收藏数据，不重复展示本人头像名字 */
       if(m==='pub'&&c.p){
         const s=c.p.stats||{views:0,favs:0};
         return `<div class="card pub-card" ${c.click}>
-          <div class="pc-img">${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||'📦'}${c.p.sold?'<span class="sold-mark">已售出</span>':''}</div>
-          <div class="pc-body">
-            <div class="pc-price"><small>¥</small>${c.p.price}</div>
-            <div class="pc-desc">${c.p.desc||'卖家很懒，没有写描述～'}</div>
-            <div class="pc-stats"><span>👁 ${s.views||0} 次浏览</span><span>❤ ${s.favs||0} 人收藏</span></div>
-          </div>
-        </div>`;
+     <div class="pc-img">${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||''}${c.p.sold?'<span class="sold-mark">已售出</span>':''}</div>
+     <div class="pc-body">
+      <div class="pc-price"><small>¥</small>${c.p.price}</div>
+      <div class="pc-desc">${c.p.desc||'卖家很懒，没有写描述～'}</div>
+      <div class="pc-stats"><span> ${s.views||0} 次浏览</span><span> ${s.favs||0} 人收藏</span></div>
+     </div>
+    </div>`;
       }
       return `
-      <div class="card sub-row" ${c.click}>
+   <div class="card sub-row" ${c.click}>
         ${m==='favs'?(c.p?avFor(c.peer):`<div class="avatar">${(c.peer||'?')[0]}</div>`):`<div class="avatar">${(c.peer||'?')[0]}</div>`}
-        <div class="m-main">
-          <div class="m-top"><b>${m==='favs'?(c.p?dispName(c.peer):(c.peer||'匿名用户')):(c.peer||'匿名用户')}</b><span class="m-time">${c.top}</span></div>
-          <div class="m-good"><div class="mg-img">${c.p?`${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||'📦'}`:'📦'}</div><span>${c.p?esc(c.p.name):'商品已下架'}</span><b>${fmt(c.p?c.p.price:0)}</b></div>
-        </div>
-      </div>`;
-    }).join(''):`<div class="chat-empty" style="margin-top:40px;">${m==='pub'?'📦 还没有发布闲置，点底部「＋」发布第一件':m==='his'?'👣 暂无浏览记录':'❤️ 收藏夹空空的，去逛逛吧'}</div>`;
+    <div class="m-main">
+     <div class="m-top"><b>${m==='favs'?(c.p?dispName(c.peer):(c.peer||'匿名用户')):(c.peer||'匿名用户')}</b><span class="m-time">${c.top}</span></div>
+     <div class="m-good"><div class="mg-img">${c.p?`${c.p.img?`<img src="${c.p.img}">`:c.p.emoji||''}`:''}</div><span>${c.p?esc(c.p.name):'商品已下架'}</span><b>${fmt(c.p?c.p.price:0)}</b></div>
+    </div>
+   </div>`;
+    }).join(''):`<div class="chat-empty" style="margin-top:40px;">${m==='pub'?' 还没有发布闲置，点底部「＋」发布第一件':m==='his'?' 暂无浏览记录':' 收藏夹空空的，去逛逛吧'}</div>`;
   }
 }
 /* 订单筛选标签点击 */
@@ -2753,7 +2753,7 @@ $('#goSupport').addEventListener('click',()=>showView('support'));
 const FAQ_ANS={
   '商品有问题怎么办？':'别担心～担保交易下你可以到站点验货时当场拒绝确认，交易自动取消、货款原路退回；已完成交易可在 48 小时内发起售后，上传照片凭证后客服会介入处理。',
   '卖家不发货怎么办？':'下单后 24 小时内卖家未发货，订单会自动提醒；超过 48 小时可点击「申请平台介入」，核实后货款将全额退回你的账户。',
-  '如何申请退款？':'订单详情页底部点「申请退款」→ 选择原因 → 上传凭证。只要你未确认收货，货款都在平台担保中，退款秒到账。',
+  '如何申请退款？':'订单详情页底部点「申请退款」 选择原因  上传凭证。只要你未确认收货，货款都在平台担保中，退款秒到账。',
 };
 function renderSupport(){
   $('#csArea').innerHTML=state.csMsgs.map(m=>{
@@ -2785,7 +2785,7 @@ $('#csFile').addEventListener('change',async e=>{
     state.csMsgs.push({side:'right',img:dataUrl,text:$('#csInput').value.trim()});
     $('#csInput').value='';
     renderSupport();
-    csReply('凭证图片已收到 📎 已附加到工单中，我们会尽快核实处理。有问题可以再补充文字说明。');
+    csReply('凭证图片已收到  已附加到工单中，我们会尽快核实处理。有问题可以再补充文字说明。');
   }catch(err){toast('图片读取失败，请换一张试试');}
 });
 
@@ -2919,11 +2919,11 @@ $('#aiDescBtn').addEventListener('click',async()=>{
   const cat=pubMajor()||'其他闲置';
   const isBuy=state.pubKind==='buy';
   const price=$('#pubPrice').value;
-  $('#aiDescBtn').textContent='🦢 闲鹅生成中…';
+  $('#aiDescBtn').textContent=' 闲鹅生成中…';
   try{
     const txt=await aiChat([{role:'user',content:'你是校园二手交易平台"闲鹅"的文案助手。请直接输出一段' +(isBuy?'求购帖':'出售帖')+'描述（40-80字，口语化、真诚、带 emoji，不要标题不要引号不要解释）。信息：' + (aiRecName?'商品名='+aiRecName+'（必须围绕它写，不得虚构别的商品）；':'') + '分类=' + cat + '；成色=' + (state.pubGrade||'未知') + '；' + (isBuy?'求购心理价':'出价') + '=' + (price?'¥'+price:'未填') + '；描述要求：' + (isBuy?'你是求购者本人，用蹲收/求购的口吻（如"蹲一个""求收""学长学姐看过来"），表达想收购的意愿：说明想要的成色范围、心理价预算（可小刀的意思是预算上下可商量），交接方式灵活（可面交可送货）。绝对不要出现"出售""带走""卖出""低价出""捡漏"这类卖家词语':'突出成色、校内自提验货、放心交易') + '。' + ($('#pubDesc').value?'原描述（可润色）：'+$('#pubDesc').value.slice(0,80):'')}],null,true);
     const clean=txt.trim().replace(/^["'「]+|["'」]+$/g,'');
-    if(clean){$('#pubDesc').value=clean.slice(0,240);toast('闲鹅描述已生成 ✨');}
+    if(clean){$('#pubDesc').value=clean.slice(0,240);toast('闲鹅描述已生成 ');}
     else throw new Error('空结果');
   }catch(e){
     /* 回退：本地词库 */
@@ -2936,9 +2936,9 @@ $('#aiDescBtn').addEventListener('click',async()=>{
       const lib=DESC_LIB[cat]||DESC_LIB['其他闲置'];
       $('#pubDesc').value=lib[Math.floor(Math.random()*lib.length)].replace(/\{c\}/g,cat).replace(/\{g\}/g,g);
     }
-    toast('AI 通道暂不可用，已用本地文案 ✏️');
+    toast('AI 通道暂不可用，已用本地文案 ');
   }
-  $('#aiDescBtn').textContent='🦢 闲鹅生成描述';
+  $('#aiDescBtn').textContent=' 闲鹅生成描述';
 });
 function renderUpload(){
   const g=$('#upGrid');
@@ -2981,10 +2981,10 @@ function renderTagPanel(){
     return {major:sec.major,subs,mOn:state.pubTags.has(sec.major)};
   }).filter(Boolean);
   $('#tagList').innerHTML=secs.length?secs.map(sec=>`
-    <div class="cs-sec">
-      <div class="cs-major"><span class="mchip ${sec.mOn?'on':''}" data-major="${sec.major}">${sec.major}</span></div>
-      <div class="cs-subs">${sec.subs.map(s=>`<span class="schip ${state.pubTags.has(s)?'on':''}" data-tag="${s}">${s}</span>`).join('')}</div>
-    </div>`).join(''):'<div class="chat-empty" style="margin-top:40px;">🔍 没有匹配的标签</div>';
+  <div class="cs-sec">
+   <div class="cs-major"><span class="mchip ${sec.mOn?'on':''}" data-major="${sec.major}">${sec.major}</span></div>
+   <div class="cs-subs">${sec.subs.map(s=>`<span class="schip ${state.pubTags.has(s)?'on':''}" data-tag="${s}">${s}</span>`).join('')}</div>
+  </div>`).join(''):'<div class="chat-empty" style="margin-top:40px;"> 没有匹配的标签</div>';
   $('#tagCount').textContent=state.pubTags.size;
 }
 $('#tagPickBtn').addEventListener('click',()=>{renderTagPanel();$('#tagOverlay').classList.add('show');});
@@ -3045,8 +3045,8 @@ $('#fileInput').addEventListener('change',async e=>{
 });
 /* ---------- AI 真智能：视觉识别商品 + 生成文案 + 建议价 ---------- */
 /* 通道优先级：访客本机自定义（localStorage）> 站长内置（BUILTIN_AI，发版时填入）> 免费文字通道 */
-/* ★ 站长接入：直连硅基流动（实测支持网页直连）。Key 混淆存储（分段+倒序+Base64），
-   源码中无明文 sk- Key；配合"仅用赠送额度不充值"，被盗刷损失封顶，泄露可随时换 Key ★ */
+/*  站长接入：直连硅基流动（实测支持网页直连）。Key 混淆存储（分段+倒序+Base64），
+   源码中无明文 sk- Key；配合"仅用赠送额度不充值"，被盗刷损失封顶，泄露可随时换 Key  */
 const _ak=["ZGh6eXh2cXFxZGN0eHJpbHB","hdXN4anRkaXVnc21kdG1pZ3","RuYXJwbGR6bXNza3ZhLWtz"];
 const BUILTIN_AI={base:'https://api.siliconflow.cn/v1',key:'',model:'Qwen/Qwen3-VL-8B-Instruct'};
 try{if(_ak.length){BUILTIN_AI.key=atob(_ak.join('')).split('').reverse().join('');}}catch(e){}
@@ -3090,7 +3090,7 @@ async function aiChat(messages,img,useTextModel){
   try{
     r=await fetch(url,{method:'POST',headers,body,signal:ac?ac.signal:undefined});
   }catch(e){
-    if(e&&e.name==='AbortError')throw new Error('AI 响应超时（45秒），请点 ↻ 重试');
+    if(e&&e.name==='AbortError')throw new Error('AI 响应超时（45秒），请点  重试');
     /* 浏览器 fetch 失败通常是该服务商不允许网页直连（CORS 预检拦截） */
     throw new Error('网络直连被拦截——该服务商不支持网页调用，请检查网络后重试');
   }finally{
@@ -3187,9 +3187,9 @@ async function aiRecognize(){
     aiRecName=String(d.name||'').slice(0,20);
     $('#aiState').textContent=(d.name||'识别完成');
     renderUpload();
-    toast('AI 识别完成，标签/成色/描述/建议价已填好 ✨');
+    toast('AI 识别完成，标签/成色/描述/建议价已填好 ');
   }catch(e){
-    $('#aiState').textContent='识别失败，点 ↻ 重试';
+    $('#aiState').textContent='识别失败，点  重试';
     toast('AI 识别失败：'+e.message);
   }finally{
     aiBusy=false;
@@ -3230,7 +3230,7 @@ $('#gradeRow').addEventListener('click',e=>{
 $('#pubSubmit').addEventListener('click',()=>{
   if(!state.me){toast('请稍等，正在准备账号…');if(GUEST_MODE)autoGuest();else showView('login');return;}
   const price=parseFloat($('#pubPrice').value);
-  if(!pubImgs.length&&state.pubKind!=='buy'){toast('至少上传一张照片哦 📷（收闲置求购帖可不上图）');return;}
+  if(!pubImgs.length&&state.pubKind!=='buy'){toast('至少上传一张照片哦 （收闲置求购帖可不上图）');return;}
   if(isNaN(price)||price<=0){toast('请填写正确的价格');$('#pubPrice').focus();return;}
   if(state.pubTags.size===0){toast('请选择至少一个商品标签');return;}
   const desc=$('#pubDesc').value.trim();
@@ -3263,13 +3263,13 @@ $('#pubSubmit').addEventListener('click',()=>{
       img:pubImgs[0]||null,
       imgs:pubImgs.slice(),
 
-      emoji:pubImgs[0]?null:(isBuy?'🎯':'📦'),
+      emoji:pubImgs[0]?null:(isBuy?'':''),
     });
     if(JSON.stringify(updated).length>PAYLOAD_MAX){toast('内容太大无法上传，请删掉几张图片');return;}
     if(pub(NS+'products/'+old.id,updated,true)){
       const i=state.products.findIndex(x=>x.id===old.id);
       if(i>=0)state.products[i]=updated;
-      toast('修改已保存 ✅');
+      toast('修改已保存 ');
       state.pubEditId=null;
       navStack=navStack.filter(x=>x!=='publish');
       showView('detail',false);
@@ -3288,13 +3288,13 @@ $('#pubSubmit').addEventListener('click',()=>{
     stock:isBuy?1:stock,
     img:pubImgs[0]||null,
     imgs:pubImgs.slice(),
-    emoji:pubImgs[0]?null:(isBuy?'🎯':'📦'),
+    emoji:pubImgs[0]?null:(isBuy?'':''),
     ts:Date.now(),sold:false,stats:{views:0,favs:0},
   };
   if(JSON.stringify(p).length>PAYLOAD_MAX){toast('内容太大无法上传，请删掉几张图片');return;}
   if(pub(NS+'products/'+p.id,p,true)){
     state.products.unshift(p);
-    toast(isBuy?'求购帖发布成功！有货的同学会联系你 🎯':'发布成功！已上架到共享市集 🎉');
+    toast(isBuy?'求购帖发布成功！有货的同学会联系你 ':'发布成功！已上架到共享市集 ');
     resetPublish();
     state.filter={kw:'',mine:false,tags:[],sort:'rec',face:false,barg:false,delivery:false,price:null,conds:[],kind:null};
     navStack=navStack.filter(x=>x!=='publish');
@@ -3303,7 +3303,7 @@ $('#pubSubmit').addEventListener('click',()=>{
 });
 
 /* ---------- 订单状态 ---------- */
-/* 面交：确认面交地点 → 现场验货 → 交易完成；送货：下单 → 配送 → 收货验货 → 完成 */
+/* 面交：确认面交地点  现场验货  交易完成；送货：下单  配送  收货验货  完成 */
 const STEP_TITLES_SELF=['已下单','确认面交地点','买卖双方现场验货','买家已支付，交易完成'];
 const STEP_TITLES_DELIVERY=['已下单','卖家备货配送','买家收货验货','买家已支付，交易完成'];
 const orderSteps=o=>((o.mode||'self')==='delivery')?STEP_TITLES_DELIVERY:STEP_TITLES_SELF;
@@ -3321,46 +3321,46 @@ function setOrderStatus(o,status){
 function renderOrder(){
   const o=curOrder(),box=$('#orderScroll'),foot=$('#orderFoot');
   if(!o){
-    box.innerHTML=`<div class="card order-head-card"><div class="oico">🧾</div>
-      <div style="flex:1;"><div style="font-size:15px;font-weight:700;">暂无订单</div>
-      <div style="font-size:11px;color:var(--text2);margin-top:3px;">去首页挑一件闲置，体验担保交易吧</div></div></div>
-      <div class="order-tip">担保交易流程：自提面交 = 确认面交地点 → 现场验货 → 交易完成；送货上门 = 下单支付（含跑腿费）→ 卖家配送 → 买家验收。货款全程由平台担保。</div>`;
+    box.innerHTML=`<div class="card order-head-card"><div class="oico"></div>
+   <div style="flex:1;"><div style="font-size:15px;font-weight:700;">暂无订单</div>
+   <div style="font-size:11px;color:var(--text2);margin-top:3px;">去首页挑一件闲置，体验担保交易吧</div></div></div>
+   <div class="order-tip">担保交易流程：自提面交 = 确认面交地点  现场验货  交易完成；送货上门 = 下单支付（含跑腿费） 卖家配送  买家验收。货款全程由平台担保。</div>`;
     foot.innerHTML=`<div class="btn btn-orange" id="goHome2">去逛逛</div>`;
     $('#goHome2').addEventListener('click',()=>showView('home'));
     return;
   }
-  const p=state.products.find(x=>x.id===o.productId)||{name:'商品已下架',price:0,emoji:'📦',cond:''};
+  const p=state.products.find(x=>x.id===o.productId)||{name:'商品已下架',price:0,emoji:'',cond:''};
   const isBuyer=o.buyer===state.me?.name;
   const isDelivery=(o.mode||'self')==='delivery';
   const peer=isBuyer?o.seller:o.buyer;
   const total=p.price+(o.fee||0);
   const head=`<div class="card order-head-card">
-    <div class="oico">${o.status===3?'🎉':isDelivery?'🛵':'🤝'}</div>
-    <div style="flex:1;">
-      <div style="font-size:15px;font-weight:800;color:${o.status===3?'#7FA87E':'#C96F2E'};">${o.status===3?'交易已完成':orderSteps(o)[o.status]}</div>
-      <div style="font-size:11px;color:var(--text2);margin-top:3px;">${isBuyer?'我是买家 · 卖家 '+peer:'我是卖家 · 买家 '+peer}${isDelivery?(o.address?' · 送至 '+o.address:' · 送货上门'):' · '+(o.tradeNote||o.station)}</div>
-    </div>
-    <span class="chip ${o.status===3?'':'orange'}">${o.status===3?'已结算':'担保交易中'}</span>
+  <div class="oico">${o.status===3?'':isDelivery?'':''}</div>
+  <div style="flex:1;">
+   <div style="font-size:15px;font-weight:800;color:${o.status===3?'#7FA87E':'#C96F2E'};">${o.status===3?'交易已完成':orderSteps(o)[o.status]}</div>
+   <div style="font-size:11px;color:var(--text2);margin-top:3px;">${isBuyer?'我是买家 · 卖家 '+peer:'我是卖家 · 买家 '+peer}${isDelivery?(o.address?' · 送至 '+o.address:' · 送货上门'):' · '+(o.tradeNote||o.station)}</div>
   </div>
-  <div class="card good-card" style="margin:0 16px;cursor:pointer;" data-pid="${p.id||''}">
-    <div class="gimg">${p.img?`<img class="viewerable" src="${p.img}">`:p.emoji||'📦'}</div>
-    <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${p.name}</div>
-    <div style="font-size:12px;color:var(--text2);margin-top:4px;">${fmt(p.price)} · ${p.cond}${o.fee?` · 含跑腿费 ${fmt(o.fee)}`:''}</div></div>
-    <span style="font-size:11px;color:var(--text3);">›</span>
-  </div>`;
+  <span class="chip ${o.status===3?'':'orange'}">${o.status===3?'已结算':'担保交易中'}</span>
+ </div>
+ <div class="card good-card" style="margin:0 16px;cursor:pointer;" data-pid="${p.id||''}">
+  <div class="gimg">${p.img?`<img class="viewerable" src="${p.img}">`:p.emoji||''}</div>
+  <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${p.name}</div>
+  <div style="font-size:12px;color:var(--text2);margin-top:4px;">${fmt(p.price)} · ${p.cond}${o.fee?` · 含跑腿费 ${fmt(o.fee)}`:''}</div></div>
+  <span style="font-size:11px;color:var(--text3);">›</span>
+ </div>`;
   /* 交易方式 / 地点（可协商调整）/ 双方备注 */
   const noteHint=isDelivery?'补充收货说明，如：放门口即可':'面交补充，如：周三下午在图书馆门口';
   const tradeCard=`<div class="card trade-card" style="margin:0 16px;">
-    <div class="tc-row"><span class="tc-k">交易方式</span><span class="tc-v">${isDelivery?'送货上门':'自提面交'}</span></div>
+  <div class="tc-row"><span class="tc-k">交易方式</span><span class="tc-v">${isDelivery?'送货上门':'自提面交'}</span></div>
     ${isDelivery
       ?`<div class="tc-row"><span class="tc-k">配送地址</span><span class="tc-v" id="addrView">${o.address||'未填写'}</span></div>
-        <div class="tc-row"><span class="tc-k">跑腿费</span><span class="tc-v">${fmt(o.fee||0)}</span></div>`
+    <div class="tc-row"><span class="tc-k">跑腿费</span><span class="tc-v">${fmt(o.fee||0)}</span></div>`
       :`<div class="tc-row"><span class="tc-k">面交地点</span><span class="tc-v" id="placeView">${o.tradeNote||p.tradeNote||o.station}</span></div>`}
-    <div class="tc-row"><span class="tc-k">合计金额</span><span class="tc-v"><b>${fmt(total)}</b>（商品 ${fmt(p.price)}${o.fee?' + 跑腿费 '+fmt(o.fee):''}）</span></div>
-    <div class="tc-row"><span class="tc-k">买家备注</span><span class="tc-v" id="buyerNoteView">${o.buyerNote||'未填写'}</span></div>
+  <div class="tc-row"><span class="tc-k">合计金额</span><span class="tc-v"><b>${fmt(total)}</b>（商品 ${fmt(p.price)}${o.fee?' + 跑腿费 '+fmt(o.fee):''}）</span></div>
+  <div class="tc-row"><span class="tc-k">买家备注</span><span class="tc-v" id="buyerNoteView">${o.buyerNote||'未填写'}</span></div>
     ${isBuyer?`<div class="note-edit"><input id="buyerNoteInput" maxlength="60" placeholder="${isDelivery?'修改配送地址或补充说明':'补充面交约定'}" value="${isDelivery?(o.address||''):(o.buyerNote||'')}"><div class="note-save" id="buyerNoteSave">保存</div></div>`:''}
-    <div class="tc-row" style="border:none;font-size:10px;color:var(--text3);">💡 地点/地址可在聊天窗口协商，改完后在上方保存，双方同步可见</div>
-  </div>`;
+  <div class="tc-row" style="border:none;font-size:10px;color:var(--text3);"> 地点/地址可在聊天窗口协商，改完后在上方保存，双方同步可见</div>
+ </div>`;
   const subDesc=isDelivery
     ?['买家完成支付（含跑腿费），货款暂由平台担保','卖家备好货，送货至买家填写地址','买家收货验货，满意后点「查看卖家收款码」扫码付款','买家确认收货，交易完成']
     :['买家完成支付，货款暂由平台担保','双方在聊天页确认面交地点与时间','当面验货，满意后点「查看卖家收款码」扫码付款','买家确认完成，交易完成'];
@@ -3371,8 +3371,8 @@ function renderOrder(){
   }).join('');
   /* 进入验货节点（status>=2）买家端即显示「查看卖家收款码」：先付款再确认完成 */
   const qrEntry=(isBuyer&&o.status>=2)
-    ?`<div class="btn btn-orange" id="oQrBtn" style="width:100%;">💳 查看卖家收款码</div>`
-    :`<div class="order-tip">💡 小提示：${isDelivery?'买家请保持手机畅通，收货时当面检查商品再确认；有问题可发起客服仲裁。':'地点可随时在聊天中协商调整；现场验货满意后再确认完成，有问题可当场发起退款。'}</div>`;
+    ?`<div class="btn btn-orange" id="oQrBtn" style="width:100%;"> 查看卖家收款码</div>`
+    :`<div class="order-tip"> 小提示：${isDelivery?'买家请保持手机畅通，收货时当面检查商品再确认；有问题可发起客服仲裁。':'地点可随时在聊天中协商调整；现场验货满意后再确认完成，有问题可当场发起退款。'}</div>`;
   box.innerHTML=head+tradeCard+`<div class="card steps">${steps}</div>`+qrEntry;
   const qb=$('#oQrBtn');
   if(qb)qb.addEventListener('click',()=>openSellerQr(o.seller));
@@ -3382,11 +3382,11 @@ function renderOrder(){
     if(isDelivery){
       o.address=v;
       const view=$('#addrView');if(view)view.textContent=v||'未填写';
-      toast('配送地址已更新，卖家可以看到 ✅');
+      toast('配送地址已更新，卖家可以看到 ');
     }else{
       o.buyerNote=v;
       const view=$('#buyerNoteView');if(view)view.textContent=v||'未填写';
-      toast('备注已保存，卖家可以看到 ✅');
+      toast('备注已保存，卖家可以看到 ');
     }
     pub(NS+'orders/'+o.id,o,true);
   });
@@ -3410,28 +3410,28 @@ function renderOrder(){
       if(o.status===0)setOrderStatus(o,1);
       else if(o.status===1)toast(isDelivery?'已开始配送，等待买家收货':'等待买家赴约，记得提前确认地点');
       else if(o.status===2)toast('等待买家验货确认');
-      else toast('感谢你的支持 ✨');
+      else toast('感谢你的支持 ');
       return;
     }
-    if(o.status===0)toast(isDelivery?'已提醒卖家发货 📮':'已提醒卖家确认面交地点 📮');
+    if(o.status===0)toast(isDelivery?'已提醒卖家发货 ':'已提醒卖家确认面交地点 ');
     else if(o.status===1){
-      /* 买家拿到货直接点「确认收货」→ 进入下一流程：扫码支付并结束订单 */
+      /* 买家拿到货直接点「确认收货」 进入下一流程：扫码支付并结束订单 */
       if(isDelivery){
-        /* 确认到货 → 进入验货节点（节点3）：先验货、扫码付款，再点「确认收货」完成交易 */
+        /* 确认到货  进入验货节点（节点3）：先验货、扫码付款，再点「确认收货」完成交易 */
         setOrderStatus(o,2);
-        toast('已确认到货 ✅ 请验货后点「查看卖家收款码」扫码支付，再确认完成交易');
+        toast('已确认到货  请验货后点「查看卖家收款码」扫码支付，再确认完成交易');
       }
       else{
         /* 不再跳站点选择页：确认后直接进入验货节点（节点3），验货满意扫码付款 */
         setOrderStatus(o,2);
-        toast('已确认 ✅ 请双方到场验货，满意后扫码付款并确认完成');
+        toast('已确认  请双方到场验货，满意后扫码付款并确认完成');
       }
     }
     else if(o.status===2){
       setOrderStatus(o,3);
-      toast('交易完成 🎉');
+      toast('交易完成 ');
     }
-    else toast('感谢你的评价，大学生活因你更美好 ✨');
+    else toast('感谢你的评价，大学生活因你更美好 ');
   });
   const gc=box.querySelector('[data-pid]');
   if(gc&&p.id)gc.addEventListener('click',e=>{
@@ -3447,8 +3447,8 @@ function renderStation(){
   $$('#stationList .station').forEach(s=>s.classList.toggle('on',s.dataset.name===state.station));
   const isSeller=o&&o.seller===state.me?.name;
   $('#stationTip').innerHTML=o
-    ?`📦 订单 #${o.id.slice(-4)} 将送至 <b>${state.station}</b>，取件码 <b>8827</b>，${isSeller?'等待买家到场验货。':'验货完成后点击确认即可。'}`
-    :`📦 暂无进行中订单，当前偏好站点：<b>${state.station}</b>。`;
+    ?` 订单 #${o.id.slice(-4)} 将送至 <b>${state.station}</b>，取件码 <b>8827</b>，${isSeller?'等待买家到场验货。':'验货完成后点击确认即可。'}`
+    :` 暂无进行中订单，当前偏好站点：<b>${state.station}</b>。`;
   const btn=$('#stationBtn');
   if(isSeller){btn.textContent='等待买家到站';btn.onclick=()=>toast('买家到场验货后交易才会完成');}
   else if(o&&o.status===1){btn.textContent='确认到站';btn.onclick=()=>{setOrderStatus(o,2);showView('order');};}
