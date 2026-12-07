@@ -2458,7 +2458,10 @@ function renderChangelog(){
 $('#annBtn').addEventListener('click',()=>showView('changelog'));
 /* ---------- 鹅群 ---------- */
 /* ========== v6 广场（恢复旧版：帖子流/点赞/评论，数据存 NS+'posts/' 全员共享） ========== */
-function esc(s){return (s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+function esc(s){return stripEmoji((s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])));}
+/* 全站禁用 emoji：历史数据（商品名/描述/帖子/昵称）里的 emoji 在渲染时一并过滤 */
+const EMOJI_RE=/[\u200d\ufe0f\U0001F000-\U0001FAFF\U00002B00-\U00002BFF\U0001F1E6-\U0001F1FF\u2600-\u26FF\u2700-\u27BF\u231A-\u231B\u23E9-\u23FA\u2934-\u2935\u203C-\u2049]/g;
+function stripEmoji(s){return (s||'').replace(EMOJI_RE,'');}
 function renderPlaza(){
   if(!state.me)return;
   const f=state.plazaFilter||'all';
