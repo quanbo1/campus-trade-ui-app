@@ -10,7 +10,7 @@
 html,body{height:100%;}
 body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--brown);overflow:hidden;-webkit-text-size-adjust:100%;}
 .screen{position:fixed;top:0;left:0;right:0;bottom:0;height:100%;height:100dvh;overflow:hidden;background:var(--cream);}
-.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);background-color:var(--cream);}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background-color:var(--cream);}
 .view.active{display:flex;animation:vin .28s ease;}
 @keyframes vin{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.15s;}
@@ -549,7 +549,11 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
     position:absolute;top:0.9%;bottom:1.1%;left:2.5%;right:2.8%;
     width:auto;height:auto;border-radius:48px;overflow:hidden;background:var(--cream);
     box-shadow:none;
+    /* 模拟真机状态栏：灵动岛/摄像头区域约 54pt，内容从其下方开始，不再被遮挡 */
+    --sat:54px;
   }
+  /* 登录页右上角语言胶囊：避让灵动岛 */
+  .lang-switch{top:calc(14px + var(--sat,0px));}
 }
 @media (min-width:1180px){
   .desktop-brand{
@@ -644,7 +648,7 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 .viewer-overlay.show{display:flex;}
 .viewer-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;}
 .viewer-img{max-width:92%;max-height:86%;border-radius:10px;transition:transform .12s ease-out;will-change:transform;user-select:none;-webkit-user-drag:none;}
-.viewer-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:2;cursor:pointer;}
+.viewer-close{position:absolute;top:calc(14px + var(--sat,env(safe-area-inset-top,0px)));right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:2;cursor:pointer;}
 .viewer-tip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:12px;}
 /* 订单页商品卡：图片缩小 */
 .good-card{display:flex;align-items:center;gap:12px;padding:14px 16px;}
