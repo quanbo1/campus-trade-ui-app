@@ -521,6 +521,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 }
 /* ========== 电脑端专属布局：居中实机框 + 品牌介绍 ========== */
 .desktop-brand{display:none;}
+/* 手机壳包裹层：移动端透明（不参与布局），桌面端显示模板机身 */
+.phone-shell{display:contents;}
 @media (min-width:760px){
   body{
     display:flex;align-items:center;justify-content:center;gap:64px;
@@ -532,11 +534,21 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
       linear-gradient(160deg,#FDF0E4,#F8DFC8);
     background-size:auto,auto,26px 26px,26px 26px,auto;
   }
+  /* 机身模板：322x660 原图等比，高度上限与 844pt 设计稿对齐 */
+  .phone-shell{
+    display:block;position:relative;flex-shrink:0;
+    height:min(94vh,860px);aspect-ratio:322/660;
+    filter:drop-shadow(0 42px 80px rgba(120,80,40,.35));
+  }
+  .phone-shell::before{
+    content:"";position:absolute;inset:0;z-index:30;pointer-events:none;
+    background:url("img/phone-frame.png") no-repeat center/100% 100%;
+  }
+  /* 屏幕区域精确嵌入模板（inset 按模板图白描边内沿实测：L2.48% R2.80% T0.91% B1.06%） */
   .screen{
-    position:relative;inset:auto;
-    width:390px;height:min(94vh,844px);flex-shrink:0;
-    border-radius:46px;overflow:hidden;background:var(--cream);
-    box-shadow:0 0 0 10px #FFFFFF,0 0 0 12px #F5D3B6,0 42px 90px rgba(120,80,40,.28);
+    position:absolute;top:0.9%;bottom:1.1%;left:2.5%;right:2.8%;
+    width:auto;height:auto;border-radius:48px;overflow:hidden;background:var(--cream);
+    box-shadow:none;
   }
 }
 @media (min-width:1180px){
