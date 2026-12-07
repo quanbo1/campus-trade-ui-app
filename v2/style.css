@@ -528,7 +528,7 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .desktop-brand{display:none;}
 /* 手机壳包裹层：移动端透明（不参与布局），桌面端显示模板机身 */
 .phone-shell{display:contents;}
-@media (min-width:760px){
+@media (min-width:600px){
   body{
     display:flex;align-items:center;justify-content:center;gap:64px;
     background:
@@ -569,9 +569,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   .me-body{padding-bottom:98px;}
   .msg-list{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));}
   .toast{bottom:86px;}
-  .goose-mascot{bottom:94px;width:78px;}
-  .goose-wrap{bottom:86px;width:88px;height:88px;}
-  .goose-2{bottom:92px;width:96px;}
+  .goose-wrap{bottom:88px;width:80px;height:80px;}
+  .goose-2{bottom:92px;width:90px;}
   /* 模板屏窄边视觉：主要容器横向边距加大，文字不贴屏幕边缘 */
   :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area){padding-left:26px;padding-right:26px;}
   :is(.msg-list,.cs-input-row,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
@@ -790,9 +789,9 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 /* 首页右下角吉祥物鹅：只随首页显示，固定在列表右下、底栏上方，不会跑出屏幕 */
 .goose-mascot{position:absolute;right:10px;bottom:56px;width:88px;height:auto;pointer-events:none;user-select:none;z-index:5;opacity:.96;filter:drop-shadow(0 4px 10px rgba(120,80,40,.18));}
 /* 首页鹅：浅橙圆底突出 + 点击说话气泡 */
-.goose-wrap{position:absolute;right:4px;bottom:48px;width:100px;height:100px;pointer-events:auto;cursor:pointer;z-index:6;user-select:none;}
+.goose-wrap{position:absolute;right:4px;bottom:58px;width:90px;height:90px;pointer-events:auto;cursor:pointer;z-index:6;user-select:none;}
 .goose-wrap::before{content:'';position:absolute;left:6px;top:6px;right:6px;bottom:6px;background:#FCE3C8;border-radius:50%;box-shadow:0 4px 14px rgba(233,148,90,.25);}
-.goose-wrap .goose-mascot{position:static;width:100px;height:auto;pointer-events:none;}
+.goose-wrap .goose-mascot{position:static;width:100%;height:auto;pointer-events:none;}
 .goose-wrap:active::before{transform:scale(.94);transition:.12s;}
 .goose-bubble{position:absolute;right:96px;bottom:40px;background:#fff;border:1.5px solid var(--latte);border-radius:12px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--brown);white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;box-shadow:0 4px 12px rgba(178,148,104,.22);}
 .goose-bubble.show{opacity:1;transform:none;}
@@ -804,10 +803,10 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 .qr-box:active{transform:scale(.985);}
 .qr-box img{max-width:100%;max-height:200px;object-fit:contain;}
 .qr-add{font-size:12px;color:var(--orange);font-weight:700;}
-@media (max-height:700px){.goose-mascot{width:70px;bottom:50px;}}
+@media (max-height:700px){.goose-mascot{width:70px;bottom:60px;}}
 /* 我的页推车鹅：横向构图稍宽一点 */
-.goose-2{width:110px;bottom:52px;right:6px;}
-@media (max-height:700px){.goose-2{width:88px;bottom:48px;}}
+.goose-2{width:96px;bottom:64px;right:6px;}
+@media (max-height:700px){.goose-2{width:80px;bottom:58px;}}
 .grp-title{flex:1;text-align:center;font-size:16px;font-weight:800;color:var(--brown);}
 .grp-head-btns{display:flex;align-items:center;gap:6px;}
 .grp-ico-btn{width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.75);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--text2);cursor:pointer;user-select:none;}
