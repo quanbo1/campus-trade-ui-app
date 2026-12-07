@@ -569,9 +569,9 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   .me-body{padding-bottom:98px;}
   .msg-list{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));}
   .toast{bottom:86px;}
-  .goose-mascot{bottom:86px;}
-  .goose-wrap{bottom:78px;}
-  .goose-2{bottom:84px;}
+  .goose-mascot{bottom:94px;width:78px;}
+  .goose-wrap{bottom:86px;width:88px;height:88px;}
+  .goose-2{bottom:92px;width:96px;}
   /* 模板屏窄边视觉：主要容器横向边距加大，文字不贴屏幕边缘 */
   :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area){padding-left:26px;padding-right:26px;}
   :is(.msg-list,.cs-input-row,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
