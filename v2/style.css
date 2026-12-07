@@ -549,11 +549,23 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
     position:absolute;top:0.9%;bottom:1.1%;left:2.5%;right:2.8%;
     width:auto;height:auto;border-radius:48px;overflow:hidden;background:var(--cream);
     box-shadow:none;
-    /* 模拟真机状态栏：灵动岛/摄像头区域约 54pt，内容从其下方开始，不再被遮挡 */
-    --sat:54px;
+    /* 模拟真机状态栏：高度加大让色块下缘与摄像头留出间隔，不再贴边 */
+    --sat:64px;
   }
+  /* 状态栏安全区：淡黄色（奶油黄），下缘 8px 柔和过渡到页面白 */
+  .view{background:linear-gradient(180deg,#FAEDCF 0px,#FAEDCF calc(var(--sat,64px) - 8px),var(--cream) var(--sat,64px));}
   /* 登录页右上角语言胶囊：避让灵动岛 */
   .lang-switch{top:calc(14px + var(--sat,0px));}
+  /* 底部标签栏：加高留出 Home 条区域，文字不再贴屏底 */
+  .tabbar{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+  .home-body,.me-body{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));}
+  .home-body{padding-bottom:98px;}
+  .me-body{padding-bottom:98px;}
+  .msg-list{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));}
+  .toast{bottom:86px;}
+  .goose-mascot{bottom:72px;}
+  .goose-wrap{bottom:64px;}
+  .goose-2{bottom:68px;}
 }
 @media (min-width:1180px){
   .desktop-brand{
