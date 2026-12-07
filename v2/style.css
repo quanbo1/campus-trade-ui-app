@@ -67,7 +67,8 @@ body.en .home-hello h2{font-size:19px;}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--text2);width:70px;cursor:pointer;position:relative;}
 .tab.active{color:#E07A2E;font-weight:700;}
 .tab svg{width:24px;height:24px;}
-.tab-publish{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:linear-gradient(135deg,#F0A76C,var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(233,148,90,.45);color:#fff;font-size:26px;font-weight:300;border:4px solid var(--cream);cursor:pointer;transition:.15s;}
+.tab-publish{width:64px;height:64px;margin-top:-33px;border-radius:50%;background:linear-gradient(135deg,#F0A76C,var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(233,148,90,.45);color:#fff;border:4px solid var(--cream);cursor:pointer;transition:.15s;}
+.tab-publish img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(120,60,20,.35));}
 .tab-publish:active{transform:scale(.92);}
 .tab .unread{position:absolute;top:-4px;right:14px;background:var(--orange);color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 4px;}
 svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
@@ -429,7 +430,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 /* ========== 闲鹅广场 ========== */
 .plaza-top{background:linear-gradient(135deg,#F5A75F 0%,#D98544 45%,#9C6430 100%);padding:0 0 14px;flex-shrink:0;}
 .plaza-head{display:flex;align-items:center;gap:12px;padding:18px 20px 12px;}
-.plaza-logo{width:40px;height:40px;border-radius:14px;background:rgba(255,252,246,.85);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 10px rgba(140,105,60,.2);flex-shrink:0;}
+.plaza-logo{width:40px;height:40px;border-radius:14px;background:rgba(255,252,246,.85);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.plaza-logo img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 4px 10px rgba(140,105,60,.2);flex-shrink:0;}
 .plaza-tabs{display:flex;gap:8px;padding:0 20px;}
 .plaza-tab{font-size:12.5px;padding:7px 16px;border-radius:15px;background:rgba(255,252,246,.55);color:#B0602A;cursor:pointer;transition:.15s;font-weight:600;}
 .plaza-tab.on{background:var(--card);color:#C96F2E;box-shadow:0 3px 8px rgba(140,105,60,.18);}
