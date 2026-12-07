@@ -184,7 +184,7 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .d-stats{font-size:12px;color:var(--text3);margin:8px 0 4px;}
 .meta-row{display:flex;gap:8px;flex-wrap:wrap;}
 .seller{display:flex;align-items:center;gap:12px;padding:12px 14px;}
-.desc-box{font-size:13px;color:var(--text2);line-height:1.7;}
+.desc-box{font-size:13px;color:var(--text2);line-height:1.7;background:var(--cream-2);border-radius:12px;padding:10px 14px;}
 .detail-btns{display:flex;gap:10px;padding:12px 16px 20px;flex-shrink:0;background:rgba(255,252,246,.94);border-top:1px solid var(--line);}
 .detail-btns .btn{flex:1;height:48px;}
 .icon-btn{width:48px;height:48px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--orange);background:var(--orange-soft);border:1px solid #F3D9BC;gap:1px;cursor:pointer;transition:.15s;flex-shrink:0;}
@@ -568,9 +568,9 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   .me-body{padding-bottom:98px;}
   .msg-list{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));}
   .toast{bottom:86px;}
-  .goose-mascot{bottom:78px;}
-  .goose-wrap{bottom:70px;}
-  .goose-2{bottom:76px;}
+  .goose-mascot{bottom:86px;}
+  .goose-wrap{bottom:78px;}
+  .goose-2{bottom:84px;}
   /* 模板屏窄边视觉：主要容器横向边距加大，文字不贴屏幕边缘 */
   :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area){padding-left:26px;padding-right:26px;}
   :is(.msg-list,.cs-input-row,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
