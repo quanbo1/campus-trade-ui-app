@@ -7,7 +7,7 @@
 <title>校园闲置 V2 · 广场版</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=6.45">
+<link rel="stylesheet" href="style.css?v=6.46">
 </head>
 <body>
 
@@ -222,7 +222,7 @@
 <div class="view" id="view-plaza">
  <div class="plaza-top">
   <div class="plaza-head">
-   <div class="plaza-logo"></div>
+   <div class="plaza-logo"><img src="img/plaza-ico.png" alt=""></div>
    <div style="flex:1;min-width:0;">
     <b style="font-size:15px;color:#fff;display:block;">闲鹅广场</b>
     <div style="font-size:11px;color:rgba(255,255,255,.85);">分享闲置心得 · 校园日常</div>
@@ -732,7 +732,7 @@
 <div class="tabbar hidden" id="tabbar">
  <div class="tab" data-tab="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>首页</div>
  <div class="tab" data-tab="plaza"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>广场<span class="unread" id="grpBadge">0</span></div>
- <div class="tab" data-tab="publish"><div class="tab-publish">＋</div>发布</div>
+ <div class="tab" data-tab="publish"><div class="tab-publish"><img src="img/pub-pen.png" alt=""></div>发布</div>
  <div class="tab" data-tab="msgs"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>消息<span class="unread" id="unreadBadge">0</span></div>
  <div class="tab" data-tab="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>我的</div>
 </div>
