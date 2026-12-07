@@ -16,7 +16,7 @@ const GUEST_MODE=true;
 const TRAN={
   /* 登录 */
   '闲鹅 · 校园闲置':'Xian E · Campus Market','登录后和大家共享同一个市集':'Log in and share one marketplace',
-  '昵称 / 用户名':'Nickname / Username','密码（首次输入即注册）':'Password (first input = sign up)',
+  '昵称 / 用户名':'Nickname / Username','密码，首次输入即注册':'Password (first input = sign up)',
   '登录 / 注册':'Log in / Sign up','游客登录 · 自动分配账号':'Guest login · Auto-assigned',
   '首次使用：输入昵称和密码即自动注册':'First time: nickname + password = auto sign-up',
   '游客登录无需注册，自动分配 1~10 号体验账号':'Guest login needs no sign-up, auto-assigns demo account 1~10',
@@ -57,11 +57,11 @@ const TRAN={
   '仅自提面交':'Pickup only','仅送货上门':'Delivery only','两者都可以':'Either way','交接方式':'Handover',
   '闲鹅推荐价':'Suggested price',' 闲鹅推荐价':' Suggested price',' 闲鹅生成描述':' AI description',
   'AI 识别':'AI','上传照片后自动识别':'Auto-recognize after photo',' 重新识别':' Re-scan','一键填入':'Auto-fill',
-  ' 从全部标签中选择（可搜索）':' Pick from all tags (searchable)','选择商品标签':'Pick item tags',
+  ' 从全部标签中选择':' Pick from all tags (searchable)','选择商品标签':'Pick item tags',
   '第一张为封面 · 最多 4 张图':'First = cover · up to 4 photos',' 库存':' Stock','件':'pcs',
-  '发布闲置':'Publish item','发布类型':'Listing type',' 出闲置（卖东西）':' Sell an item',' 收闲置（求购）':' Want to buy',
+  '发布闲置':'Publish item','发布类型':'Listing type',' 出闲置':' Sell an item',' 收闲置':' Want to buy',
   '拍拍你的闲置':'List your idle items','商品成色':'Condition','议价设置':'Bargain setting',
-  '跑腿费（元），如 3，买家下单自动合计':'Delivery fee (¥), e.g. 3, auto-added for buyer',
+  '跑腿费，如 3 元，买家下单自动合计':'Delivery fee (¥), e.g. 3, auto-added for buyer',
   '描述一下物品的成色、购买时间、交易方式…':'Describe condition, age, trade method…',
   '个人主页':'Profile','发布、搜索、下单、校内站点自提全流程':'Publish, search, order, campus pickup — full flow',
   /* 下单/订单 */
@@ -108,7 +108,7 @@ const TRAN={
   '卖家不发货怎么办？':'Seller not delivering?','商品有问题怎么办？':'Item has issues?','如何申请退款？':'How to refund?',
   '描述你遇到的问题…':'Describe your issue…',
   '首次使用：输入昵称和密码即自动注册<br>游客登录无需注册，自动分配 1~10 号体验账号<br>密码仅用于区分身份，请勿使用常用密码':'First time: nickname + password = auto sign-up<br>Guest login needs no sign-up, auto-assigns demo account 1~10<br>Password only identifies you, avoid common ones',
-  'AI 接口设置':'AI API settings','接口地址（高级选项，一般不用填）':'API URL (advanced)','API 密钥（高级选项，一般不用填）':'API key (advanced)','模型名，如 Qwen/Qwen3-VL-8B-Instruct':'Model, e.g. Qwen/Qwen3-VL-8B-Instruct',
+  'AI 接口设置':'AI API settings','接口地址':'API URL (advanced)','API 密钥':'API key (advanced)','模型名，如 Qwen/Qwen3-VL-8B-Instruct':'Model, e.g. Qwen/Qwen3-VL-8B-Instruct',
   '搜索标签，如：耳机、教材、收纳…':'Search tags: headphones, books…',
   '点击标签即刻筛选 · 再点一次取消':'Tap tag to filter · tap again to clear',
   '闲置交易':'Campus market','闲置小市集':'Mini market','闲鹅广场':'Xian E Plaza','校园闲置':'Campus Market',
@@ -121,7 +121,7 @@ const TRAN={
   '距离你 300m · 营业 9:00–21:00 · 当前空闲':'300m away · 9:00–21:00 · free',
   '距离你 650m · 营业 8:00–22:00 · 繁忙':'650m away · 8:00–22:00 · busy',
   '距离你 1.1km · 营业 10:00–20:00 · 空闲':'1.1km away · 10:00–20:00 · free',
-  '完成（已选':'Done (','个标签）':' tags)','周':'wk',
+  '完成 · 已选':'Done · selected','个标签':' tags','周':'wk',
   '登录后和大家共享同一个市集':'Log in and share one marketplace',
 };
 /* 含变量的动态文案：正则规则（顺序匹配） */
@@ -222,7 +222,7 @@ function setLang(l){
 const SEED_USERS=['爱整理的小周','数码 scavenger','早睡冠军','衣柜断舍离','上岸学长'];
 const SEED_PASS='123456';
 const SEED_PRODUCTS=[
-  {id:'p1',emoji:'',name:'高等数学 第七版 上册 同济版 笔记干净',price:18,cond:'九成新',cat:'教材书籍',sub:'专业课教材',owner:'爱整理的小周',desc:'大一高数教材，内容完整，后面几章有少量铅笔笔记（可擦）。支持校内中转站交易，买家到站现场验货后确认收货，放心购～'},
+  {id:'p1',emoji:'',name:'高等数学 第七版 上册 同济版 笔记干净',price:18,cond:'九成新',cat:'教材书籍',sub:'专业课教材',owner:'爱整理的小周',desc:'大一高数教材，内容完整，后面几章有少量铅笔笔记。支持校内中转站交易，买家到站现场验货后确认收货，放心购～'},
   {id:'p2',emoji:'',name:'蓝牙耳机 半入耳式 音质很好 续航给力',price:45,cond:'八成新',cat:'电子数码配件',sub:'耳机',owner:'数码 scavenger',desc:'用了半年，音质在线，附赠充电线。功能一切正常，欢迎到站点试听验货。'},
   {id:'p3',emoji:'',name:'宿舍小台灯 夹式暖光 三档调光护眼',price:12,cond:'九成新',cat:'宿舍家具',sub:null,owner:'早睡冠军',desc:'夹在床架或书桌上都行，暖光很舒服，搬宿舍用不上了。'},
   {id:'p4',emoji:'',name:'春秋薄外套 M码 只穿过两次',price:39,cond:'九成新',cat:'服饰鞋包',sub:'上衣',owner:'衣柜断舍离',desc:'买小了只穿两次，无任何瑕疵，可以到站点试穿确认。'},
@@ -1801,7 +1801,7 @@ function renderOcMode(p){
     ocMode='self';
     box.innerHTML=`
    <div class="ord-rows" style="margin-top:0;">
-    <div class="ord-row"><span>取货方式</span><b>自提面交（卖家指定地点）</b></div>
+    <div class="ord-row"><span>取货方式</span><b>自提面交</b></div>
     <div class="ord-row"><span>面交地点</span><b id="ocPlace">${p.tradeNote||state.station||'东门驿站'}</b></div>
     <div class="ord-row"><span>商品价格</span><b>${fmtMoney(p.price)}</b></div>
     <div class="ord-row total"><span>合计</span><b>${fmtMoney(p.price)}</b></div>
@@ -1834,7 +1834,7 @@ function renderOcMode(p){
     $('#ocFee').textContent=fmtMoney(f);
     $('#ocTotal').textContent=fmtMoney(p.price+f);
     $('#ocTip').innerHTML=m==='delivery'
-      ?' 交易流程：买家下单并支付（含跑腿费） 卖家送货上门  买家验收确认  交易完成。'
+      ?' 交易流程：买家下单并支付全部费用 卖家送货上门  买家验收确认  交易完成。'
       :' 交易流程：确认面交地点  买卖双方现场验货  交易完成。验货满意才付款，有问题可发起客服仲裁。';
   };
   $('#ocModeRow').addEventListener('click',e=>{
@@ -1898,7 +1898,7 @@ function placeOrder(p,mode='self',address=''){
     }
     /* 订单系统消息：retained 推到商品聊天频道，卖家消息列表自动出现对话框 */
     const sys={sys:true,from:'__sys__',to:state.me.name,buyer:state.me.name,seller:p.owner,pid:p.id,
-      text:` ${dispName(state.me.name)} 已下单「${p.name}」，合计 ${fmt(p.price+fee)}${mode==='delivery'?'（含跑腿费）':''}，点此对话沟通交货细节`,ts:Date.now()};
+      text:` ${dispName(state.me.name)} 已下单「${p.name}」，合计 ${fmt(p.price+fee)}${mode==='delivery'?'，含跑腿费':''}，点此对话沟通交货细节`,ts:Date.now()};
     const ct=NS+'chat/'+pairId(state.me.name,p.owner)+'/'+sys.ts;
     const cp=JSON.stringify(sys);
     if(mq&&mq.connected){mq.publish(ct,cp,{qos:1,retain:true});mirrorPublish(ct,cp,true);}
@@ -2413,33 +2413,33 @@ setTimeout(autoMigrateOnce,2500);
 /* ---------- 版本公告 ---------- */
 const APP_VERSION='v6.3';
 const CHANGELOG=[
-  {v:'v6.3',d:'12-07',cur:true,t:'广场升级：新增热门/点赞/收藏筛选标签，帖子可收藏（）；自己的帖子支持编辑重新发布（保留点赞评论收藏）'},
-  {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归（发帖/图文/点赞/评论），全新「我的订单」页（状态标签筛选+新卡片设计）；独立数据空间，与老版本互不影响'},
-  {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片（最多 4 张），历史商品中的视频不再展示'},
-  {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页（闲鱼样式）：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
+  {v:'v6.3',d:'12-07',cur:true,t:'广场升级：新增热门/点赞/收藏筛选标签，帖子可收藏；自己的帖子支持编辑重新发布'},
+  {v:'v6.0',d:'12-03',t:'V2 独立版上线：广场回归，全新「我的订单」页；独立数据空间，与老版本互不影响'},
+  {v:'v5.9.6',d:'11-20',t:'移除视频上传功能，上传只支持图片，历史商品中的视频不再展示'},
+  {v:'v5.9.5',d:'11-20',t:'频道导航平铺到首页：一行排序/筛选频道 + 一排图标分类频道，点右侧箭头打开全部频道弹窗'},
   {v:'v5.9.4',d:'11-20',t:'首页搜索框新增下拉筛选频道面板：推荐/最新发布/热门商品排序，支持面交/可议价筛选，11 个商品大类一键筛选；首页标题改为「闲鹅校园二手APP」'},
   {v:'v5.9.3',d:'11-20',t:'移除个人中心的「偏好档案」模块，页面更简洁'},
-  {v:'v5.9.2',d:'11-20',t:'网络稳定性大修：超限大消息不再发给服务器（之前会被服务器踢掉连接导致反复掉线）；节点重连策略放缓'},
-  {v:'v5.8',d:'11-20',t:'修复上传图片失效；订单详情图片缩小；全站图片点击看大图（双指缩放/双击放大）；广场帖子可发图片和表情包，评论也能发表情；我的点赞与我的收藏分开'},
+  {v:'v5.9.2',d:'11-20',t:'网络稳定性大修：超限大消息不再发给服务器；节点重连策略放缓'},
+  {v:'v5.8',d:'11-20',t:'修复上传图片失效；订单详情图片缩小；全站图片点击看大图；广场帖子可发图片和表情包，评论也能发表情；我的点赞与我的收藏分开'},
   {v:'v5.7',d:'11-20',t:'聊天按商品分频道：每个订单一个独立聊天；聊天顶部商品卡与订单精确对应，已下单显示查看进度'},
-  {v:'v5.6',d:'11-20',t:'商品可编辑（重新打开编辑页改图/价格/交易方式）；库存设置：下单自动减一、0 件自动下架；聊天页已下单显示查看订单进度'},
+  {v:'v5.6',d:'11-20',t:'商品可编辑；库存设置：下单自动减一、0 件自动下架；聊天页已下单显示查看订单进度'},
   {v:'v5.5',d:'11-20',t:'详情页单图不滑动、多图才可滑；消息列表页显示底部导航；进入聊天自动定位最新消息'},
-  {v:'v5.4',d:'11-20',t:'聊天点头像进主页（好评率/卖出买入/在售/在线三指标）；消息已读回执；发布可选面交或送楼下并备注；买卖快捷语分开；修复发布页上传区'},
+  {v:'v5.4',d:'11-20',t:'聊天点头像进主页；消息已读回执；发布可选面交或送楼下并备注；买卖快捷语分开；修复发布页上传区'},
   {v:'v5.3',d:'11-20',t:'聊天页点击对方头像进个人主页；商品新增浏览量/收藏量；首页搜索直达独立搜索页：热门搜索+全新分类体系，支持关键词+分类组合筛选'},
-  {v:'v5.2',d:'11-20',t:'聊天页直达下单（顶部商品卡+立即下单）；搜索历史记录；未传图发布按钮置灰；字号与对比度全面优化'},
+  {v:'v5.2',d:'11-20',t:'聊天页直达下单；搜索历史记录；未传图发布按钮置灰；字号与对比度全面优化'},
   {v:'v5.1',d:'11-20',t:'搜索结果独立页面：输入关键词即切换，只显示搜索框与结果；删除全部演示商品，仅保留真实发布'},
   {v:'v5.0',d:'11-19',t:'全新橙色主题：顶部橙色色块、全站按钮统一橙色系；全面放宽内边距，按钮不再贴边'},
   {v:'v4.9',d:'11-19',t:'返回按钮全面升级为"回到上一步"；商品多图新增左右点按箭头'},
   {v:'v4.8',d:'11-19',t:'访客模式：打开即用，自动分配 1~10 号体验账号，无需注册登录'},
-  {v:'v4.7',d:'11-19',t:'商品多图滑动浏览；买卖双方快捷语区分；聊天时间分隔（10 分钟规则）；全新闲鹅开屏图标'},
+  {v:'v4.7',d:'11-19',t:'商品多图滑动浏览；买卖双方快捷语区分；聊天时间分隔；全新闲鹅开屏图标'},
   {v:'v4.6',d:'11-19',t:'历史数据恢复：商品/聊天跨节点补齐，登录后自动再取一次历史消息'},
   {v:'v4.5',d:'11-19',t:'跨节点数据同步：所有数据镜像写入三个总线节点，历史数据不因连接节点切换而丢失'},
-  {v:'v4.4',d:'11-18',t:'聊天新增闲鹅表情包（5 款）；移除遮挡按键的 Open Sandbox 悬浮按钮'},
+  {v:'v4.4',d:'11-18',t:'聊天新增闲鹅表情包；移除遮挡按键的 Open Sandbox 悬浮按钮'},
   {v:'v4.3',d:'11-18',t:'连接提速：三个总线节点并行竞速，自动采用最快连上的节点'},
   {v:'v4.2',d:'11-18',t:'多总线节点自动切换：主节点连不上时自动启用备用节点，市集数据自动补种'},
   {v:'v4.1',d:'11-18',t:'连接稳定性优化：断线自动重连、消息暂存补发、登录等待更耐心'},
-  {v:'v4.0',d:'11-18',t:'闲鹅广场上线：水聊发帖、点赞收藏评论；浏览记录永久保存（上限 100 条）'},
-  {v:'v3.6',d:'11-17',t:'发布页新增 AI 生成描述、推荐价一键填入、议价设置（接受/不接受小刀）；我的发布与订单列表页'},
+  {v:'v4.0',d:'11-18',t:'闲鹅广场上线：水聊发帖、点赞收藏评论；浏览记录永久保存'},
+  {v:'v3.6',d:'11-17',t:'发布页新增 AI 生成描述、推荐价一键填入、议价设置；我的发布与订单列表页'},
   {v:'v3.5',d:'11-17',t:'搜索一键清空；发布标签支持搜索自选；聊天记录永久保留；个人中心子列表卡片化'},
   {v:'v3.0',d:'11-16',t:'闲鹅推荐价：同类行情参考价，点击可查看价格区间说明'},
   {v:'v2.6',d:'11-16',t:'偏好档案可折叠；个人主页在线统计改为真实行为数据'},
@@ -2845,21 +2845,21 @@ function syncTradeUI(){
   $$('#tradeRow .cut-chip').forEach(x=>x.classList.toggle('on',x.dataset.trade===d));
   $('#feeBox').style.display=(d==='self'||state.pubKind==='buy')?'none':'';
   $('#tradeNoteBox').style.display=(d==='delivery')?'none':'';
-  $('#feeInput').placeholder=(d==='both')?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计';
+  $('#feeInput').placeholder=(d==='both')?'送货跑腿费，买家选送货时自动合计':'跑腿费，如 3 元，买家下单自动合计';
   $('#tradeNote').placeholder='希望在哪里面交，如：东门驿站门口';
   const isBuy=state.pubKind==='buy';
   $('#tradeTip').textContent=isBuy
     ?(d==='self'?'求购交接：你有货时可按此方式交付给求购者'
       :d==='delivery'?'求购交接：你送货上门，求购者支付跑腿费'
-      :'求购交接：你有货时可自提交付给求购者，或送货上门（求购者付跑腿费）')
+      :'求购交接：你有货时可自提交付给求购者，或送货上门，求购者付跑腿费')
     :(d==='self'
     ?'买家到你的面交地点当面验货交易；地点可在聊天中协商调整'
     :d==='delivery'
     ?'你送货上门，买家下单时填写配送地址并支付跑腿费'
-    :'买家下单时二选一：到面交地点自提，或送货上门（支付跑腿费）');
+    :'买家下单时二选一：到面交地点自提，或送货上门并支付跑腿费');
   $('#feeInput').placeholder=isBuy
-    ?(d==='both'?'送货跑腿费（元），由求购者支付':'跑腿费（元），如 3，买家下单自动合计')
-    :(d==='both'?'送货跑腿费（元），买家选送货时自动合计':'跑腿费（元），如 3，买家下单自动合计');
+    ?(d==='both'?'送货跑腿费，由求购者支付':'跑腿费，如 3 元，买家下单自动合计')
+    :(d==='both'?'送货跑腿费，买家选送货时自动合计':'跑腿费，如 3 元，买家下单自动合计');
 }
 $('#tradeRow').addEventListener('click',e=>{
   const c=e.target.closest('[data-trade]');if(!c)return;
@@ -2908,14 +2908,14 @@ const DESC_LIB={
 };
 /* 收购帖专属描述库：求购视角，与出物文案区分 */
 const BUY_DESC_LIB={
-  '教材书籍':['蹲一本{c}！备考急用，心理价{p}以内，成色不限能用就行，缺角划线都可接受。有闲置的同学联系我，可面交可送货，验完货当场确认～','长期收{c}，刚考完的学长学姐看过来～预算{p}左右（可小刀），版本对得上就行，笔记越多越感谢！东门驿站附近自提优先，谢谢你～'],
-  '电子数码配件':['求收{c}一台！心理价{p}，成色九成新以上最佳，功能正常无维修史即可。可当面验机（拍照/充电/试机都行），合适当场交易，走平台担保安全放心～','收{c}！自用不挑包装，预算{p}以内。有原盒配件加分，能到东门驿站或宿舍楼下当面试机最好，长期蹲～'],
-  '生活用品':['蹲一个{c}～心理价{p}，成色不限，干净能用就行。毕业清宿舍的同学优先出给我，可上门到宿舍楼下自提，替你的闲置找个新家～','收{c}！预算{p}左右，新旧无所谓，图物一致即可。校内可面交也可以送货到楼下（跑腿费我出），速来联系我呀～'],
-  '服饰鞋包':['求购{c}！心理价{p}以内，无破损无污渍，尺码细节聊。可以约面交试穿，合适当场确认；不合适绝不纠缠，礼貌交流放心出～','收{c}！预算{p}，成色八成新往上即可，洗晒干净优先。校内面交验货，也可送货（跑腿费我出），有闲置的同学快联系我～'],
+  '教材书籍':['蹲一本{c}！备考急用，心理价{p}以内，成色不限能用就行，缺角划线都可接受。有闲置的同学联系我，可面交可送货，验完货当场确认～','长期收{c}，刚考完的学长学姐看过来～预算{p}左右，版本对得上就行，笔记越多越感谢！东门驿站附近自提优先，谢谢你～'],
+  '电子数码配件':['求收{c}一台！心理价{p}，成色九成新以上最佳，功能正常无维修史即可。可当面验机，合适当场交易，走平台担保安全放心～','收{c}！自用不挑包装，预算{p}以内。有原盒配件加分，能到东门驿站或宿舍楼下当面试机最好，长期蹲～'],
+  '生活用品':['蹲一个{c}～心理价{p}，成色不限，干净能用就行。毕业清宿舍的同学优先出给我，可上门到宿舍楼下自提，替你的闲置找个新家～','收{c}！预算{p}左右，新旧无所谓，图物一致即可。校内可面交也可以送货到楼下，速来联系我呀～'],
+  '服饰鞋包':['求购{c}！心理价{p}以内，无破损无污渍，尺码细节聊。可以约面交试穿，合适当场确认；不合适绝不纠缠，礼貌交流放心出～','收{c}！预算{p}，成色八成新往上即可，洗晒干净优先。校内面交验货，也可送货，有闲置的同学快联系我～'],
   '文体用品':['蹲收{c}！心理价{p}左右，功能完好无暗病即可，外观磨损不介意。可当面试用，满意再成交，走平台担保双方安心～','收{c}！预算{p}以内，社团退坑的学长学姐看过来～成色随意能用就行，东门驿站面交优先，也可约送货，谢谢！'],
-  '宿舍家具':['收{c}！宿舍刚需，心理价{p}以内，结构稳固无断裂即可。最好能送到宿舍楼下（跑腿费好商量），当面验货满意再确认～','蹲一个{c}～预算{p}左右，毕业搬走的同学优先出给我！可上门自提帮你清宿舍，验货当场确认，利人利己～'],
+  '宿舍家具':['收{c}！宿舍刚需，心理价{p}以内，结构稳固无断裂即可。最好能送到宿舍楼下，当面验货满意再确认～','蹲一个{c}～预算{p}左右，毕业搬走的同学优先出给我！可上门自提帮你清宿舍，验货当场确认，利人利己～'],
   '美妆杂物':['求收{c}！心理价{p}以内，保质期充裕、无过期无变质，有购买记录更佳。可当面核对批次质地，图物一致才确认收货～','收{c}！预算{p}左右，囤多想出的同学联系我～介意的批次可以当面看，校内面交或送货都行，诚信交易～'],
-  '其他闲置':['蹲一个{c}！心理价{p}以内，成色不限能用就行。有闲置的同学直接联系我，可面交可送货，验货满意当场确认，平台担保放心～','收{c}！预算{p}左右（可小刀），新旧都行，图物一致即可。面交自提优先，也可送货到宿舍楼下，谢谢各位～'],
+  '其他闲置':['蹲一个{c}！心理价{p}以内，成色不限能用就行。有闲置的同学直接联系我，可面交可送货，验货满意当场确认，平台担保放心～','收{c}！预算{p}左右，新旧都行，图物一致即可。面交自提优先，也可送货到宿舍楼下，谢谢各位～'],
 };
 $('#aiDescBtn').addEventListener('click',async()=>{
   /* 真 AI 优先：结合名称/分类/成色/价格生成；失败回退本地词库（保证离线可用） */
@@ -3217,7 +3217,7 @@ $('#aiCfgSave').addEventListener('click',()=>{
   if(!key&&base){toast('填了接口地址就要填密钥，或全部留空走免费通道');return;}
   localStorage.setItem(AI_CFG_KEY,JSON.stringify(key?{base,key,model}:{}));
   $('#aiCfgOverlay').classList.remove('show');
-  toast(key?'AI 接口已保存（本机存储）':'已切换回免费智能通道');
+  toast(key?'AI 接口已保存':'已切换回免费智能通道');
 });
 $('#aiCfgClear').addEventListener('click',()=>{
   localStorage.removeItem(AI_CFG_KEY);
@@ -3327,7 +3327,7 @@ function renderOrder(){
     box.innerHTML=`<div class="card order-head-card"><div class="oico"></div>
    <div style="flex:1;"><div style="font-size:15px;font-weight:700;">暂无订单</div>
    <div style="font-size:11px;color:var(--text2);margin-top:3px;">去首页挑一件闲置，体验担保交易吧</div></div></div>
-   <div class="order-tip">担保交易流程：自提面交 = 确认面交地点  现场验货  交易完成；送货上门 = 下单支付（含跑腿费） 卖家配送  买家验收。货款全程由平台担保。</div>`;
+   <div class="order-tip">担保交易流程：自提面交 = 确认面交地点  现场验货  交易完成；送货上门 = 下单支付全部费用 卖家配送  买家验收。货款全程由平台担保。</div>`;
     foot.innerHTML=`<div class="btn btn-orange" id="goHome2">去逛逛</div>`;
     $('#goHome2').addEventListener('click',()=>showView('home'));
     return;
@@ -3365,7 +3365,7 @@ function renderOrder(){
   <div class="tc-row" style="border:none;font-size:10px;color:var(--text3);"> 地点/地址可在聊天窗口协商，改完后在上方保存，双方同步可见</div>
  </div>`;
   const subDesc=isDelivery
-    ?['买家完成支付（含跑腿费），货款暂由平台担保','卖家备好货，送货至买家填写地址','买家收货验货，满意后点「查看卖家收款码」扫码付款','买家确认收货，交易完成']
+    ?['买家完成支付，货款暂由平台担保','卖家备好货，送货至买家填写地址','买家收货验货，满意后点「查看卖家收款码」扫码付款','买家确认收货，交易完成']
     :['买家完成支付，货款暂由平台担保','双方在聊天页确认面交地点与时间','当面验货，满意后点「查看卖家收款码」扫码付款','买家确认完成，交易完成'];
   const steps=orderSteps(o).map((t,i)=>{
     const cls=i<o.status?'done':i===o.status?'now':'todo';
