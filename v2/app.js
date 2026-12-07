@@ -1105,6 +1105,17 @@ function renderChannels(){
   $('#hcTabs').innerHTML=HF_SORTS.map(s=>`<div class="hc-tab ${(f.sort||'rec')===s.k?'on':''}" data-hfsort="${s.k}">${s.t}</div>`).join('');
   $('#hcIcos').innerHTML=HF_CATS.map(([c,ico,im])=>`<div class="hc-ico ${f.tags.includes(c)?'on':''}" data-hfcat="${c}"><i>${im?`<img src="${im}" alt="">`:ico}</i><span>${c}</span></div>`).join('');
 }
+/* 首页滚动：下翻浏览商品时收起分类图标行（只留推荐/最新/热门排），回到顶部展开 */
+(function(){
+  const hb=document.querySelector('#view-home .home-body');
+  const hc=document.getElementById('homeChannels');
+  if(!hb||!hc)return;
+  let collapsed=false;
+  hb.addEventListener('scroll',()=>{
+    const c=hb.scrollTop>36;
+    if(c!==collapsed){collapsed=c;hc.classList.toggle('collapsed',c);}
+  },{passive:true});
+})();
 function hfRender(){
   renderChannels();
   const f=state.filter;
