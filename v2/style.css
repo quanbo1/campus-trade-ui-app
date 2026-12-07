@@ -103,7 +103,11 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .splash-dots i:first-child{background:var(--orange);width:20px;border-radius:4px;}
 /* 首页 */
 /* 首页频道导航（闲鱼样式：文字频道排 + 图标频道排） */
-.home-channels{position:relative;background:var(--cream);padding:10px 0 4px;border-bottom:1px solid rgba(60,45,30,.06);}
+.home-channels{position:relative;background:var(--cream);padding:10px 0 4px;border-bottom:1px solid rgba(60,45,30,.06);transition:padding .3s ease;}
+/* 首页往下浏览商品时收起分类图标行，只留「推荐/最新/热门」排 */
+#homeChannels .hc-icos{max-height:84px;transition:max-height .3s ease,opacity .18s ease,padding .3s ease;}
+#homeChannels.collapsed{padding-top:4px;}
+#homeChannels.collapsed .hc-icos{max-height:0;opacity:0;padding-bottom:0;}
 .hc-scroll{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .hc-scroll::-webkit-scrollbar{display:none;}
 .hc-tabs{padding-bottom:0;}
@@ -557,8 +561,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   /* 登录页右上角语言胶囊：避让灵动岛 */
   .lang-switch{top:calc(14px + var(--sat,0px));}
   /* 底部标签栏：加高留出 Home 条区域 + 左右留边，两端 tab 不贴手机边缘 */
-  .tabbar{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:14px;padding-right:14px;}
-  .tab{width:62px;}
+  .tabbar{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:22px;padding-right:22px;}
+  .tab{width:58px;}
   .home-body,.me-body{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));}
   .home-body{padding-bottom:98px;}
   .me-body{padding-bottom:98px;}
