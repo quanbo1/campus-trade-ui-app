@@ -7,7 +7,7 @@
 <title>校园闲置 V2 · 广场版</title>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<scr'+'ipt src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></scr'+'ipt>');}</script>
-<link rel="stylesheet" href="style.css?v=6.39">
+<link rel="stylesheet" href="style.css?v=6.41">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
   <div class="login-sub" data-i18n="sub">登录后和大家共享同一个市集</div>
   <span class="net-pill" id="loginNet"><i></i>连接中…</span>
   <input class="login-input" id="liName" maxlength="16" data-i18n-ph="phName" placeholder="昵称 / 用户名">
-  <input class="login-input" id="liPass" type="password" maxlength="24" data-i18n-ph="phPass" placeholder="密码（首次输入即注册）">
+  <input class="login-input" id="liPass" type="password" maxlength="24" data-i18n-ph="phPass" placeholder="密码，首次输入即注册">
   <div class="login-err" id="loginErr"></div>
   <div class="btn btn-orange login-btn" id="liGo" data-i18n="btnLogin">登录 / 注册</div>
   <div class="btn btn-ghost2 login-btn" id="guestGo" data-i18n="btnGuest">游客登录 · 自动分配账号</div>
@@ -450,8 +450,8 @@
   <div>
    <div class="pub-label" style="margin-bottom:8px;">发布类型</div>
    <div class="cut-row" id="kindRow">
-    <div class="cut-chip on" data-kind="sell"> 出闲置（卖东西）</div>
-    <div class="cut-chip" data-kind="buy"> 收闲置（求购）</div>
+    <div class="cut-chip on" data-kind="sell"> 出闲置</div>
+    <div class="cut-chip" data-kind="buy"> 收闲置</div>
    </div>
   </div>
   <div>
@@ -467,7 +467,7 @@
    </div>
    <div class="tag-row" id="aiTags"></div>
    <div class="rec-box" id="aiPriceRow" style="display:none;"><div class="rb-main" id="aiPriceMain"></div><div class="rb-fill" id="aiPriceFill">一键填入</div></div>
-   <div class="tag-pick-row"><div class="tag-pick-btn" id="tagPickBtn"> 从全部标签中选择（可搜索）</div></div>
+   <div class="tag-pick-row"><div class="tag-pick-btn" id="tagPickBtn"> 从全部标签中选择</div></div>
   </div>
   <div class="form-box"><span class="rmb">¥</span><input id="pubPrice" type="text" inputmode="decimal" placeholder="0.00"><span class="pub-price-hint" id="priceHint" style="font-size:11px;color:var(--text2);"></span></div>
   <div class="stock-row" id="stockRow">
@@ -499,7 +499,7 @@
     <div class="cut-chip" data-trade="both">两者都可以</div>
    </div>
    <div class="form-box trade-note-box" id="feeBox" style="display:none;">
-    <input id="feeInput" type="number" min="0" max="50" step="0.5" placeholder="跑腿费（元），如 3，买家下单自动合计">
+    <input id="feeInput" type="number" min="0" max="50" step="0.5" placeholder="跑腿费，如 3 元，买家下单自动合计">
    </div>
    <div class="form-box trade-note-box" id="tradeNoteBox">
     <input id="tradeNote" type="text" maxlength="30" placeholder="希望在哪里面交，如：东门驿站门口">
@@ -579,9 +579,9 @@
 <div class="overlay center-overlay" id="aiCfgOverlay">
  <div class="ord-sheet" style="max-width:360px;">
   <div class="ord-head"><b>AI 接口设置</b><div class="cs-close" id="aiCfgClose">✕</div></div>
-  <div style="font-size:11px;color:var(--text3);margin:6px 4px 0;">本站已内置 AI 智能通道，无需任何配置——拍照识别、AI 描述、建议价开箱即用。下面仅为你想用自己的接口时的高级选项（一般不用填）</div>
-  <div class="form-box" style="margin-top:10px;"><input id="aiCfgBase" type="text" placeholder="接口地址（高级选项，一般不用填）"></div>
-  <div class="form-box" style="margin-top:8px;"><input id="aiCfgKey" type="password" placeholder="API 密钥（高级选项，一般不用填）"></div>
+  <div style="font-size:11px;color:var(--text3);margin:6px 4px 0;">本站已内置 AI 智能通道，无需任何配置——拍照识别、AI 描述、建议价开箱即用。下面仅为你想用自己的接口时的高级选项</div>
+  <div class="form-box" style="margin-top:10px;"><input id="aiCfgBase" type="text" placeholder="接口地址"></div>
+  <div class="form-box" style="margin-top:8px;"><input id="aiCfgKey" type="password" placeholder="API 密钥"></div>
   <div class="form-box" style="margin-top:8px;"><input id="aiCfgModel" type="text" placeholder="模型名，如 Qwen/Qwen3-VL-8B-Instruct"></div>
   <div style="display:flex;gap:10px;margin-top:14px;">
    <div class="btn btn-orange" id="aiCfgSave" style="flex:1;">保存</div>
@@ -605,7 +605,7 @@
   </div>
   <div class="cs-body" id="tagList"></div>
   <div class="cs-foot">
-   <div class="btn btn-orange" id="tagDone">完成（已选 <span id="tagCount">0</span> 个标签）</div>
+   <div class="btn btn-orange" id="tagDone">完成 · 已选 <span id="tagCount">0</span> 个标签</div>
   </div>
  </div>
 </div>
@@ -742,6 +742,6 @@
 </div>
 </div><!-- /phone-shell -->
 
-<script src="app.js?v=6.40"></script>
+<script src="app.js?v=6.41"></script>
 </body>
 </html>
