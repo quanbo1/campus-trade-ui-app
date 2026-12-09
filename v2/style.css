@@ -570,8 +570,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   .me-body{padding-bottom:98px;}
   .msg-list{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));}
   .toast{bottom:86px;}
-  .goose-wrap{bottom:92px;width:80px;height:80px;right:12px;}
-  .goose-2{bottom:96px;width:90px;right:14px;}
+  .goose-wrap{bottom:100px;width:80px;height:80px;right:12px;}
+  .goose-2{bottom:104px;width:90px;right:14px;}
   /* 模板屏窄边视觉：主要容器横向边距加大，文字不贴屏幕边缘 */
   :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area){padding-left:26px;padding-right:26px;}
   :is(.msg-list,.cs-input-row,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
@@ -790,7 +790,7 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 /* 首页右下角吉祥物鹅：只随首页显示，固定在列表右下、底栏上方，不会跑出屏幕 */
 .goose-mascot{position:absolute;right:10px;bottom:56px;width:88px;height:auto;pointer-events:none;user-select:none;z-index:5;opacity:.96;filter:drop-shadow(0 4px 10px rgba(120,80,40,.18));}
 /* 首页鹅：浅橙圆底突出 + 点击说话气泡 */
-.goose-wrap{position:absolute;right:12px;bottom:62px;width:90px;height:90px;pointer-events:auto;cursor:pointer;z-index:6;user-select:none;}
+.goose-wrap{position:absolute;right:12px;bottom:70px;width:90px;height:90px;pointer-events:auto;cursor:pointer;z-index:6;user-select:none;}
 .goose-wrap::before{content:'';position:absolute;left:6px;top:6px;right:6px;bottom:6px;background:#FCE3C8;border-radius:50%;box-shadow:0 4px 14px rgba(233,148,90,.25);}
 .goose-wrap .goose-mascot{position:static;width:100%;height:auto;pointer-events:none;}
 .goose-wrap:active::before{transform:scale(.94);transition:.12s;}
@@ -806,8 +806,8 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 .qr-add{font-size:12px;color:var(--orange);font-weight:700;}
 @media (max-height:700px){.goose-mascot{width:70px;bottom:60px;}}
 /* 我的页推车鹅：横向构图稍宽一点 */
-.goose-2{width:96px;bottom:68px;right:14px;}
-@media (max-height:700px){.goose-2{width:80px;bottom:58px;}}
+.goose-2{width:96px;bottom:76px;right:14px;}
+@media (max-height:700px){.goose-2{width:80px;bottom:66px;}}
 .grp-title{flex:1;text-align:center;font-size:16px;font-weight:800;color:var(--brown);}
 .grp-head-btns{display:flex;align-items:center;gap:6px;}
 .grp-ico-btn{width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.75);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--text2);cursor:pointer;user-select:none;}
