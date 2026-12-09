@@ -793,7 +793,7 @@ iframe[id^="sb__open-sandbox"],a[href^="https://codesandbox.io/s/"]{display:none
 .goose-wrap::before{content:'';position:absolute;left:6px;top:6px;right:6px;bottom:6px;background:#FCE3C8;border-radius:50%;box-shadow:0 4px 14px rgba(233,148,90,.25);}
 .goose-wrap .goose-mascot{position:static;width:100%;height:auto;pointer-events:none;}
 /* 我的页推车鹅：与首页同一套圆，鹅图居中占圆大部分面积（横向构图按圆宽缩放） */
-.goose-wrap.goose-2-wrap .goose-mascot{position:absolute;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:124%;height:auto;}
+.goose-wrap.goose-2-wrap .goose-mascot{position:absolute;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:100%;height:auto;}
 .goose-wrap:active::before{transform:scale(.94);transition:.12s;}
 .goose-bubble{position:absolute;right:96px;bottom:40px;background:#fff;border:1.5px solid var(--latte);border-radius:12px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--brown);white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;box-shadow:0 4px 12px rgba(178,148,104,.22);}
 .goose-bubble.show{opacity:1;transform:none;}
