@@ -15,8 +15,8 @@ body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-
 #view-home,#view-profile,#view-plaza{background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
 /* 带顶部标题的页面整体下移，避开灵动岛；底栏为全局固定不受影响 */
 :is(#view-search,#view-userpage,#view-changelog,#view-chat,#view-msgs,#view-mylist,#view-support,#view-publish,#view-order,#view-station){padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);}
-/* 详情页：大图顶边下移到灵动岛下方，顶部白边超过摄像头一点点 */
-#view-detail{padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);}
+/* 详情页：大图顶边下移到灵动岛下方，安全区用同款橙色 */
+#view-detail{padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);background:linear-gradient(180deg,#F2A468 calc(var(--sat,env(safe-area-inset-top,0px)) + 24px),var(--cream) calc(var(--sat,env(safe-area-inset-top,0px)) + 24px));}
 /* 收藏按钮只留一个居中爱心，隐藏文字 */
 #dFav span{display:none;}
 .view.active{display:flex;animation:vin .28s ease;}
