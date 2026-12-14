@@ -10,7 +10,7 @@
 html,body{height:100%;}
 body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--brown);overflow:hidden;-webkit-text-size-adjust:100%;}
 .screen{position:fixed;top:0;left:0;right:0;bottom:0;height:100%;height:100dvh;overflow:hidden;background:var(--cream);}
-.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background-color:var(--cream);}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
 .view.active{display:flex;animation:vin .28s ease;}
 @keyframes vin{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.15s;}
@@ -427,7 +427,7 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .cut-chip{font-size:12px;padding:6px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text2);cursor:pointer;transition:.15s;}
 .cut-chip.on{background:var(--latte-bg);border-color:var(--latte);color:#A85A20;font-weight:700;}
 /* ========== 闲鹅广场 ========== */
-.plaza-top{background:linear-gradient(135deg,#F5A75F 0%,#D98544 45%,#9C6430 100%);padding:0 0 14px;flex-shrink:0;}
+.plaza-top{background:linear-gradient(165deg,#F2A468,#EA9459 62%,#DE8244);padding:0 0 14px;flex-shrink:0;}
 .plaza-head{display:flex;align-items:center;gap:12px;padding:18px 20px 12px;}
 .plaza-logo{width:40px;height:40px;border-radius:14px;background:rgba(255,252,246,.85);display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .plaza-logo img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 4px 10px rgba(140,105,60,.2);flex-shrink:0;}
@@ -558,8 +558,8 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
     /* 模拟真机状态栏：高度加大让色块下缘与摄像头留出间隔，不再贴边 */
     --sat:64px;
   }
-  /* 状态栏安全区：淡黄色（奶油黄），纯色无过渡 */
-  .view{background:linear-gradient(180deg,#FAEDCF var(--sat,64px),var(--cream) var(--sat,64px));}
+  /* 状态栏安全区：与首页头部同款橙色，所有页面统一 */
+  .view{background:linear-gradient(180deg,#F2A468 var(--sat,64px),var(--cream) var(--sat,64px));}
   /* 登录页右上角语言胶囊：避让灵动岛 */
   .lang-switch{top:calc(14px + var(--sat,0px));}
   /* 底部标签栏：加高留出 Home 条区域 + 左右留边，两端 tab 不贴手机边缘 */
@@ -572,8 +572,9 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   .toast{bottom:86px;}
   .goose-wrap{bottom:100px;width:80px;height:80px;right:12px;}
   /* 模板屏窄边视觉：主要容器横向边距加大，文字不贴屏幕边缘 */
-  :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area){padding-left:26px;padding-right:26px;}
-  :is(.msg-list,.cs-input-row,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
+  :is(.navbar,.home-top,.home-body,.me-body,.pub-body,.detail-body,.detail-btns,.userpage-body,.up-head,.order-foot,.station-foot,.grp-top,.chat-prod,.cat-row,.chat-area,.chat-foot){padding-left:26px;padding-right:26px;}
+  :is(.msg-list,.faq-wrap,.hc-scroll){padding-left:22px;padding-right:22px;}
+  .cs-input-row{padding-left:26px;padding-right:26px;}
   .hc-tabs-row{padding-left:10px;padding-right:10px;}
   .hc-tabs-row .hc-tabs{padding-left:6px;padding-right:6px;}
   .order-tip{margin-left:26px;margin-right:26px;}
