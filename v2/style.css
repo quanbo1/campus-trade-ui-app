@@ -12,7 +12,9 @@ body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-
 .screen{position:fixed;top:0;left:0;right:0;bottom:0;height:100%;height:100dvh;overflow:hidden;background:var(--cream);}
 .view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background:var(--cream);}
 /* 仅橙色头部页面：安全区同款橙色，与头部融为一体；登录/消息等其余页面保持纯白 */
-#view-home,#view-me,#view-plaza{background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
+#view-home,#view-profile,#view-plaza{background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
+/* 消息列表页：单独下移，标题避开灵动岛（其余页面不受影响，底栏为全局固定不受影响） */
+#view-msgs{padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);}
 .view.active{display:flex;animation:vin .28s ease;}
 @keyframes vin{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.15s;}
