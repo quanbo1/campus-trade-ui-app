@@ -13,8 +13,12 @@ body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-
 .view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background:var(--cream);}
 /* 仅橙色头部页面：安全区同款橙色，与头部融为一体；登录/消息等其余页面保持纯白 */
 #view-home,#view-profile,#view-plaza{background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
-/* 消息列表页：单独下移，标题避开灵动岛（其余页面不受影响，底栏为全局固定不受影响） */
-#view-msgs{padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);}
+/* 带顶部标题的页面整体下移，避开灵动岛；底栏为全局固定不受影响 */
+:is(#view-search,#view-userpage,#view-changelog,#view-chat,#view-msgs,#view-mylist,#view-support,#view-publish,#view-order,#view-station){padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 24px);}
+/* 详情页：大图顶边下移到灵动岛下方，顶部白边超过摄像头一点点 */
+#view-detail{padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 40px);}
+/* 收藏按钮只留一个居中爱心，隐藏文字 */
+#dFav span{display:none;}
 .view.active{display:flex;animation:vin .28s ease;}
 @keyframes vin{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.15s;}
