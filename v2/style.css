@@ -10,9 +10,9 @@
 html,body{height:100%;}
 body{background:var(--cream);font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--brown);overflow:hidden;-webkit-text-size-adjust:100%;}
 .screen{position:fixed;top:0;left:0;right:0;bottom:0;height:100%;height:100dvh;overflow:hidden;background:var(--cream);}
-.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
-/* 登录页安全区纯白，不加橙色 */
-#view-login{background:var(--cream);}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:var(--sat,env(safe-area-inset-top,0px));background:var(--cream);}
+/* 仅橙色头部页面：安全区同款橙色，与头部融为一体；登录/消息等其余页面保持纯白 */
+#view-home,#view-me,#view-plaza{background:linear-gradient(180deg,#F2A468 var(--sat,env(safe-area-inset-top,0px)),var(--cream) var(--sat,env(safe-area-inset-top,0px)));}
 .view.active{display:flex;animation:vin .28s ease;}
 @keyframes vin{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:22px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.15s;}
@@ -557,11 +557,10 @@ svg.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
     position:absolute;top:0.9%;bottom:1.1%;left:2.5%;right:2.8%;
     width:auto;height:auto;border-radius:48px;overflow:hidden;background:var(--cream);
     box-shadow:none;
-    /* 模拟真机状态栏：高度加大让色块下缘与摄像头留出间隔，不再贴边 */
-    --sat:64px;
+    /* 模拟真机状态栏：高度减小让页面上移，标题顶到灵动岛下方 */
+    --sat:40px;
   }
-  /* 状态栏安全区：与首页头部同款橙色，所有页面统一 */
-  .view{background:linear-gradient(180deg,#F2A468 var(--sat,64px),var(--cream) var(--sat,64px));}
+  /* 安全区配色由各 view 的 ID 规则控制（橙色头部页橙色，其余纯白），此处不再统一设置 */
   /* 登录页右上角语言胶囊：避让灵动岛 */
   .lang-switch{top:calc(14px + var(--sat,0px));}
   /* 底部标签栏：加高留出 Home 条区域 + 左右留边，两端 tab 不贴手机边缘 */
